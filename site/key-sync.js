@@ -163,7 +163,29 @@
     if (Object.keys(wm).length) out.weights = wm;
     var tm = mergeList(ta, tb);
     if (tm.add.length || tm.del.length) out.watch = tm;
+    resolveExclusive(out); // Key and Watch are exclusive: Key wins
     return out;
+  }
+
+  /* Key ★ and Watch 👁 are mutually exclusive; when a bill is in both, Key wins.
+     Called after every merge and when local data is loaded. For each bill in key.add and watch.add:
+     move it from watch.add to watch.del and give that removal a timestamp that beats the watch add on both
+     computers (max of the two lists' timestamps for the bill, plus 1). So the cleanup wins a later merge with
+     the other side's copy and gets written to the Gist; an old tab that re-adds the watch without a newer
+     timestamp loses again. Returns the list of bills whose watch was removed. */
+  function resolveExclusive(sess) {
+    if (!sess || !sess.watch) return [];
+    var removed = [];
+    sess.watch.add.slice().forEach(function (id) {
+      if (!inList(sess.add, id)) return;
+      sess.watch.add = sess.watch.add.filter(function (x) { return x !== id; });
+      if (!inList(sess.watch.del, id)) sess.watch.del.push(id);
+      sess.watch.ts = sess.watch.ts || {};
+      sess.watch.ts[id] = Math.max(+sess.watch.ts[id] || 0, +(sess.ts && sess.ts[id]) || 0) + 1;
+      removed.push(id);
+    });
+    if (!sess.watch.add.length && !sess.watch.del.length) delete sess.watch;
+    return removed;
   }
 
   function toB64(s) {
@@ -433,6 +455,7 @@
     HASH_PREFIX: HASH_PREFIX,
     norm: norm,
     mergeKeys: mergeKeys,
+    resolveExclusive: resolveExclusive,
     mergePos: mergePos,
     normPos: normPos,
     mergeW: mergeW,

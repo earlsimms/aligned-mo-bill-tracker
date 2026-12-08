@@ -70,7 +70,7 @@
     return { w: w, override: false };
   }
 
-  /* opts.excludeBill(billId) -> true for bills left out of the scorecard (watched but not key).
+  /* opts.excludeBill(billId) -> true for bills left out of the scorecard (watched bills; they are never key).
      Build the list of votes that count on the scorecard, with the visitor's position and weight on each. */
   function scoredVotes(votes, positions, weights, opts) {
     opts = opts || {};

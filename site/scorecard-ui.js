@@ -80,7 +80,7 @@ var SC_METHOD = '<b>How scores work.</b> Only bills you mark <b>Supported</b> or
   '<b>Score = weighted matches ÷ weighted Yes/No votes cast.</b> Absent and Present are listed but never count against anyone. ' +
   'Each bill has a weight from 1 to 5 (default 1); you can also give a single vote its own weight in a legislator’s detail view. ' +
   'Procedural votes (amendments, previous question, emergency clauses, journal approval) are not scored, and a vote that was reconsidered is replaced by the new vote. ' +
-  'A bill you marked <b>👁 Watch</b> is left out of the scorecard unless it is also a <b>★ Key</b> bill. ' +
+  'Watched bills (<b>👁 Watch</b>) are never <b>★ Key</b> and never scored; ★ Key bills and Supported/Opposed bills that are not watched still count. ' +
   'Your positions and weights are private: saved in this browser and, if you use Sync my key bills, in your own secret Gist.';
 
 function wtSelect(key, cur, labelText, defLabel) {

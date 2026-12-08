@@ -348,16 +348,22 @@ function loadKeys(){var s={};try{s=JSON.parse(localStorage.getItem(keyName())||(
 function saveKeys(){localStorage.setItem(keyName(),JSON.stringify({add:KEYS.add||[],del:KEYS.del||[],ts:KEYS.ts||{}}))}
 function isKey(b){if(KEYS.add.indexOf(b.id)>=0)return true;if(KEYS.del.indexOf(b.id)>=0)return false;return !!b.key}
 function toggleKey(id){var b=D.bills.find(function(x){return x.id===id});var on=isKey(b);KEYS.add=KEYS.add.filter(function(x){return x!==id});KEYS.del=KEYS.del.filter(function(x){return x!==id});
- if(on)KEYS.del.push(id);else KEYS.add.push(id);KEYS.ts=KEYS.ts||{};KEYS.ts[id]=Date.now();saveKeys();if(window.MOKeySync)MOKeySync.schedulePush();tabs();render(true)}
+ var now=Date.now();if(on)KEYS.del.push(id);else KEYS.add.push(id);KEYS.ts=KEYS.ts||{};KEYS.ts[id]=now;saveKeys();
+ if(!on&&isWatch(id))unwatchId(id,now);   // Key and Watch are mutually exclusive: starring turns Watch off (both changes timestamped)
+ if(window.MOKeySync)MOKeySync.schedulePush();tabs();render(true)}
+function unwatchId(id,now){WATCH.add=WATCH.add.filter(function(x){return x!==id});WATCH.del=WATCH.del.filter(function(x){return x!==id});WATCH.del.push(id);WATCH.ts=WATCH.ts||{};WATCH.ts[id]=now;saveWatch()}
+function unkeyId(id,now){KEYS.add=KEYS.add.filter(function(x){return x!==id});KEYS.del=KEYS.del.filter(function(x){return x!==id});KEYS.del.push(id);KEYS.ts=KEYS.ts||{};KEYS.ts[id]=now;saveKeys()}
 var WATCH={add:[],del:[],ts:{}};
 function watchName(){return "mo-leg-watch-"+CFG.session_year}
 function loadWatch(){var s={};try{s=JSON.parse(localStorage.getItem(watchName())||"{}")}catch(e){}return window.MOKeySync&&MOKeySync.normList?MOKeySync.normList(s):(s.add=s.add||[],s.del=s.del||[],s.ts=s.ts||{},s)}
 function saveWatch(){localStorage.setItem(watchName(),JSON.stringify({add:WATCH.add||[],del:WATCH.del||[],ts:WATCH.ts||{}}))}
 function isWatch(b){var id=typeof b==="string"?b:b.id;if(WATCH.add.indexOf(id)>=0)return true;if(WATCH.del.indexOf(id)>=0)return false;return false}
 function toggleWatch(id){var on=isWatch(id);WATCH.add=WATCH.add.filter(function(x){return x!==id});WATCH.del=WATCH.del.filter(function(x){return x!==id});
- if(on)WATCH.del.push(id);else WATCH.add.push(id);WATCH.ts=WATCH.ts||{};WATCH.ts[id]=Date.now();saveWatch();if(window.MOKeySync)MOKeySync.schedulePush();tabs();render(true)}
+ var now=Date.now();if(on)WATCH.del.push(id);else WATCH.add.push(id);WATCH.ts=WATCH.ts||{};WATCH.ts[id]=now;saveWatch();
+ var b=D.bills.find(function(x){return x.id===id});if(!on&&b&&isKey(b))unkeyId(id,now);   // watching turns the Key star off (both changes timestamped)
+ if(window.MOKeySync)MOKeySync.schedulePush();tabs();render(true)}
 function watchBtn(b){var w=isWatch(b);return '<button type="button" class="wtch'+(w?" on":"")+'" data-w="'+esc(b.id)+'" aria-pressed="'+(w?"true":"false")+'" title="'+(w?"Stop watching this bill":"Watch this bill (not a key bill; not scored)")+'"><span aria-hidden="true">👁</span> Watch</button>'}
-// Scorecard rule: a bill counts if you marked it Supported/Opposed, unless it is watched but not a key bill.
+// Scorecard rule: a bill counts if you marked it Supported/Opposed, unless it is watched (watched bills are never key).
 function scorecardExcluded(id){var b=D.bills.find(function(x){return x.id===id});return isWatch(id)&&!(b?isKey(b):false)}
 var POSN={supported:"Supported",opposed:"Opposed",neutral:"Neutral"};
 function posName(){return "mo-leg-pos-"+CFG.session_year}
@@ -452,7 +458,15 @@ function tabs(){var n={key:0,watch:0,new:0,house:0,senate:0,jr:0,moving:0};D.bil
  var hc=(D.hearings||[]).length;var T=[["key","★ Key bills",n.key],["watch","👁 Watch",n.watch],["new","New bills",n.new],["house","House bills",n.house],["senate","Senate bills",n.senate],["jr","Joint resolutions",n.jr],["moving","Moving this week",n.moving],["cal","Hearings calendar",hc],["score","📊 Scorecard",scoreTabCount()],["pred","🔮 Predictions",window.predTabCount?predTabCount():0]];
  document.getElementById("tabs").innerHTML=T.map(function(t){return'<button data-tab="'+t[0]+'" class="'+(TAB===t[0]?"on":"")+'">'+t[1]+'<span class="n">'+t[2].toLocaleString()+'</span></button>'}).join("")}
 function opts(id,vals){var el=document.getElementById(id),first=el.options[0].outerHTML;el.innerHTML=first+vals.map(function(v){return'<option>'+esc(v)+'</option>'}).join("")}
+/* One-time cleanup of stored data (and data from an older tab) where a bill is both ★ Key and 👁 Watch: Key wins, Watch is removed.
+   Stored stars: MOKeySync.resolveExclusive. Built-in key bills (config key_bills, marked b.key) count as Key too, so a watched built-in key bill
+   has its Watch removed. Both removals are timestamped so they sync. Returns true if anything changed. */
+function enforceExclusive(){var ch=false;var sess={add:KEYS.add||[],del:KEYS.del||[],ts:KEYS.ts||{},watch:{add:WATCH.add||[],del:WATCH.del||[],ts:WATCH.ts||{}}};
+ if(window.MOKeySync&&MOKeySync.resolveExclusive&&MOKeySync.resolveExclusive(sess).length){WATCH=sess.watch||{add:[],del:[],ts:{}};saveWatch();ch=true}
+ (WATCH.add||[]).slice().forEach(function(id){var b=D.bills.find(function(x){return x.id===id});if(b&&b.key&&isKey(b)){unwatchId(id,Math.max(Date.now(),+(WATCH.ts||{})[id]||0)+1);ch=true}});
+ return ch}
 function init(d){D=d;CFG=d.config;KEYS=loadKeys();POS=loadPos();WT=loadWt();WATCH=loadWatch();
+ if(enforceExclusive()&&window.MOKeySync)MOKeySync.schedulePush();
  document.getElementById("title").textContent=(CFG.title||"Bill Tracker")+" · "+(CFG.session_label||"");
  document.getElementById("gen").textContent="Updated "+ct(d.generated);
  if(CFG.preview){var p=document.getElementById("preview");p.style.display="block";p.textContent="PREVIEW · "+(CFG.preview_note||"")}
@@ -470,6 +484,7 @@ function collectKeySessions(){
  var out={},cur=String(CFG.session_year);out[cur]=MOKeySync.norm(KEYS);out[cur].positions=MOKeySync.normPos(POS);
  var cw=MOKeySync.normW(WT);if(Object.keys(cw).length)out[cur].weights=cw;
  var ct_=MOKeySync.normList(WATCH);if(ct_.add.length||ct_.del.length)out[cur].watch=ct_;
+ MOKeySync.resolveExclusive&&MOKeySync.resolveExclusive(out[cur]);
  var years={};
  try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i),m=/^mo-leg-(keys|pos|wt|watch)-(\d+)$/.exec(k);if(m)years[m[2]]=1}}catch(e){}
  Object.keys(years).forEach(function(y){if(y===cur)return;
@@ -479,7 +494,8 @@ function collectKeySessions(){
   out[y]=MOKeySync.norm(ks);out[y].positions=MOKeySync.normPos(ps);
   ws=MOKeySync.normW(ws);if(Object.keys(ws).length)out[y].weights=ws;
   var xs={};try{xs=JSON.parse(localStorage.getItem("mo-leg-watch-"+y)||"{}")}catch(e){}
-  xs=MOKeySync.normList(xs);if(xs.add.length||xs.del.length)out[y].watch=xs});
+  xs=MOKeySync.normList(xs);if(xs.add.length||xs.del.length)out[y].watch=xs;
+  MOKeySync.resolveExclusive&&MOKeySync.resolveExclusive(out[y])});
  return out}
 function applyKeySessions(sessions){
  Object.keys(sessions||{}).forEach(function(y){
@@ -487,9 +503,10 @@ function applyKeySessions(sessions){
   var ps=MOKeySync.normPos(sessions[y]&&sessions[y].positions);
   var ws=MOKeySync.normW(sessions[y]&&sessions[y].weights);
   var xs=MOKeySync.normList(sessions[y]&&sessions[y].watch);
+  var ex={add:n.add,del:n.del,ts:n.ts,watch:xs};if(MOKeySync.resolveExclusive)MOKeySync.resolveExclusive(ex);xs=ex.watch||{add:[],del:[],ts:{}};
   if(String(y)===String(CFG.session_year)){KEYS=n;saveKeys();POS=ps;savePos();WT=ws;saveWt();WATCH=xs;saveWatch()}
   else{localStorage.setItem("mo-leg-keys-"+y,JSON.stringify(n));localStorage.setItem("mo-leg-pos-"+y,JSON.stringify(ps));localStorage.setItem("mo-leg-wt-"+y,JSON.stringify(ws));localStorage.setItem("mo-leg-watch-"+y,JSON.stringify(xs))}
- });tabs();render(true)}
+ });if(D&&enforceExclusive()&&window.MOKeySync)MOKeySync.schedulePush();tabs();render(true)}
 function setSyncStatus(state,msg){
  var el=document.getElementById("syncstat"),btn=document.getElementById("syncbtn");
  var on=!!(window.MOKeySync&&MOKeySync.getToken());
