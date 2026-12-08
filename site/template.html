@@ -270,6 +270,8 @@ html.dark .sbtn:hover,html.dark .scbtn:hover,html.dark .pvbtn:hover{border-color
 .scbk{font:700 12px Montserrat,system-ui,sans-serif;letter-spacing:2px;color:var(--g)}.scbt2{font:900 19px Bitter,Georgia,serif}
 @media(max-width:600px){.controls select,.controls input{min-width:0;max-width:100%}#sources{overflow-x:auto}header .logo{height:38px}header h1{font-size:16px}header{gap:8px}.afoot{margin:8px 10px 20px}}
 @media print{header .logo{display:none}.afoot{display:none}.scbrand{border-bottom:4px solid #F7AA00!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.scbk{color:#545960!important}a{text-decoration:none}}
+.kwsec{grid-column:1/-1;margin:6px 0 0;font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px;padding:4px 2px;border-bottom:2px solid var(--line)}
+.kwsec .n{font-size:12px;font-weight:600;opacity:.7;background:var(--chip);border-radius:10px;padding:1px 8px}
 </style>
 <script>(function(){var k="mo-leg-dark",s=localStorage.getItem(k),u=(location.search.match(/theme=(dark|light)/)||[])[1],d=u?u==="dark":s?s==="1":matchMedia("(prefers-color-scheme: dark)").matches;function a(v){document.documentElement.classList.toggle("dark",v);var b=document.getElementById("darkbtn");if(b)b.textContent=v?"☀️ Light mode":"🌙 Dark mode"}a(d);document.addEventListener("DOMContentLoaded",function(){a(d);document.getElementById("darkbtn").onclick=function(){d=!d;localStorage.setItem(k,d?"1":"0");a(d)}})})()</script>
 <script>window.ALIGNED_LOGO_LIGHT="__LOGO_LIGHT__"</script>
@@ -335,7 +337,14 @@ html.dark .sbtn:hover,html.dark .scbtn:hover,html.dark .pvbtn:hover{border-color
 <script src="scorecard-ui.js"></script>
 <script src="predict-ui.js"></script>
 <script>
-var OPEN={},FULL=null,FULLP=null,D,KEYS,TAB=((location.search.match(/tab=(\w+)/)||[])[1])||"key",SHOWN=120,CFG;
+/* Top tabs. ★ Key bills and 👁 Watch are toggles that can both be on: TAB is "key", "watch", "key,watch", "all" (neither) or another tab.
+   ?tab=key and ?tab=watch still work; ?tab=key,watch (either order) opens both; ?tab=all shows every bill. */
+function parseTab(search){var m=/[?&]tab=([^&#]*)/.exec(search||"");if(!m)return "key";var parts=decodeURIComponent(m[1]).toLowerCase().split(",").map(function(x){return x.trim()}).filter(Boolean);
+ var k=parts.indexOf("key")>=0,w=parts.indexOf("watch")>=0;if(parts.length&&parts.every(function(x){return x==="key"||x==="watch"}))return k&&w?"key,watch":k?"key":"watch";return parts[0]||"key"}
+function kwOn(which){return TAB===which||TAB==="key,watch"}
+function setTabUrl(){try{var u=new URL(location.href);if(TAB==="key")u.searchParams.delete("tab");else u.searchParams.set("tab",TAB);if(history.replaceState)history.replaceState(null,"",u.pathname+u.search.replace(/%2C/gi,",")+u.hash)}catch(e){}}
+function clickTab(id){if(id==="key"||id==="watch"){var k=kwOn("key"),w=kwOn("watch");if(id==="key")k=!k;else w=!w;TAB=k&&w?"key,watch":k?"key":w?"watch":"all"}else TAB=id;setTabUrl()}
+var OPEN={},FULL=null,FULLP=null,D,KEYS,TAB=parseTab(location.search),SHOWN=120,CFG;
 var MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
 function fd(s){if(!s)return"";var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s);if(m)return MON[+m[2]-1]+" "+(+m[3])+", "+m[1];return s}
 function ct(iso){var d=new Date(iso);var p=new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",year:"numeric",month:"long",day:"numeric",hour:"numeric",minute:"2-digit"}).formatToParts(d),o={};p.forEach(function(x){o[x.type]=x.value});return o.month+" "+o.day+", "+o.year+" at "+o.hour+":"+o.minute+" "+o.dayPeriod+" CT"}
@@ -424,7 +433,7 @@ function shiftDay(iso,n){var p=iso.split("-").map(Number),d=new Date(Date.UTC(p[
 function isNewBill(b){if(b.filed_date){var t=ctDay(),y=shiftDay(t,-1);return b.filed_date===t||b.filed_date===y}
  if(b.first_seen){var ms=Date.parse(b.first_seen);return !isNaN(ms)&&ms<=Date.now()+36e5&&Date.now()-ms<=48*36e5}return false}
 function newSortKey(b){if(b.filed_date)return b.filed_date+"T23:59:59";return b.first_seen||""}
-function inTab(b){if(TAB==="key")return isKey(b);if(TAB==="watch")return isWatch(b);if(TAB==="new")return isNewBill(b);if(TAB==="house")return b.chamber==="House"&&!/JR$/.test(b.type);if(TAB==="senate")return b.chamber==="Senate"&&!/JR$/.test(b.type);if(TAB==="jr")return /JR$/.test(b.type);if(TAB==="moving")return !!b.moving;return true}
+function inTab(b){if(TAB==="key")return isKey(b);if(TAB==="watch")return isWatch(b);if(TAB==="key,watch")return isKey(b)||isWatch(b);if(TAB==="new")return isNewBill(b);if(TAB==="house")return b.chamber==="House"&&!/JR$/.test(b.type);if(TAB==="senate")return b.chamber==="Senate"&&!/JR$/.test(b.type);if(TAB==="jr")return /JR$/.test(b.type);if(TAB==="moving")return !!b.moving;return true}
 function anyFilter(){return [document.getElementById("q").value.trim(),fsp.value,fcm.value,ftp.value,fst.value,fpt.value,fpos&&fpos.value,fchg.checked].some(Boolean)}
 function filtered(){var q=document.getElementById("q").value.trim().toLowerCase().replace(/\s+/g," "),sp=fsp.value,cm=fcm.value,tp=ftp.value,st=fst.value,pt=fpt.value,ch=fchg.checked;
  var qn=q.replace(/\s/g,"");
@@ -432,6 +441,14 @@ function filtered(){var q=document.getElementById("q").value.trim().toLowerCase(
   if(q){var hay=(b.label+" "+b.id+" "+(b.bill_string||"")+" "+(b.short_title||"")+" "+b.title+" "+((b.sponsor||{}).name||"")+" "+(b.topics||[]).join(" ")+" "+(b.committee||"")).toLowerCase();if(hay.indexOf(q)<0&&hay.replace(/\s/g,"").indexOf(qn)<0)return false}return true});
  var s=srt.value;if(TAB==="new"&&s==="num")r.sort(function(a,b){return newSortKey(b).localeCompare(newSortKey(a))||(b.number-a.number)});else if(s==="recent")r.sort(function(a,b){return((b.last_action||{}).date||"").localeCompare((a.last_action||{}).date||"")});else if(s==="stage")r.sort(function(a,b){return b.stage-a.stage||((b.last_action||{}).date||"").localeCompare((a.last_action||{}).date||"")});
  return r}
+/* Both toggles on: two labeled sections, Key bills first, then Watched bills (a bill is never both). */
+function combinedHtml(r){var shown=r.slice(0,SHOWN),k=shown.filter(isKey),w=shown.filter(function(b){return isWatch(b)&&!isKey(b)});
+ var nk=r.filter(isKey).length,nw=r.filter(function(b){return isWatch(b)&&!isKey(b)}).length;
+ var sec=function(cls,label,n){return '<h3 class="kwsec '+cls+'">'+label+'<span class="n">'+n.toLocaleString()+'</span></h3>'};
+ var h="";
+ if(k.length)h+=sec("k","★ Key bills",nk)+k.map(card).join("");
+ if(w.length)h+=sec("w","👁 Watched bills",nw)+w.map(card).join("");
+ return h}
 function render(keep){var cal=document.getElementById("cal"),g=document.getElementById("grid"),c=document.getElementById("controls"),sc=document.getElementById("score"),pv=document.getElementById("predv");
  if(TAB==="pred"){g.style.display="none";g.innerHTML="";c.style.display="none";more.style.display="none";cal.style.display="none";sc.hidden=true;sc.innerHTML="";document.getElementById("count").textContent="";document.getElementById("note").textContent="";pv.hidden=false;if(window.renderPredTab)renderPredTab(pv);return}
  pv.hidden=true;pv.innerHTML="";
@@ -441,7 +458,7 @@ function render(keep){var cal=document.getElementById("cal"),g=document.getEleme
  cal.style.display="none";g.style.display="";c.style.display="";if(!keep)SHOWN=120;var r=filtered();
  document.getElementById("note").textContent=TAB==="new"?"The House and Senate publish the filed or prefiled date without a time, so this tab counts bills whose official filed date is today or yesterday (Central Time). If a bill has no official date, it is counted from when this site first saw it, over the last 48 hours. Newest first.":TAB==="moving"?(D.moving_note||"")+" Includes bills with an upcoming hearing, on a floor calendar, or with an action in the last 7 days.":TAB==="key"&&!r.length?"":"";
  document.getElementById("count").textContent=r.length.toLocaleString()+" bill"+(r.length===1?"":"s")+(r.length>SHOWN?" · showing "+SHOWN:"")+(fpos&&fpos.value?" · position: "+(fpos.value==="none"?"No position":POSN[fpos.value]):"");
- g.innerHTML=r.length?r.slice(0,SHOWN).map(card).join(""):'<div class="empty">'+(!D.bills.length?"<b>No bills prefiled yet for the "+esc(CFG.session_label||"session")+".</b><br>House and Senate prefiling opens December 1. Bills show up here within about an hour of being posted on house.mo.gov and senate.mo.gov (December checks run hourly 7 AM–9 PM Central).":TAB==="key"&&!anyFilter()?"No key bills yet. Tap ☆ Key on any bill to add it here.":TAB==="watch"&&!D.bills.some(isWatch)?"<b>No watched bills yet.</b><br>Tap 👁 Watch, just to the right of ☆ Key on any bill, to follow it here. Watched bills are private to you and sync with your key bills. A bill that is only watched (not starred as key) is left out of the scorecard.":TAB==="new"&&!D.bills.some(isNewBill)?"<b>No new bills in the last 48 hours.</b><br>Bills appear here when the House or Senate posts them with a filed or prefiled date of today or yesterday.":"No bills match these filters.")+'</div>';
+ g.innerHTML=r.length?(TAB==="key,watch"?combinedHtml(r):r.slice(0,SHOWN).map(card).join("")):'<div class="empty">'+(!D.bills.length?"<b>No bills prefiled yet for the "+esc(CFG.session_label||"session")+".</b><br>House and Senate prefiling opens December 1. Bills show up here within about an hour of being posted on house.mo.gov and senate.mo.gov (December checks run hourly 7 AM–9 PM Central).":TAB==="key"&&!anyFilter()?"No key bills yet. Tap ☆ Key on any bill to add it here.":TAB==="key,watch"&&!anyFilter()?"<b>No key or watched bills yet.</b><br>Tap ☆ Key or 👁 Watch on any bill to add it here.":TAB==="watch"&&!D.bills.some(isWatch)?"<b>No watched bills yet.</b><br>Tap 👁 Watch, just to the right of ☆ Key on any bill, to follow it here. Watched bills are private to you and sync with your key bills. A bill that is only watched (not starred as key) is left out of the scorecard.":TAB==="new"&&!D.bills.some(isNewBill)?"<b>No new bills in the last 48 hours.</b><br>Bills appear here when the House or Senate posts them with a filed or prefiled date of today or yesterday.":"No bills match these filters.")+'</div>';
  more.style.display=r.length>SHOWN?"block":"none";
  if(POSFOCUS){var pf=document.getElementById(POSFOCUS);if(pf&&document.activeElement!==pf)pf.focus()}}
 function calendar(){var cal=document.getElementById("cal"),hs=D.hearings||[],keys={};D.bills.forEach(function(b){if(isKey(b))keys[b.id]=1});
@@ -456,7 +473,8 @@ function calendar(){var cal=document.getElementById("cal"),hs=D.hearings||[],key
  cal.innerHTML=h}
 function tabs(){var n={key:0,watch:0,new:0,house:0,senate:0,jr:0,moving:0};D.bills.forEach(function(b){if(isKey(b))n.key++;if(isWatch(b))n.watch++;if(isNewBill(b))n.new++;if(/JR$/.test(b.type))n.jr++;else if(b.chamber==="House")n.house++;else n.senate++;if(b.moving)n.moving++});
  var hc=(D.hearings||[]).length;var T=[["key","★ Key bills",n.key],["watch","👁 Watch",n.watch],["new","New bills",n.new],["house","House bills",n.house],["senate","Senate bills",n.senate],["jr","Joint resolutions",n.jr],["moving","Moving this week",n.moving],["cal","Hearings calendar",hc],["score","📊 Scorecard",scoreTabCount()],["pred","🔮 Predictions",window.predTabCount?predTabCount():0]];
- document.getElementById("tabs").innerHTML=T.map(function(t){return'<button data-tab="'+t[0]+'" class="'+(TAB===t[0]?"on":"")+'">'+t[1]+'<span class="n">'+t[2].toLocaleString()+'</span></button>'}).join("")}
+ document.getElementById("tabs").innerHTML=T.map(function(t){var on=(t[0]==="key"||t[0]==="watch")?kwOn(t[0]):TAB===t[0];var toggle=(t[0]==="key"||t[0]==="watch")?' aria-pressed="'+(on?"true":"false")+'"':' aria-pressed="'+(on?"true":"false")+'"';
+  return'<button data-tab="'+t[0]+'" class="'+(on?"on":"")+'"'+toggle+'>'+t[1]+'<span class="n">'+t[2].toLocaleString()+'</span></button>'}).join("")}
 function opts(id,vals){var el=document.getElementById(id),first=el.options[0].outerHTML;el.innerHTML=first+vals.map(function(v){return'<option>'+esc(v)+'</option>'}).join("")}
 /* One-time cleanup of stored data (and data from an older tab) where a bill is both ★ Key and 👁 Watch: Key wins, Watch is removed.
    Stored stars: MOKeySync.resolveExclusive. Built-in key bills (config key_bills, marked b.key) count as Key too, so a watched built-in key bill
@@ -564,7 +582,7 @@ function setupKeySync(){
  var fromHash=MOKeySync.decodeHash(location.hash||"");
  if(fromHash)offerImport(fromHash);
  if(MOKeySync.getToken())MOKeySync.pullAndMerge().catch(function(){})}
-document.addEventListener("click",function(e){var t=e.target.closest("[data-tab]");if(t){TAB=t.dataset.tab;tabs();render();return}var k=e.target.closest("[data-k]");if(k){toggleKey(k.dataset.k);return}var wb=e.target.closest("[data-w]");if(wb){toggleWatch(wb.dataset.w);return}var sb=e.target.closest("[data-s]");if(sb){var id=sb.dataset.s;if(OPEN[id]){delete OPEN[id];render(true);return}OPEN[id]=1;render(true);
+document.addEventListener("click",function(e){var t=e.target.closest("[data-tab]");if(t){clickTab(t.dataset.tab);tabs();render();return}var k=e.target.closest("[data-k]");if(k){toggleKey(k.dataset.k);return}var wb=e.target.closest("[data-w]");if(wb){toggleWatch(wb.dataset.w);return}var sb=e.target.closest("[data-s]");if(sb){var id=sb.dataset.s;if(OPEN[id]){delete OPEN[id];render(true);return}OPEN[id]=1;render(true);
   if(!FULL){FULLP=FULLP||fetch("data/summaries-full.json?"+D.generated).then(function(r){return r.json()});FULLP.then(function(j){FULL=j;render(true)}).catch(function(){delete OPEN[id];FULLP=null;render(true);alert("Could not load the full summary. Use the official summary link instead.")})}return}
  var c=e.target.closest("[data-t]");if(c){ftp.value=c.dataset.t;if(TAB==="key"||TAB==="cal"){TAB="all"}render();tabs();window.scrollTo({top:document.getElementById("tabs").offsetTop,behavior:"smooth"})}});
 var fsp,fcm,ftp,fst,fpt,fpos,fchg,srt,more;
