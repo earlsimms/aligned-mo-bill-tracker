@@ -5,7 +5,7 @@ Supported/Opposed positions, New bills, legislator scorecards (printable), Predi
 https://earlsimms.github.io/aligned-mo-bill-tracker/ (repo earlsimms/aligned-mo-bill-tracker). Updates hourly January–May and hourly 7 AM–9 PM Central in December.
 
 This is an Aligned-branded copy of earlsimms/mo-legislature-2027 (same data pipeline, same features). The two trackers are independent:
-separate repos, separate scheduled runs, and separate private sync (below). Missouri only.
+separate repos and separate scheduled runs, but they share one private sync (same secret Gist and same browser storage keys, see below), so key stars, Watch, positions and weights are identical on both. Missouri only.
 
 ## Aligned branding
 Follows *Aligned Brand Standards* (Jan 2018): Yellow `#F7AA00`, Dark Gray `#545960`, Medium Gray `#A8AAAF`, Aqua `#A8D1BF`, Warm Red `#F44702`.
@@ -53,7 +53,7 @@ Chrome does not sync `localStorage`, so stars on one computer do not appear on a
 4. Under Account permissions, set **Gists** to **Read and write**. Leave every other permission as No access.
 5. Generate the token, copy it, and paste it into the dialog. It is stored only in that browser, never in this repository, the page address, or the server.
 
-The page then finds or creates a **secret** Gist named with the description “Aligned MO Bill Tracker — private key bills” (file `aligned-mo-bill-tracker-key-bills.json`). The second computer uses the same steps and the same GitHub account; it finds that Gist by the description. Each person who connects uses their own token and their own Gist, so you only ever see your own stars. Disconnect clears the token from that browser; the stars stay there.
+The page then finds or creates a **secret** Gist named with the description “Missouri General Assembly Bill Tracker — private key bills” (file `mo-bill-tracker-key-bills.json`). The second computer uses the same steps and the same GitHub account; it finds that Gist by the description. Each person who connects uses their own token and their own Gist, so you only ever see your own stars. Disconnect clears the token from that browser; the stars stay there.
 
 If you don’t see a Gists permission, use a [classic token](https://github.com/settings/tokens/new?scopes=gist&description=Bill%20tracker%20key%20bills) and check only the **gist** scope.
 
@@ -62,7 +62,7 @@ Without a token, **Copy my key bills link** puts your stars in the URL hash. Ope
 ## Watch (👁)
 Every bill card has a **👁 Watch** button directly to the right of the ★ Key star (the two stay side by side; on narrow cards they wrap together under the status badge). Watch is independent of the star: a bill can be watched without being key, and both can be on.
 - The **👁 Watch** tab, right after ★ Key bills, lists only watched bills (with a count). `?tab=watch` opens it directly.
-- Watched bills are private to each visitor, saved per session year in localStorage `aligned-mo-leg-watch-{year}` as `{add, del, ts}` (same shape as the stars), and synced through the same secret Gist under `sessions.{year}.watch`. The newest change wins for each bill; un-watching is saved in `del` with a timestamp, so removals sync. Older Gists without `watch` keep working and are not changed until something is watched. **Copy my key bills link** includes watched bills.
+- Watched bills are private to each visitor, saved per session year in localStorage `mo-leg-watch-{year}` as `{add, del, ts}` (same shape as the stars), and synced through the same secret Gist under `sessions.{year}.watch`. The newest change wins for each bill; un-watching is saved in `del` with a timestamp, so removals sync. Older Gists without `watch` keep working and are not changed until something is watched. **Copy my key bills link** includes watched bills.
 - **Scorecard rule:** a bill counts on the scorecard if you marked it Supported or Opposed, unless it is watched but not a key bill. If a bill is both ★ Key and 👁 Watch, the key designation wins and it still counts. A roll call covering several bills is left out only if every bill on it is watch-only. Stars themselves never decided scoring (before this change every Supported/Opposed bill counted).
 
 ## Position (Supported / Opposed / Neutral)
@@ -70,7 +70,7 @@ Each card has a **Position** dropdown under its bill number, with the options No
 
 The **Position** filter in the controls row (All positions / Supported / Opposed / Neutral / No position) works together with the tabs (including New bills and Key bills), search and the other filters.
 
-Positions are private to each user, like the stars. They are saved in that browser (localStorage `aligned-mo-leg-pos-{year}`, one list per session). If you connect **Sync my key bills**, they go into the same secret Gist file as the stars, under `sessions.{year}.positions`, for example `{"HB31": {"p": "supported", "ts": 1733600000000}}`. Setting a position back to No position is saved as `{"p": "", "ts": …}`, so the removal syncs too. When two copies disagree, the newest change wins for each bill; if the timestamps are equal, the copy in this browser is kept. Existing Gists that only have stars keep working, and an empty `positions` entry is not written. **Copy my key bills link** also includes positions.
+Positions are private to each user, like the stars. They are saved in that browser (localStorage `mo-leg-pos-{year}`, one list per session). If you connect **Sync my key bills**, they go into the same secret Gist file as the stars, under `sessions.{year}.positions`, for example `{"HB31": {"p": "supported", "ts": 1733600000000}}`. Setting a position back to No position is saved as `{"p": "", "ts": …}`, so the removal syncs too. When two copies disagree, the newest change wins for each bill; if the timestamps are equal, the copy in this browser is kept. Existing Gists that only have stars keep working, and an empty `positions` entry is not written. **Copy my key bills link** also includes positions.
 
 ## Official bill summaries (every card)
 Each card shows the chamber's own published summary for the bill's most current version, labeled with that version
@@ -102,7 +102,7 @@ The **📊 Scorecard** tab scores every legislator on recorded floor votes, usin
 - **What counts:** only bills you mark Supported or Opposed, and only these floor votes (`scored_by_default` in `data/votes.json`): perfection, third reading (incl. conference version), final passage, conference committee reports, Senate/House changes adopted, adoption (resolutions), veto overrides. Amendments, previous question, emergency clauses, quorum calls, journal approval and other procedural votes are not scored. A vote that was successfully reconsidered is dropped (the new vote replaces it). A single roll call on several bills you gave different positions is skipped.
 - **Score** = weighted matches ÷ weighted Yes/No votes cast. A Yes on a Supported bill or a No on an Opposed bill is a match. Absent and Present are shown separately and never count against the member. Members are scored only on votes in their own chamber.
 - **Weights:** each bill has a weight 1–5 (default 1), set on the bill card next to Position (appears once the bill is Supported/Opposed) or in the Scorecard tab's "Bills with floor votes" list. In a legislator's detail view each vote has its own weight dropdown ("Bill weight (n)" or 1–5) to override one vote. If a roll call covers several bills, the largest bill weight applies.
-- **Private and synced:** weights are saved in localStorage `aligned-mo-leg-wt-{year}` and in the same secret Gist as stars and positions under `sessions.{year}.weights`, e.g. `{"HB31": {"w": 3, "ts": …}, "vote:H2027-012-004": {"w": 5, "ts": …}}`. Removing a per-vote override is saved as `w: 0` and a bill weight reset is saved as `w: 1`, so removals sync. Newest change wins per key; older Gists without weights keep working. **Copy my key bills link** includes weights.
+- **Private and synced:** weights are saved in localStorage `mo-leg-wt-{year}` and in the same secret Gist as stars and positions under `sessions.{year}.weights`, e.g. `{"HB31": {"w": 3, "ts": …}, "vote:H2027-012-004": {"w": 5, "ts": …}}`. Removing a per-vote override is saved as `w: 0` and a bill weight reset is saved as `w: 1`, so removals sync. Newest change wins per key; older Gists without weights keep working. **Copy my key bills link** includes weights.
 - **Views:** member list with chamber, party, search and sort filters, **Download CSV**, and **Print all scorecards** (one Aligned-branded page per legislator). Clicking a member shows every scored vote (bill, stage/motion, date, their vote, match/miss, weight, journal page and House roll-call PDF), with **Print scorecard** and a per-member CSV.
 
 ### Vote data (`fetcher/votes.py` → `site/data/votes.json`)

@@ -1,5 +1,5 @@
 """Aligned branding checks: no leftover Missouri Strategies branding, brand colors/fonts present, logo files valid and
-undistorted, favicon set, separate private-sync identity from the Missouri Strategies tracker, and readable
+undistorted, favicon set, the same private-sync identity as the Missouri Strategies tracker, and readable
 text contrast (WCAG AA) for the main controls in light and dark mode."""
 import base64, io, json, re, struct, sys, threading, http.server, socketserver, subprocess
 from pathlib import Path
@@ -42,12 +42,13 @@ check(abs(r - dims["aligned-logo-light"][0] / dims["aligned-logo-light"][1]) < 0
 check(abs(r - 1998 / 359) < 0.05, f"logo aspect ratio is the original's (not distorted): {r:.2f}")
 check(dims["aligned-mark-128"][0] == dims["aligned-mark-128"][1], "favicon is square")
 
-# --- separate private sync --------------------------------------------------------------------------
+# --- private sync is shared with the Missouri Strategies tracker (same gist, same file, same browser storage keys) ---
 ks = (ROOT / "site" / "key-sync.js").read_text()
-check('"Aligned MO Bill Tracker — private key bills"' in ks and "aligned-mo-bill-tracker-key-bills.json" in ks, "own gist description and filename")
-check('"aligned-mo-leg-gist-token"' in ks and '"aligned-mo-leg-gist-id"' in ks, "own browser storage keys (same github.io origin as the other tracker)")
-allsrc = tpl + ks + (ROOT / "site" / "scorecard-ui.js").read_text() + (ROOT / "site" / "predict-ui.js").read_text()
-check(not re.search(r"[\"'`]mo-leg-", allsrc), "no storage key shared with the Missouri Strategies tracker")
+check('"Missouri General Assembly Bill Tracker — private key bills"' in ks and '"mo-bill-tracker-key-bills.json"' in ks, "same gist description and filename as the Missouri Strategies tracker")
+check('"mo-leg-gist-token"' in ks and '"mo-leg-gist-id"' in ks, "same browser storage keys (same github.io origin, so the token and stars are shared)")
+for key in ("mo-leg-keys-", "mo-leg-watch-", "mo-leg-pos-", "mo-leg-wt-"):
+    check(key in tpl, f"storage key {key}<year> used")
+check("aligned-mo-leg" not in tpl + ks, "no separate Aligned storage keys")
 
 # --- rendered checks --------------------------------------------------------------------------------
 def lum(rgb):

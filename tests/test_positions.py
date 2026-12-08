@@ -14,7 +14,7 @@ FIXTURE["bills"].append(dict(FIXTURE["bills"][0], id="HB32", number=32, label="H
                              title="Education funding", short_title="Education funding"))
 base.FIXTURE.clear(); base.FIXTURE.update(FIXTURE)
 
-FILE = "aligned-mo-bill-tracker-key-bills.json"
+FILE = "mo-bill-tracker-key-bills.json"
 TOKEN = base.TOKEN
 
 
@@ -24,7 +24,7 @@ def gist_sessions():
 
 def seed_gist(sessions):
     base.GISTS.clear()
-    base.GISTS.append({"id": "1", "description": "Aligned MO Bill Tracker — private key bills",
+    base.GISTS.append({"id": "1", "description": "Missouri General Assembly Bill Tracker — private key bills",
                        "public": False, "files": {FILE: {"filename": FILE, "content": json.dumps({"v": 1, "sessions": sessions}), "truncated": False}}})
 
 
@@ -80,7 +80,7 @@ def main():
         page.focus('select[data-pos="HB31"]'); pos(page, "HB31", "supported"); pos(page, "HB32", "opposed")
         check(page.locator("#grid .bill:has(select[data-pos=HB31]) .poslbl").inner_text().strip().endswith("Supported"), "Supported label shown on HB 31")
         check(page.evaluate("document.activeElement && document.activeElement.id") == "pos-HB32", "focus stays on the changed select after re-render")
-        saved = json.loads(page.evaluate("localStorage.getItem('aligned-mo-leg-pos-2027')"))
+        saved = json.loads(page.evaluate("localStorage.getItem('mo-leg-pos-2027')"))
         check(saved["HB31"]["p"] == "supported" and saved["HB32"]["p"] == "opposed", "saved in per-session localStorage")
         page.reload(wait_until="networkidle"); page.wait_for_timeout(300)
         check(page.input_value('select[data-pos="HB31"]') == "supported", "position persists after reload")
@@ -126,7 +126,7 @@ def main():
         for theme in ("light", "dark"):
             ctx, page, logs = new_page()
             page.goto(origin + f"?theme={theme}&tab=house", wait_until="networkidle")
-            page.evaluate("""() => localStorage.setItem('aligned-mo-leg-pos-2027', JSON.stringify({HB31:{p:'supported',ts:1}}))""")
+            page.evaluate("""() => localStorage.setItem('mo-leg-pos-2027', JSON.stringify({HB31:{p:'supported',ts:1}}))""")
             page.reload(wait_until="networkidle"); page.wait_for_timeout(300)
             pos(page, "HB32", "opposed")
             ratios = page.evaluate("""() => {
@@ -189,7 +189,7 @@ def main():
         seed_gist({"2027": {"add": [], "positions": {"SB1": {"p": "neutral", "ts": 5000}}}})
         ctxC, C, logsC = new_page()
         C.goto(origin + "?theme=light&tab=senate", wait_until="networkidle")
-        C.evaluate("() => localStorage.setItem('aligned-mo-leg-pos-2027', JSON.stringify({SB1:{p:'supported',ts:100},SB2:{p:'opposed',ts:100}}))")
+        C.evaluate("() => localStorage.setItem('mo-leg-pos-2027', JSON.stringify({SB1:{p:'supported',ts:100},SB2:{p:'opposed',ts:100}}))")
         C.reload(wait_until="networkidle"); C.wait_for_timeout(200)
         connect(C)
         check(C.input_value('select[data-pos="SB1"]') == "neutral", "newer remote position wins conflict")
