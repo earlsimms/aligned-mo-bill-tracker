@@ -27,7 +27,7 @@ They were made from `Aligned_Logo.png` (2387×375, with the tagline): background
 
 Run locally: `pip install beautifulsoup4 lxml curl_cffi pymupdf numpy`, then
 `python3 -m fetcher.fetch && python3 build_page.py && cd site && python3 -m http.server` → http://localhost:8000
-(`?theme=dark`, `?tab=moving|cal|house|senate|jr|score|pred` and `?pv=SB1` (open a bill's predicted votes) work in the URL).
+(`?theme=dark`, `?tab=moving|cal|house|senate|jr|score|pred`, `?tab=key,watch` (Key and Watch together), `?tab=all` and `?pv=SB1` (open a bill's predicted votes) work in the URL).
 
 ## Data sources (all official, no API keys)
 - **House:** `documents.house.mo.gov/xml/{YY}{n}-BillList.XML` + one XML per bill (actions, sponsor, subjects, bill text, summaries,
@@ -58,6 +58,15 @@ The page then finds or creates a **secret** Gist named with the description “M
 If you don’t see a Gists permission, use a [classic token](https://github.com/settings/tokens/new?scopes=gist&description=Bill%20tracker%20key%20bills) and check only the **gist** scope.
 
 Without a token, **Copy my key bills link** puts your stars in the URL hash. Opening the link on another computer offers to merge them. Anyone who has that link could import those stars, so treat it like a private note. Visitors who never use Sync keep their stars only in their own browser.
+
+## Top tabs: ★ Key bills and 👁 Watch can be on together
+The **★ Key bills** and **👁 Watch** buttons at the top are toggles, and both can be on at the same time (this is only about these top buttons; the Key and Watch buttons on each bill card are still mutually exclusive).
+- **Both on:** one screen with two labeled sections, **★ Key bills** first and then **👁 Watched bills**, each with its count. (A bill is never both, so nothing appears twice.)
+- **One on:** only that list. **Both off:** all bills.
+- The other tabs (New bills, House, Senate, …, Scorecard, Predictions) are single-select: clicking one clears the Key and Watch toggles.
+- A toggle that is on looks pressed and has `aria-pressed="true"`. The counts on the buttons stay.
+- **Links:** `?tab=key,watch` opens both (either order works). The old `?tab=key` and `?tab=watch` links still work. `?tab=all` shows every bill. Clicking the toggles updates the address, so the link can be copied or bookmarked. With no `tab` in the address the page opens on ★ Key bills, as before.
+- The 🔮 Predictions tab is unchanged and still lists key and watched bills.
 
 ## Watch (👁)
 Every bill card has a **👁 Watch** button directly to the right of the ★ Key star (the two stay side by side; on narrow cards they wrap together under the status badge). **Key and Watch are mutually exclusive:** turning on ★ Key turns off 👁 Watch on that bill, and turning on 👁 Watch turns off ★ Key. Both changes are saved with the same timestamp, so they sync to your other computers and to the Aligned tracker (same secret Gist). If older saved data (this browser or the Gist) has a bill marked as both, ★ Key wins and 👁 Watch is removed, and that cleanup is saved with a timestamp that beats the old watch entry, so it syncs too. An older open tab that adds the watch back without turning Key off is resolved to Key again the next time the data is merged.
