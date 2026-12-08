@@ -271,7 +271,7 @@ html.dark .sbtn:hover,html.dark .scbtn:hover,html.dark .pvbtn:hover{border-color
 @media(max-width:600px){.controls select,.controls input{min-width:0;max-width:100%}#sources{overflow-x:auto}header .logo{height:38px}header h1{font-size:16px}header{gap:8px}.afoot{margin:8px 10px 20px}}
 @media print{header .logo{display:none}.afoot{display:none}.scbrand{border-bottom:4px solid #F7AA00!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.scbk{color:#545960!important}a{text-decoration:none}}
 </style>
-<script>(function(){var k="aligned-mo-leg-dark",s=localStorage.getItem(k),u=(location.search.match(/theme=(dark|light)/)||[])[1],d=u?u==="dark":s?s==="1":matchMedia("(prefers-color-scheme: dark)").matches;function a(v){document.documentElement.classList.toggle("dark",v);var b=document.getElementById("darkbtn");if(b)b.textContent=v?"☀️ Light mode":"🌙 Dark mode"}a(d);document.addEventListener("DOMContentLoaded",function(){a(d);document.getElementById("darkbtn").onclick=function(){d=!d;localStorage.setItem(k,d?"1":"0");a(d)}})})()</script>
+<script>(function(){var k="mo-leg-dark",s=localStorage.getItem(k),u=(location.search.match(/theme=(dark|light)/)||[])[1],d=u?u==="dark":s?s==="1":matchMedia("(prefers-color-scheme: dark)").matches;function a(v){document.documentElement.classList.toggle("dark",v);var b=document.getElementById("darkbtn");if(b)b.textContent=v?"☀️ Light mode":"🌙 Dark mode"}a(d);document.addEventListener("DOMContentLoaded",function(){a(d);document.getElementById("darkbtn").onclick=function(){d=!d;localStorage.setItem(k,d?"1":"0");a(d)}})})()</script>
 <script>window.ALIGNED_LOGO_LIGHT="__LOGO_LIGHT__"</script>
 </head><body>
 <header><div class="brand"><img class="logo" src="__LOGO_DARK__" alt="Aligned: Every. Student. Prepared."><div class="ttlwrap"><h1 id="title">Missouri General Assembly Bill Tracker</h1></div></div>
@@ -343,14 +343,14 @@ function ctDay(d){var p=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Chica
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function tc(s){if(!s)return"";if(s!==s.toUpperCase())return s;return s.toLowerCase().replace(/\b([a-z])/g,function(m){return m.toUpperCase()}).replace(/\b(And|Of|The|For|To|In|On|Or|A)\b/g,function(m,w,i){return i?m.toLowerCase():m})}
 // stars are saved per session: bill numbers restart every session, so 2026 HB 1 is not 2027 HB 1
-function keyName(){return "aligned-mo-leg-keys-"+CFG.session_year}
-function loadKeys(){var s={};try{s=JSON.parse(localStorage.getItem(keyName())||(String(CFG.session_year)==="2026"&&localStorage.getItem("aligned-mo-leg-keys"))||"{}")}catch(e){}return window.MOKeySync?MOKeySync.norm(s):(s.add=s.add||[],s.del=s.del||[],s)}
+function keyName(){return "mo-leg-keys-"+CFG.session_year}
+function loadKeys(){var s={};try{s=JSON.parse(localStorage.getItem(keyName())||(String(CFG.session_year)==="2026"&&localStorage.getItem("mo-leg-keys"))||"{}")}catch(e){}return window.MOKeySync?MOKeySync.norm(s):(s.add=s.add||[],s.del=s.del||[],s)}
 function saveKeys(){localStorage.setItem(keyName(),JSON.stringify({add:KEYS.add||[],del:KEYS.del||[],ts:KEYS.ts||{}}))}
 function isKey(b){if(KEYS.add.indexOf(b.id)>=0)return true;if(KEYS.del.indexOf(b.id)>=0)return false;return !!b.key}
 function toggleKey(id){var b=D.bills.find(function(x){return x.id===id});var on=isKey(b);KEYS.add=KEYS.add.filter(function(x){return x!==id});KEYS.del=KEYS.del.filter(function(x){return x!==id});
  if(on)KEYS.del.push(id);else KEYS.add.push(id);KEYS.ts=KEYS.ts||{};KEYS.ts[id]=Date.now();saveKeys();if(window.MOKeySync)MOKeySync.schedulePush();tabs();render(true)}
 var WATCH={add:[],del:[],ts:{}};
-function watchName(){return "aligned-mo-leg-watch-"+CFG.session_year}
+function watchName(){return "mo-leg-watch-"+CFG.session_year}
 function loadWatch(){var s={};try{s=JSON.parse(localStorage.getItem(watchName())||"{}")}catch(e){}return window.MOKeySync&&MOKeySync.normList?MOKeySync.normList(s):(s.add=s.add||[],s.del=s.del||[],s.ts=s.ts||{},s)}
 function saveWatch(){localStorage.setItem(watchName(),JSON.stringify({add:WATCH.add||[],del:WATCH.del||[],ts:WATCH.ts||{}}))}
 function isWatch(b){var id=typeof b==="string"?b:b.id;if(WATCH.add.indexOf(id)>=0)return true;if(WATCH.del.indexOf(id)>=0)return false;return false}
@@ -360,7 +360,7 @@ function watchBtn(b){var w=isWatch(b);return '<button type="button" class="wtch'
 // Scorecard rule: a bill counts if you marked it Supported/Opposed, unless it is watched but not a key bill.
 function scorecardExcluded(id){var b=D.bills.find(function(x){return x.id===id});return isWatch(id)&&!(b?isKey(b):false)}
 var POSN={supported:"Supported",opposed:"Opposed",neutral:"Neutral"};
-function posName(){return "aligned-mo-leg-pos-"+CFG.session_year}
+function posName(){return "mo-leg-pos-"+CFG.session_year}
 function loadPos(){var s={};try{s=JSON.parse(localStorage.getItem(posName())||"{}")}catch(e){}return window.MOKeySync?MOKeySync.normPos(s):(s||{})}
 function savePos(){localStorage.setItem(posName(),JSON.stringify(POS))}
 function posOf(id){var e=POS&&POS[id];return e&&e.p?e.p:""}
@@ -370,7 +370,7 @@ function posSelect(b){var v=posOf(b.id),id="pos-"+b.id;
   '<option value=""'+(v?"":" selected")+'>No position</option>'+["supported","opposed","neutral"].map(function(x){return '<option value="'+x+'"'+(v===x?" selected":"")+'>'+POSN[x]+'</option>'}).join("")+'</select>'+
   (v?'<span class="poslbl pos-'+v+'">'+({"supported":"✓ ","opposed":"✕ ","neutral":"● "})[v]+POSN[v]+'</span>':"")+((v==="supported"||v==="opposed")&&window.billWtCtl?billWtCtl(b.id):"")+'</div>'}
 var WT={};
-function wtName(){return "aligned-mo-leg-wt-"+CFG.session_year}
+function wtName(){return "mo-leg-wt-"+CFG.session_year}
 function loadWt(){var s={};try{s=JSON.parse(localStorage.getItem(wtName())||"{}")}catch(e){}return window.MOKeySync?MOKeySync.normW(s):(s||{})}
 function saveWt(){localStorage.setItem(wtName(),JSON.stringify(WT))}
 // scorecard weights: bill weights 1-5 (default 1); per-vote overrides stored as "vote:<vote id>" (0 = override removed)
@@ -471,14 +471,14 @@ function collectKeySessions(){
  var cw=MOKeySync.normW(WT);if(Object.keys(cw).length)out[cur].weights=cw;
  var ct_=MOKeySync.normList(WATCH);if(ct_.add.length||ct_.del.length)out[cur].watch=ct_;
  var years={};
- try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i),m=/^aligned-mo-leg-(keys|pos|wt|watch)-(\d+)$/.exec(k);if(m)years[m[2]]=1}}catch(e){}
+ try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i),m=/^mo-leg-(keys|pos|wt|watch)-(\d+)$/.exec(k);if(m)years[m[2]]=1}}catch(e){}
  Object.keys(years).forEach(function(y){if(y===cur)return;
-  var ks={},ps={},ws={};try{ks=JSON.parse(localStorage.getItem("aligned-mo-leg-keys-"+y)||"{}")}catch(e){}
-  try{ps=JSON.parse(localStorage.getItem("aligned-mo-leg-pos-"+y)||"{}")}catch(e){}
-  try{ws=JSON.parse(localStorage.getItem("aligned-mo-leg-wt-"+y)||"{}")}catch(e){}
+  var ks={},ps={},ws={};try{ks=JSON.parse(localStorage.getItem("mo-leg-keys-"+y)||"{}")}catch(e){}
+  try{ps=JSON.parse(localStorage.getItem("mo-leg-pos-"+y)||"{}")}catch(e){}
+  try{ws=JSON.parse(localStorage.getItem("mo-leg-wt-"+y)||"{}")}catch(e){}
   out[y]=MOKeySync.norm(ks);out[y].positions=MOKeySync.normPos(ps);
   ws=MOKeySync.normW(ws);if(Object.keys(ws).length)out[y].weights=ws;
-  var xs={};try{xs=JSON.parse(localStorage.getItem("aligned-mo-leg-watch-"+y)||"{}")}catch(e){}
+  var xs={};try{xs=JSON.parse(localStorage.getItem("mo-leg-watch-"+y)||"{}")}catch(e){}
   xs=MOKeySync.normList(xs);if(xs.add.length||xs.del.length)out[y].watch=xs});
  return out}
 function applyKeySessions(sessions){
@@ -488,7 +488,7 @@ function applyKeySessions(sessions){
   var ws=MOKeySync.normW(sessions[y]&&sessions[y].weights);
   var xs=MOKeySync.normList(sessions[y]&&sessions[y].watch);
   if(String(y)===String(CFG.session_year)){KEYS=n;saveKeys();POS=ps;savePos();WT=ws;saveWt();WATCH=xs;saveWatch()}
-  else{localStorage.setItem("aligned-mo-leg-keys-"+y,JSON.stringify(n));localStorage.setItem("aligned-mo-leg-pos-"+y,JSON.stringify(ps));localStorage.setItem("aligned-mo-leg-wt-"+y,JSON.stringify(ws));localStorage.setItem("aligned-mo-leg-watch-"+y,JSON.stringify(xs))}
+  else{localStorage.setItem("mo-leg-keys-"+y,JSON.stringify(n));localStorage.setItem("mo-leg-pos-"+y,JSON.stringify(ps));localStorage.setItem("mo-leg-wt-"+y,JSON.stringify(ws));localStorage.setItem("mo-leg-watch-"+y,JSON.stringify(xs))}
  });tabs();render(true)}
 function setSyncStatus(state,msg){
  var el=document.getElementById("syncstat"),btn=document.getElementById("syncbtn");

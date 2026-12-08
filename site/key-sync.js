@@ -2,10 +2,10 @@
    optionally in a secret GitHub Gist that only their account can see.
    The token is stored only in localStorage — never in the URL, the gist, or logs. */
 (function (global) {
-  var DESC = "Aligned MO Bill Tracker — private key bills";
-  var FILE = "aligned-mo-bill-tracker-key-bills.json";
-  var TOKEN_KEY = "aligned-mo-leg-gist-token";
-  var GIST_ID_KEY = "aligned-mo-leg-gist-id";
+  var DESC = "Missouri General Assembly Bill Tracker — private key bills";
+  var FILE = "mo-bill-tracker-key-bills.json";
+  var TOKEN_KEY = "mo-leg-gist-token";
+  var GIST_ID_KEY = "mo-leg-gist-id";
   var API = "https://api.github.com";
   var HASH_PREFIX = "keys=v1.";
   var hooks = {};
@@ -344,7 +344,7 @@
       body: {
         description: DESC,
         public: false,
-        files: { "aligned-mo-bill-tracker-key-bills.json": { content: payloadFrom(sessions) } }
+        files: { "mo-bill-tracker-key-bills.json": { content: payloadFrom(sessions) } }
       }
     }).then(function (res) {
       if (res.data && res.data.id) setGistId(res.data.id);
@@ -359,7 +359,7 @@
   function writeGist(gistId, sessions) {
     return api("/gists/" + gistId, {
       method: "PATCH",
-      body: { files: { "aligned-mo-bill-tracker-key-bills.json": { content: payloadFrom(sessions) } } }
+      body: { files: { "mo-bill-tracker-key-bills.json": { content: payloadFrom(sessions) } } }
     }).then(function (res) { return res.data; });
   }
 
