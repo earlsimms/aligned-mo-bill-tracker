@@ -218,12 +218,12 @@ def main():
         check(page.inner_text("#syncstat").strip() == "Synced", "status is Synced after connect")
         check(len(GISTS) == 1, "created one gist")
         check(GISTS[0]["public"] is False, "gist is secret")
-        check(GISTS[0]["description"] == "Aligned MO Bill Tracker — private key bills", "findable description")
-        content = json.loads(GISTS[0]["files"]["aligned-mo-bill-tracker-key-bills.json"]["content"])
+        check(GISTS[0]["description"] == "Missouri General Assembly Bill Tracker — private key bills", "findable description")
+        content = json.loads(GISTS[0]["files"]["mo-bill-tracker-key-bills.json"]["content"])
         check("SB1" in content["sessions"]["2027"]["add"], "gist has SB1")
         check(TOKEN not in json.dumps(GISTS), "token not stored in gist")
         # token remains only in localStorage
-        tok = page.evaluate("localStorage.getItem('aligned-mo-leg-gist-token')")
+        tok = page.evaluate("localStorage.getItem('mo-leg-gist-token')")
         check(tok == TOKEN, "token stored in localStorage")
         console_ok(logs)
         page.screenshot(path=str(SHOT / "live-sync-connected-local.png"))
@@ -253,11 +253,11 @@ def main():
         # also star SB2
         pageA.click("button[data-tab=senate]"); star(pageA, "SB2")
         pageA.wait_for_timeout(1200)  # debounce 800ms + request
-        check("SB2" in json.loads(GISTS[0]["files"]["aligned-mo-bill-tracker-key-bills.json"]["content"])["sessions"]["2027"]["add"], "SB2 pushed")
+        check("SB2" in json.loads(GISTS[0]["files"]["mo-bill-tracker-key-bills.json"]["content"])["sessions"]["2027"]["add"], "SB2 pushed")
         # unstar SB1
         pageA.click("button[data-tab=key]"); star(pageA, "SB1")
         pageA.wait_for_timeout(1200)
-        sess = json.loads(GISTS[0]["files"]["aligned-mo-bill-tracker-key-bills.json"]["content"])["sessions"]["2027"]
+        sess = json.loads(GISTS[0]["files"]["mo-bill-tracker-key-bills.json"]["content"])["sessions"]["2027"]
         check("SB1" in sess["del"] and "SB1" not in sess["add"], "unstar recorded as a deletion")
 
         ctxB, pageB, logsB = new_page()
@@ -310,7 +310,7 @@ def main():
         pageE.click("#sync-dis")
         pageE.wait_for_timeout(200)
         close_dlg(pageE)
-        check(pageE.evaluate("() => !localStorage.getItem('aligned-mo-leg-gist-token') && !localStorage.getItem('aligned-mo-leg-gist-id')"), "disconnect clears token and gist id")
+        check(pageE.evaluate("() => !localStorage.getItem('mo-leg-gist-token') && !localStorage.getItem('mo-leg-gist-id')"), "disconnect clears token and gist id")
         pageE.click("button[data-tab=key]")
         check("SB 2" in pageE.inner_text("#grid"), "stars remain after disconnect")
         check(pageE.inner_text("#syncbtn").find("Sync my key bills") >= 0, "button returns to connect label")

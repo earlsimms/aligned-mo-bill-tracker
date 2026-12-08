@@ -12,7 +12,7 @@ BILLS.update({"generated": "2026-11-11T16:00:00+00:00", "config": dict(FX["bills
               "stage_labels": FX["bills_meta"]["stage_labels"], "bills": [dict(b, key=False) for b in FX["bills"]]})
 VOTES = FX["votes"]
 STATE = {"bills": BILLS, "votes": VOTES}
-FILE = "aligned-mo-bill-tracker-key-bills.json"
+FILE = "mo-bill-tracker-key-bills.json"
 YEAR = "2026"
 
 
@@ -76,7 +76,7 @@ def main():
         check("on" not in (pg.get_attribute('button[data-k="HB2872"]', "class") or ""), "watching does not star the bill")
         pg.click('button[data-k="HB1625"]'); pg.wait_for_timeout(100)
         check(pg.get_attribute('button[data-w="HB1625"]', "aria-pressed") == "false", "starring does not watch the bill")
-        ls = json.loads(pg.evaluate(f"() => localStorage.getItem('aligned-mo-leg-watch-{YEAR}')"))
+        ls = json.loads(pg.evaluate(f"() => localStorage.getItem('mo-leg-watch-{YEAR}')"))
         check(ls["add"] == ["HB2872"] and ls["ts"]["HB2872"] > 0, f"watched saved per session in localStorage: {ls}")
         tabs = pg.inner_text("#tabs").replace("\n", " ")
         check("👁Watch1" in tabs.replace(" ", ""), f"Watch tab with count: {tabs}")
@@ -89,7 +89,7 @@ def main():
         check(ids == ["HB2872"], f"Watch tab shows watched bills only: {ids}")
         pg.click('button[data-w="HB2872"]'); pg.wait_for_timeout(200)
         check("No watched bills yet" in pg.inner_text("#grid"), "friendly empty state on the Watch tab")
-        ls = json.loads(pg.evaluate(f"() => localStorage.getItem('aligned-mo-leg-watch-{YEAR}')"))
+        ls = json.loads(pg.evaluate(f"() => localStorage.getItem('mo-leg-watch-{YEAR}')"))
         check(ls["del"] == ["HB2872"], "unwatch stored as a removal (so it syncs)")
         pg.click('button[data-w]') if pg.locator('button[data-w]').count() else None
         check(not errors(logs), f"no console errors: {errors(logs)}")
@@ -122,7 +122,7 @@ def main():
 
         # 5. sync: old gist (stars + positions) gains watch; removals sync
         base.GISTS.clear()
-        base.GISTS.append({"id": "g1", "description": "Aligned MO Bill Tracker — private key bills", "public": False,
+        base.GISTS.append({"id": "g1", "description": "Missouri General Assembly Bill Tracker — private key bills", "public": False,
                            "files": {FILE: {"filename": FILE, "truncated": False, "content": json.dumps({"v": 1, "sessions": {
                                YEAR: {"add": ["HB1625"], "del": [], "ts": {"HB1625": 5}, "positions": {"HB1625": {"p": "opposed", "ts": 5}}}}})}}})
         ctx, pg, logs = new_page()

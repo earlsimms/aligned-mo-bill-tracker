@@ -47,8 +47,8 @@ def main():
         br = p.chromium.launch(executable_path=base.CHROME, args=["--no-sandbox"])
         for theme, w, h in [("light", 1440, 1000), ("dark", 1440, 1000), ("light", 390, 844)]:
             ctx = br.new_context(viewport={"width": w, "height": h}, timezone_id="America/Chicago")
-            ctx.add_init_script(f"localStorage.setItem('aligned-mo-leg-keys-{YEAR}',JSON.stringify({{add:['SB1'],del:[],ts:{{}}}}));"
-                                f"localStorage.setItem('aligned-mo-leg-watch-{YEAR}',JSON.stringify({{add:['HB31'],del:[],ts:{{}}}}))")
+            ctx.add_init_script(f"localStorage.setItem('mo-leg-keys-{YEAR}',JSON.stringify({{add:['SB1'],del:[],ts:{{}}}}));"
+                                f"localStorage.setItem('mo-leg-watch-{YEAR}',JSON.stringify({{add:['HB31'],del:[],ts:{{}}}}))")
             pg = ctx.new_page(); errs = []
             pg.on("console", lambda m: errs.append(m.text) if m.type in ("error", "warning") else None)
             pg.on("pageerror", lambda e: errs.append(str(e)))

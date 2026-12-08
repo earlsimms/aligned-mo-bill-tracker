@@ -12,7 +12,7 @@ BILLS.update({"generated": "2026-11-11T16:00:00+00:00", "config": dict(FX["bills
               "stage_labels": FX["bills_meta"]["stage_labels"], "bills": FX["bills"]})
 VOTES = FX["votes"]
 STATE = {"bills": BILLS, "votes": VOTES}
-FILE = "aligned-mo-bill-tracker-key-bills.json"
+FILE = "mo-bill-tracker-key-bills.json"
 
 
 class H(http.server.SimpleHTTPRequestHandler):
@@ -104,7 +104,7 @@ def main():
         want = py_score("H001-farnan", pos, {"HB2872": 5})
         got = pg.inner_text('#sctbody tr[data-scm="H001-farnan"] td.scpct')
         check(got.strip().endswith(f"{want:g}%"), f"bill weight 5 recalculates: {got.strip()} vs {want}")
-        wt = json.loads(pg.evaluate("() => localStorage.getItem('aligned-mo-leg-wt-2026')"))
+        wt = json.loads(pg.evaluate("() => localStorage.getItem('mo-leg-wt-2026')"))
         check(wt["HB2872"]["w"] == 5 and wt["HB2872"]["ts"] > 0, "bill weight saved per session in localStorage")
 
         # 4. filters + sort
@@ -143,7 +143,7 @@ def main():
         check("Bill weight" in sel.inner_text(), "per-vote select defaults to the bill weight")
         before = pg.inner_text(".scbig b")
         sel.select_option("1" if "(5)" in sel.inner_text() else "5"); pg.wait_for_timeout(150)
-        wt = json.loads(pg.evaluate("() => localStorage.getItem('aligned-mo-leg-wt-2026')"))
+        wt = json.loads(pg.evaluate("() => localStorage.getItem('mo-leg-wt-2026')"))
         check(vkey in wt, f"per-vote override saved ({vkey})")
         vid = vkey[5:]
         w2 = {"HB2872": 5, vkey: wt[vkey]["w"]}
@@ -151,7 +151,7 @@ def main():
         after = pg.inner_text(".scbig b")
         check(after == (f"{want:g}%"), f"per-vote override recalculates: {before} -> {after} (independent {want})")
         pg.locator(f'.scvotes select[data-wt="{vkey}"]').select_option(""); pg.wait_for_timeout(150)
-        wt = json.loads(pg.evaluate("() => localStorage.getItem('aligned-mo-leg-wt-2026')"))
+        wt = json.loads(pg.evaluate("() => localStorage.getItem('mo-leg-wt-2026')"))
         check(wt[vkey]["w"] == 0 and pg.inner_text(".scbig b") == before, "override removed (stored as 0 so the removal syncs)")
         with pg.expect_download() as d:
             pg.click("#sccsv1")
@@ -173,7 +173,7 @@ def main():
 
         # 8. weights sync through the secret gist (old gist has only stars + positions)
         base.GISTS.clear()
-        base.GISTS.append({"id": "g1", "description": base.FIXTURE and "Aligned MO Bill Tracker — private key bills", "public": False,
+        base.GISTS.append({"id": "g1", "description": base.FIXTURE and "Missouri General Assembly Bill Tracker — private key bills", "public": False,
                            "files": {FILE: {"filename": FILE, "truncated": False, "content": json.dumps({"v": 1, "sessions": {
                                "2026": {"add": ["SB1019"], "del": [], "ts": {"SB1019": 5}, "positions": {"SB1019": {"p": "opposed", "ts": 5}}}}})}}})
         ctx, pg, logs = new_page()
@@ -191,7 +191,7 @@ def main():
         base.GISTS[0]["files"][FILE]["content"] = json.dumps({"v": 1, "sessions": {"2026": g}})
         pg.click("button[data-tab=house]"); pg.wait_for_timeout(100)
         pg.evaluate("() => window.dispatchEvent(new Event('focus'))"); pg.wait_for_timeout(1200)
-        wt = json.loads(pg.evaluate("() => localStorage.getItem('aligned-mo-leg-wt-2026')"))
+        wt = json.loads(pg.evaluate("() => localStorage.getItem('mo-leg-wt-2026')"))
         check(wt["SB1019"]["w"] == 2 and wt["vote:S2026-062-004"]["w"] == 5, "newer remote weights pulled in (last change wins)")
         pg.click("button[data-tab=score]"); pg.wait_for_timeout(200)
         check(pg.locator('select[data-wt="SB1019"]').input_value() == "2", "UI shows the synced weight")
