@@ -117,7 +117,51 @@ def main():
         pg.click(".scbills summary") if pg.locator(".scbills").count() and not pg.evaluate("() => document.querySelector('.scbills').open") else None
         panel_ids = pg.eval_on_selector_all(".scbrow a b", "els=>els.map(e=>e.innerText.replace(/\\s/g,''))")
         check("HB2872" not in panel_ids and "HB1625" in panel_ids and "HB3080" in panel_ids, f"bills panel: {panel_ids}")
-        check("left out of the scorecard unless it is also a" in pg.inner_text(".scmeth"), "method note explains the watch rule")
+        check("are never ★ Key and never scored" in pg.inner_text(".scmeth"), "method note explains the exclusive watch rule")
+        ctx.close()
+
+        # 4b. mutually exclusive: Key on -> Watch off, Watch on -> Key off, both changes timestamped
+        ctx, pg, logs = new_page()
+        on = lambda bid, a: "on" in (pg.get_attribute(f'button[data-{a}="{bid}"]', "class") or "").split()
+        ls = lambda kind: json.loads(pg.evaluate(f"() => localStorage.getItem('mo-leg-{kind}-{YEAR}')") or "{}")
+        pg.click('button[data-w="HB3080"]'); pg.wait_for_timeout(80)
+        pg.click('button[data-k="HB3080"]'); pg.wait_for_timeout(80)
+        check(on("HB3080", "k") and not on("HB3080", "w"), "turning on Key turns off Watch")
+        k, w = ls("keys"), ls("watch")
+        check("HB3080" in k["add"] and "HB3080" in w["del"] and "HB3080" not in w["add"] and k["ts"]["HB3080"] == w["ts"]["HB3080"], f"both changes stored with the same timestamp: key {k} watch {w}")
+        pg.click('button[data-w="HB3080"]'); pg.wait_for_timeout(80)
+        check(on("HB3080", "w") and not on("HB3080", "k"), "turning on Watch turns off Key")
+        k, w = ls("keys"), ls("watch")
+        check("HB3080" in w["add"] and "HB3080" in k["del"] and k["ts"]["HB3080"] == w["ts"]["HB3080"], f"watch on + key off, same timestamp: key {k} watch {w}")
+        pg.click('button[data-w="HB3080"]'); pg.wait_for_timeout(80)   # un-watch
+        check(not on("HB3080", "w") and not on("HB3080", "k"), "un-watching does not turn Key back on")
+        check(not errors(logs), f"no console errors: {errors(logs)}")
+        ctx.close()
+
+        # 4c. stored data with a bill marked both (old local data): Key wins, Watch removed with a newer timestamp, and the cleanup syncs
+        base.GISTS.clear()
+        base.GISTS.append({"id": "g1", "description": "Missouri General Assembly Bill Tracker — private key bills", "public": False,
+                           "files": {FILE: {"filename": FILE, "truncated": False, "content": json.dumps({"v": 1, "sessions": {
+                               YEAR: {"add": ["HB1625"], "del": [], "ts": {"HB1625": 5}, "watch": {"add": ["HB1625", "HB2007"], "del": [], "ts": {"HB1625": 9, "HB2007": 9}}}}})}}})
+        ctx = br.new_context(viewport={"width": 1440, "height": 1000})
+        ctx.add_init_script(f"localStorage.setItem('mo-leg-gist-token', {json.dumps(base.TOKEN)});localStorage.setItem('mo-leg-keys-{YEAR}', JSON.stringify({{add:['HB1625'],del:[],ts:{{HB1625:5}}}}));localStorage.setItem('mo-leg-watch-{YEAR}', JSON.stringify({{add:['HB1625'],del:[],ts:{{HB1625:9}}}}))")
+        pg = ctx.new_page(); logs = []
+        pg.on("pageerror", lambda e: logs.append(str(e)))
+        pg.route("https://api.github.com/**", base.mock_gist_api)
+        pg.goto(U + "?tab=house", wait_until="networkidle"); pg.wait_for_timeout(1500)
+        w = json.loads(pg.evaluate(f"() => localStorage.getItem('mo-leg-watch-{YEAR}')"))
+        check(on("HB1625", "k") and not on("HB1625", "w") and "HB1625" in w["del"] and w["ts"]["HB1625"] > 9, f"stored 'both' cleaned: Key stays, Watch removed with newer ts: {w}")
+        check(on("HB2007", "w"), "watch-only bill from the gist is kept")
+        g = json.loads(base.GISTS[0]["files"][FILE]["content"])["sessions"][YEAR]
+        check("HB1625" not in g.get("watch", {}).get("add", []) and "HB1625" in g["watch"]["del"] and g["watch"]["ts"]["HB1625"] > 9 and "HB1625" in g["add"], f"cleanup written to the gist: {g}")
+        # an older open tab re-adds the watch (timestamp not newer than the cleanup) and syncs
+        g["watch"] = {"add": ["HB1625", "HB2007"], "del": [], "ts": {"HB1625": 9, "HB2007": 9}}
+        base.GISTS[0]["files"][FILE]["content"] = json.dumps({"v": 1, "sessions": {YEAR: g}})
+        pg.evaluate("() => window.dispatchEvent(new Event('focus'))"); pg.wait_for_timeout(1500)
+        check(on("HB1625", "k") and not on("HB1625", "w"), "old tab re-adding Watch is resolved to Key")
+        g = json.loads(base.GISTS[0]["files"][FILE]["content"])["sessions"][YEAR]
+        check("HB1625" not in g["watch"]["add"] and "HB1625" in g["watch"]["del"], f"gist cleaned again: {g}")
+        check(not logs, f"no page errors {logs}")
         ctx.close()
 
         # 5. sync: old gist (stars + positions) gains watch; removals sync

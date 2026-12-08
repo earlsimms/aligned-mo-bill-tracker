@@ -136,3 +136,22 @@ const hwatch2 = S.decodeHash("#" + S.encodeHash({ "2027": { add: ["SB1"], watch:
 eq(hwatch2["2027"].watch, { add: ["HB9"], del: ["HB4"], ts: { HB9: 7, HB4: 8 } }, "copy-link backup carries watched bills (and removals)");
 if (fails) { console.error(fails + " failed"); process.exit(1); }
 console.log("watch sync tests passed");
+
+// Key ★ and Watch 👁 are mutually exclusive: Key wins, and the Watch removal is timestamped so it syncs
+const both = { "2027": { add: ["HB1", "HB2"], ts: { HB1: 10, HB2: 10 }, watch: { add: ["HB1", "HB3"], ts: { HB1: 20, HB3: 5 } } } };
+const ex = S.mergeAll(both, {})["2027"];
+eq([ex.add.sort(), ex.watch.add, ex.watch.del, ex.watch.ts.HB1], [["HB1", "HB2"], ["HB3"], ["HB1"], 21], "bill in both: stays Key, Watch removed with ts = max(20, 10) + 1");
+// old tab re-adds the watch with the same (older) timestamp; merged by a new client
+const oldTab = { "2027": { add: ["HB1"], ts: { HB1: 10 }, watch: { add: ["HB1", "HB3"], ts: { HB1: 20, HB3: 5 } } } };
+const ex2 = S.mergeAll({ "2027": ex }, oldTab)["2027"];
+eq([ex2.add, ex2.watch.add, ex2.watch.del], [["HB1", "HB2"], ["HB3"], ["HB1"]], "old tab re-adding Watch: still Key, Watch removed");
+const ex3 = S.mergeAll(oldTab, { "2027": ex })["2027"];
+eq([ex3.watch.add, ex3.watch.del], [["HB3"], ["HB1"]], "same in the other merge order");
+// the user explicitly turns Watch on (newer timestamp) which turns Key off in the new code: both changes recorded
+const switched = { "2027": { add: [], del: ["HB1"], ts: { HB1: 50 }, watch: { add: ["HB1"], ts: { HB1: 50 } } } };
+const ex4 = S.mergeAll(switched, { "2027": ex })["2027"];
+eq([ex4.add, ex4.del, ex4.watch.add], [["HB2"], ["HB1"], ["HB1", "HB3"]], "newer explicit Watch (with Key turned off) is kept");
+// no watch at all -> unchanged
+eq(S.mergeAll({ "2027": { add: ["SB1"] } }, {})["2027"].watch, undefined, "no watch data -> nothing added");
+if (fails) { console.error(fails + " failed"); process.exit(1); }
+console.log("exclusive key/watch tests passed");
