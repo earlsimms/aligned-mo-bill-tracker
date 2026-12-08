@@ -1,0 +1,561 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="__FAVICON__"><link rel="apple-touch-icon" href="__FAVICON__"><meta name="theme-color" content="#545960">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,900;1,400&family=Montserrat:wght@400;500;700&family=Raleway:wght@400;500;600;700&display=swap">
+<title>Missouri General Assembly Bill Tracker | Aligned</title>
+<style>
+:root{--r:#c8102e;--d:#0b5ed7;--navy:#545960;--red:#F7AA00;--bg:#f4f4f5;--card:#fff;--ink:#111;--mute:#545960;--line:#e3e4e6;--chip:#f0f0f1}
+*{box-sizing:border-box}body{margin:0;font:14px/1.4 system-ui,Segoe UI,Arial;background:var(--bg);color:var(--ink)}
+a{color:#3d4046}
+header{background:var(--navy);border-bottom:4px solid var(--red);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+header h1{font-size:18px;margin:0}#gen{font-size:12px;opacity:.9}
+header button{cursor:pointer;border:0;border-radius:14px;padding:5px 12px;font-weight:600;background:#fff;color:#111}
+#preview{background:#33363b;color:#fff;padding:8px 16px;font-weight:600;display:none}
+.tallies{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;padding:12px 16px 0}
+.tally{background:var(--card);border-radius:8px;padding:10px 12px;box-shadow:0 1px 2px #0002}
+.tally b{display:block;font-size:22px}.tally span{font-size:12px;color:var(--mute)}
+.live{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px 0;font-size:13px}
+.live .lab{font-weight:700;margin-right:2px}
+.wl{display:inline-flex;align-items:center;gap:4px;border:1px solid #A8D1BF;background:#eaf4ef;color:#3d4046;border-radius:14px;padding:3px 10px;text-decoration:none;font-size:12px;font-weight:600;white-space:nowrap}
+.wl.audio{border-color:#bbf7d0;background:#f0fdf4;color:#065f46}.wl.arch{border-color:#e3e4e6;background:#fff;color:#42454b}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px}
+nav button{border:1px solid #ccc;background:#fff;border-radius:16px;padding:5px 12px;cursor:pointer;color:#111}
+nav button.on{background:#2b2e32;color:#fff}nav button .n{opacity:.7;font-size:12px;margin-left:3px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 8px;align-items:center}
+.controls input,.controls select{padding:6px;border:1px solid #bbb;border-radius:6px;background:#fff;color:#111;max-width:230px}
+.controls input#q{flex:1;min-width:220px;max-width:none}
+.controls label{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.controls label input{margin:0}
+#count{font-size:12px;color:var(--mute);padding:0 16px 6px}
+#note{font-size:12px;color:#33363b;padding:0 16px 6px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px;padding:4px 16px 16px}
+.bill{background:var(--card);border-radius:8px;padding:10px 12px;box-shadow:0 1px 2px #0002;border-left:5px solid #A8AAAF;display:flex;flex-direction:column;gap:5px;min-width:0}
+.bill.R{border-left-color:var(--r)}.bill.D{border-left-color:var(--d)}.bill.key{outline:2px solid #F7AA00;outline-offset:1px}
+.bill h4{margin:0;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.bill h4 a{color:inherit;text-decoration:none}.bill h4 a:hover{text-decoration:underline}
+.st{font-weight:700;font-size:13px}.ttl{font-size:12px;color:var(--mute)}
+.meta{font-size:12px;color:#3d4046}.meta b{font-weight:600}
+.badges{display:flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.badge{font-size:11px;padding:2px 7px;border-radius:10px;white-space:nowrap;font-weight:600;background:#e3e4e6;color:#111}
+.b-chg{background:#fde68a;color:#78350f}.b-signed{background:#065f46;color:#fff}.b-veto{background:#991b1b;color:#fff}.b-tafp{background:#3d4046;color:#fff}.b-dead{background:#e3e4e6;color:#646870}
+.kt{font:600 11px system-ui;border-radius:10px;padding:1px 7px;cursor:pointer;border:1px dashed #A8AAAF;background:transparent;color:#646870}
+.kt.on{background:#F7AA00;border:1px solid #c78700;color:#33363b}
+.kw{display:inline-flex;gap:4px;align-items:center;white-space:nowrap}
+.wtch{font:600 11px system-ui;border-radius:10px;padding:1px 7px;cursor:pointer;border:1px dashed #A8AAAF;background:transparent;color:#646870;white-space:nowrap}
+.wtch.on{background:#A8D1BF;border:1px solid #5f8f7c;color:#2f4a40}
+.prog{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;margin:2px 0 0}
+.prog i{height:8px;background:#e3e4e6;border-radius:2px;display:block}.prog i.f{background:var(--navy)}.prog i.cur{background:#F7AA00}
+.prog.signed i.f,.prog.signed i.cur{background:#059669}.prog.vetoed i.cur{background:#dc2626}.prog.dead i.f,.prog.dead i.cur{background:#A8AAAF}
+.pl{display:flex;justify-content:space-between;font-size:10px;color:var(--mute)}
+.hear{font-size:12px;background:#eaf4ef;border:1px dashed #6fb297;border-radius:4px;padding:5px 6px}
+.sum{font-size:12px;background:#f0fdf4;border:1px solid #86efac;border-radius:4px;padding:5px 6px}.sum b{color:#065f46}
+.sum.off{background:#f7f7f8;border-color:#e3e4e6}.sum.off b{color:#42454b}
+.chips{display:flex;flex-wrap:wrap;gap:4px}.chip{font-size:11px;background:var(--chip);border-radius:10px;padding:1px 7px;color:#42454b;cursor:pointer;border:0}
+.links{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:12px;margin-top:auto;padding-top:4px;border-top:1px solid var(--line)}
+.osum{font-size:12.5px;background:#f7f7f8;border:1px solid #d6d7da;border-left:3px solid var(--navy);border-radius:4px;padding:6px 8px}
+.osum .oh{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:3px}.osum .oh b{color:var(--navy)}.osum .ov{font-size:11px;color:var(--mute)}
+.osum .otext p{margin:0 0 6px;line-height:1.45}.osum .oact{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:4px;font-size:12px}
+.sbtn{border:1px solid #A8AAAF;background:#fff;color:#545960;border-radius:12px;padding:2px 10px;cursor:pointer;font-weight:600;font-size:12px}
+html.dark .osum{background:#2b2e32;border-color:#484c52;border-left-color:#F7AA00}html.dark .osum .oh b{color:#F7AA00}html.dark .sbtn{background:#303337;color:#F7AA00;border-color:#62666c}
+#more{display:none;margin:0 16px 20px;padding:8px 16px;border-radius:16px;border:1px solid #bbb;background:#fff;cursor:pointer}
+#cal{padding:4px 16px 16px;display:none}
+.day{background:var(--card);border-radius:8px;box-shadow:0 1px 2px #0002;margin-bottom:10px;padding:10px 12px}
+.day h3{margin:0 0 6px;font-size:15px}.hrow{display:grid;grid-template-columns:110px 1fr;gap:8px;border-top:1px solid var(--line);padding:7px 0;font-size:13px}
+.hrow .bl{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.hrow .bl a{font-size:11px;background:var(--chip);border-radius:10px;padding:1px 7px;text-decoration:none;color:#111}
+.hrow .bl a.k{background:#F7AA00;color:#33363b}
+.empty{background:var(--card);border-radius:8px;padding:14px;box-shadow:0 1px 2px #0002;color:#42454b}
+#sources{padding:8px 16px 30px;font-size:12px}#sources table{border-collapse:collapse;width:100%;background:var(--card)}
+#sources td,#sources th{border:1px solid #ddd;padding:4px 6px;text-align:left;vertical-align:top}.ok{color:#065f46;font-weight:700}.fail{color:#b91c1c;font-weight:700}
+.filed{font-weight:600;color:var(--navy)}html.dark .filed{color:#F7AA00}
+
+.posrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;margin:-2px 0 6px}
+.posrow label{font-weight:600;color:var(--mute)}
+.possel{font:600 13px system-ui;border:1px solid #A8AAAF;border-radius:12px;padding:4px 8px;min-height:30px;background:#fff;color:#111;max-width:100%}
+.poslbl{font-size:11px;font-weight:700;border-radius:10px;padding:2px 8px;white-space:nowrap;border:1px solid transparent}
+.pos-supported{background:#dcfce7;color:#14532d;border-color:#16a34a}
+.pos-opposed{background:#fee2e2;color:#7f1d1d;border-color:#dc2626}
+.pos-neutral{background:#dcece5;color:#2c3a35;border-color:#6fb297}
+html.dark .possel{background:#303337;color:#e3e4e6;border-color:#62666c}
+html.dark .pos-supported{background:#052e1a;color:#86efac;border-color:#22c55e}
+html.dark .pos-opposed{background:#450a0a;color:#fecaca;border-color:#f87171}
+html.dark .pos-neutral{background:#2c3a35;color:#A8D1BF;border-color:#A8D1BF}
+@media(max-width:600px){nav,.controls,#grid,.tallies,.live{padding-left:10px;padding-right:10px}.controls select{max-width:none;flex:1 1 45%}.hrow{grid-template-columns:1fr}}
+html.dark{--bg:#25282c;--card:#303337;--ink:#e3e4e6;--mute:#A8AAAF;--line:#484c52;--chip:#3b3f44;color-scheme:dark}
+html.dark a{color:#F7AA00}html.dark .meta{color:#d6d7da}html.dark .bill.key{outline-color:#F7AA00}
+html.dark nav button,html.dark .controls input,html.dark .controls select,html.dark #more{background:#303337;color:#e3e4e6;border-color:#62666c}
+html.dark nav button.on{background:#e3e4e6;color:#111}
+html.dark .badge{background:#484c52;color:#e3e4e6}html.dark .b-chg{background:#facc15;color:#422006}html.dark .b-signed{background:#047857;color:#fff}html.dark .b-veto{background:#b91c1c;color:#fff}html.dark .b-tafp{background:#e3e4e6;color:#111}html.dark .b-dead{background:#3b3f44;color:#A8AAAF}
+html.dark .kt{color:#d6d7da;border-color:#8a8d93}html.dark .kt.on{background:#F7AA00;color:#33363b;border-color:#c78700}
+html.dark .wtch{color:#d6d7da;border-color:#8a8d93}html.dark .wtch.on{background:#2f4a40;color:#eaf4ef;border-color:#A8D1BF}
+html.dark .prog i{background:#484c52}html.dark .prog i.f{background:#F7AA00}html.dark .prog i.cur{background:#F7AA00}
+html.dark .prog.signed i.f,html.dark .prog.signed i.cur{background:#34d399}html.dark .prog.dead i.f,html.dark .prog.dead i.cur{background:#8a8d93}
+html.dark .hear{background:#2c3a35;border-color:#A8D1BF}html.dark .sum{background:#052e1a;border-color:#15803d}html.dark .sum b{color:#86efac}
+html.dark .sum.off{background:#2b2e32;border-color:#484c52}html.dark .sum.off b{color:#d6d7da}
+html.dark .chip,html.dark .hrow .bl a{color:#d6d7da}html.dark .hrow .bl a.k{background:#F7AA00;color:#33363b}
+html.dark .wl{background:#2c3a35;border-color:#5f8f7c;color:#A8D1BF}html.dark .wl.audio{background:#052e1a;border-color:#15803d;color:#86efac}html.dark .wl.arch{background:#303337;border-color:#62666c;color:#d6d7da}
+html.dark #sources td,html.dark #sources th{border-color:#484c52}html.dark .ok{color:#34d399}html.dark .fail{color:#f87171}
+html.dark .empty{color:#d6d7da}html.dark #note{color:#F7AA00}
+
+#syncbtn{cursor:pointer;border:0;border-radius:14px;padding:5px 12px;font-weight:600;background:#fff;color:#111}
+#syncstat{font-size:12px;font-weight:600;white-space:nowrap}
+#syncstat.ok{color:#86efac}#syncstat.err{color:#fecaca}#syncstat.busy{color:#fde68a}
+#importbar{display:none;background:#545960;color:#fff;padding:8px 16px;font-size:13px;align-items:center;flex-wrap:wrap;gap:8px}
+#importbar.on{display:flex}
+#importbar button{cursor:pointer;border:0;border-radius:14px;padding:4px 10px;font-weight:600}
+.syncdlg{border:0;border-radius:10px;padding:0;max-width:560px;width:calc(100% - 24px);box-shadow:0 10px 40px #0006;color:var(--ink);background:var(--card)}
+.syncdlg::backdrop{background:#0006}
+.syncdlg .box{padding:16px 18px 18px;max-height:80vh;overflow:auto}
+.syncdlg h2{margin:0 0 8px;font-size:18px}.syncdlg h3{margin:16px 0 6px;font-size:15px}
+.syncdlg p,.syncdlg li{font-size:13px;line-height:1.45}
+.syncdlg ol{padding-left:20px;margin:8px 0}
+.syncdlg label{display:block;font-weight:600;font-size:13px;margin:8px 0}
+.syncdlg input[type=password]{width:100%;padding:7px 8px;border:1px solid #bbb;border-radius:6px;background:#fff;color:#111;font:13px/1.3 ui-monospace,monospace}
+.syncdlg .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.syncdlg .row button,.syncdlg .box>form>.row button{cursor:pointer;border:1px solid #A8AAAF;background:#fff;color:#545960;border-radius:14px;padding:6px 12px;font-weight:600;font-size:13px}
+.syncdlg .row button.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
+.syncdlg .hint{font-size:12px;color:var(--mute)}
+html.dark .syncdlg input[type=password],html.dark .syncdlg .row button{background:#303337;color:#e3e4e6;border-color:#62666c}
+html.dark .syncdlg .row button.pri{background:#F7AA00;border-color:#F7AA00;color:#33363b}
+html.dark #importbar{background:#3b3e43}
+@media(max-width:600px){#syncbtn{padding:5px 10px}#syncstat{width:100%;text-align:right}}
+
+/* Scorecard */
+#score{padding:4px 16px 16px}
+.schead h2{margin:4px 0 6px;font-size:18px;color:var(--navy)}html.dark .schead h2{color:#F7AA00}
+.scmeth{font-size:12.5px;line-height:1.5;background:var(--card);border-left:3px solid var(--navy);border-radius:6px;padding:8px 10px;margin:0 0 10px;box-shadow:0 1px 2px #0002}
+.sccontrols{padding:0 0 8px}.sccount{font-size:12px;color:var(--mute);margin:0 0 6px}
+.scbtn{border:1px solid #A8AAAF;background:#fff;color:#545960;border-radius:14px;padding:5px 12px;cursor:pointer;font-weight:600;font-size:13px}
+.sctable-wrap{overflow-x:auto;background:var(--card);border-radius:8px;box-shadow:0 1px 2px #0002}
+.sctable{border-collapse:collapse;width:100%;font-size:13px}
+.sctable th{text-align:left;font-size:12px;color:var(--mute);font-weight:600;padding:7px 8px;border-bottom:2px solid var(--line);white-space:nowrap}
+.sctable td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.sctable tbody tr[data-scm]{cursor:pointer}.sctable tbody tr[data-scm]:hover{background:var(--chip)}
+.sctable tr.R td:first-child{box-shadow:inset 4px 0 var(--r)}.sctable tr.D td:first-child{box-shadow:inset 4px 0 var(--d)}
+.scname{background:none;border:0;padding:0;font:600 13px system-ui;color:#3d4046;cursor:pointer;text-align:left}.scname:hover{text-decoration:underline}
+.scpct{white-space:nowrap}.scb{display:inline-block;width:70px;height:8px;background:#e3e4e6;border-radius:4px;margin-right:6px;vertical-align:middle;overflow:hidden}
+.scb i{display:block;height:100%}.scb.hi i{background:#16a34a}.scb.mid i{background:#d97706}.scb.lo i{background:#dc2626}
+.scbills{margin-top:10px;background:var(--card);border-radius:8px;box-shadow:0 1px 2px #0002;padding:8px 12px}
+.scbills summary{cursor:pointer;font-weight:700}.scbl{max-height:520px;overflow:auto;margin-top:6px}
+.scbrow{border-top:1px solid var(--line);padding:6px 0;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between}.scbrow .posrow{margin:0}
+.scbt{flex:1 1 280px;min-width:0;font-size:13px}
+.wtrow{display:inline-flex;align-items:center;gap:4px}.wtrow label{font-weight:600;color:var(--mute)}
+.wtsel{font:600 13px system-ui;border:1px solid #A8AAAF;border-radius:12px;padding:3px 6px;min-height:28px;background:#fff;color:#111}
+.scnav{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.scmember{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);border-radius:8px;padding:12px 14px;box-shadow:0 1px 2px #0002;border-left:6px solid #A8AAAF}
+.scmember.R{border-left-color:var(--r)}.scmember.D{border-left-color:var(--d)}.scmember h2{margin:0 0 2px;font-size:20px}
+.scbig{text-align:right}.scbig b{display:block;font-size:30px;color:var(--navy)}.scbig span{font-size:12px;color:var(--mute)}html.dark .scbig b{color:#F7AA00}
+.scstats{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.scstats span{background:var(--card);border-radius:14px;padding:3px 10px;font-size:12px;box-shadow:0 1px 2px #0002}
+.scres{font-weight:700;font-size:12px;white-space:nowrap}.r-match{color:#15803d}.r-miss{color:#b91c1c}.r-other{color:var(--mute);font-weight:600}
+.scfoot{font-size:11.5px;color:var(--mute);line-height:1.45;margin:10px 0 0}
+.printonly,.po{display:none}
+.scbrand{align-items:center;gap:12px;border-bottom:4px solid var(--red);padding-bottom:8px;margin-bottom:10px}.scbrand img{height:48px}
+.scbk{font:600 12px Georgia,serif;letter-spacing:3px;color:var(--navy)}.scbt2{font-size:18px;font-weight:700}
+html.dark .scbtn,html.dark .wtsel{background:#303337;color:#e3e4e6;border-color:#62666c}html.dark .scname{color:#F7AA00}
+html.dark .scb{background:#484c52}html.dark .r-match{color:#4ade80}html.dark .r-miss{color:#f87171}
+@media(max-width:600px){#score{padding-left:10px;padding-right:10px}.scvotes{min-width:760px}.sccontrols select{flex:1 1 45%;max-width:none}.scbig{text-align:left}.sctable{font-size:12px}}
+@media print{
+ @page{margin:12mm}
+ html,html.dark{--bg:#fff;--card:#fff;--ink:#111;--mute:#444;--line:#ccc;--chip:#eee;color-scheme:light}
+ body{background:#fff;color:#111;font-size:11px}
+ header,#preview,#importbar,.tallies,.live,nav,#controls,#note,#count,#grid,#more,#cal,#sources,.noprint,dialog{display:none!important}
+ #score{padding:0}.printonly{display:flex}.po{display:inline}.wtsel{display:none}
+ .sctable-wrap,.scmember,.scstats span,.scmeth{box-shadow:none;overflow:visible}
+ .sctable th,.sctable td{padding:3px 5px}.sctable tr{break-inside:avoid}
+ a{color:#111;text-decoration:none}
+ .scbills{display:none}
+ body.print-all #score{display:none!important}body.print-all #printsc{display:block!important}
+ .scpage{break-after:page}.scpage .scbrand{display:flex}
+}
+#printsc[hidden]{display:none}
+/* Predicted votes */
+.pvrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:12px;background:#eaf4ef;border:1px solid #A8D1BF;border-radius:6px;padding:5px 8px}
+.pvlab{font-weight:700;color:var(--navy)}.pvch b{font-weight:700}.pvsec{color:var(--mute)}.pvmut{color:var(--mute);font-size:11.5px}
+.pvbtn{margin-left:auto;border:1px solid #A8AAAF;background:#fff;color:#545960;border-radius:12px;padding:2px 10px;cursor:pointer;font-weight:600;font-size:12px;white-space:nowrap}
+.pvdlg{border:0;border-radius:10px;padding:0;width:min(1100px,calc(100% - 24px));max-width:none;box-shadow:0 10px 40px #0006;color:var(--ink);background:var(--card)}
+.pvdlg::backdrop{background:#0008}
+.pvbox{padding:14px 16px 16px;max-height:88vh;overflow:auto}
+.pvhead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;border-bottom:4px solid var(--red);padding-bottom:8px;margin-bottom:10px}
+.pvkick{font:600 12px Georgia,serif;letter-spacing:2px;color:var(--navy);text-transform:uppercase}.pvhead h2{margin:2px 0;font-size:18px}
+.pvx{border:1px solid #A8AAAF;background:#fff;color:#111;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:15px;flex:none}
+.pvtabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.pvtabs button{border:1px solid #ccc;background:#fff;color:#111;border-radius:16px;padding:5px 12px;cursor:pointer;font-weight:600}
+.pvtabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}.pvnext{font-size:10.5px;font-weight:700;background:#fde68a;color:#78350f;border-radius:8px;padding:1px 6px;margin-left:4px}
+.pvsum{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bottom:8px}.pvbig b{display:block;font-size:24px;color:var(--navy)}.pvbig span{font-size:12px;color:var(--mute)}
+.pvbar{display:flex;height:14px;border-radius:7px;overflow:hidden;flex:1 1 260px;min-width:200px;background:#e3e4e6}.pvbar i{display:block;height:100%}
+.lyes{background:#15803d}.nyes{background:#86efac}.tu{background:#facc15}.nno{background:#fca5a5}.lno{background:#b91c1c}
+.pvkey{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;color:var(--mute);width:100%}.pvkey i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.pvnotes{font-size:12.5px;background:#eaf4ef;border:1px dashed #6fb297;border-radius:4px;padding:5px 8px;margin-bottom:8px}
+.pvctl{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.pvctl input,.pvctl select{padding:6px;border:1px solid #bbb;border-radius:6px;background:#fff;color:#111}.pvctl input{flex:1;min-width:180px}
+.pvcount{font-size:12px;color:var(--mute);margin:2px 0 4px}
+.pvwrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+.pvtable{border-collapse:collapse;width:100%;font-size:13px}.pvtable th{text-align:left;padding:0;border-bottom:2px solid var(--line);font-size:12px;color:var(--mute);white-space:nowrap}
+.pvtable th:last-child{padding:7px 8px}.pvsort{background:none;border:0;padding:7px 8px;font:600 12px system-ui;color:var(--mute);cursor:pointer;white-space:nowrap}
+.pvtable td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}.pvtable tr.R td:first-child{box-shadow:inset 4px 0 var(--r)}.pvtable tr.D td:first-child{box-shadow:inset 4px 0 var(--d)}
+.pvname{font-weight:600;white-space:nowrap}.pvnew{font-size:10.5px;font-weight:700;background:#dcece5;color:#2f4a40;border-radius:8px;padding:0 6px}
+.pvpill{display:inline-block;font-size:11.5px;font-weight:700;border-radius:10px;padding:2px 8px;white-space:nowrap}
+.pvpill.l4{background:#dcfce7;color:#14532d}.pvpill.l3{background:#ecfccb;color:#365314}.pvpill.l2{background:#fef9c3;color:#713f12}.pvpill.l1{background:#ffedd5;color:#33363b}.pvpill.l0{background:#fee2e2;color:#7f1d1d}
+.pvpct{display:block;font-size:11px;color:var(--mute);margin-top:2px}.pvwhy{font-size:12px;color:#42454b;min-width:240px}.pvwhy div+div{margin-top:2px}
+.pvempty{padding:16px;color:var(--mute)}
+.pvhow{margin-top:12px;font-size:12.5px;line-height:1.5;background:var(--card);border-left:3px solid var(--navy);border-radius:6px;padding:8px 10px;box-shadow:0 1px 2px #0002}.pvhow summary{cursor:pointer;font-weight:700;color:var(--navy)}.pvhow p{margin:8px 0 0}
+.pvtag{font-size:10.5px;font-weight:700;border-radius:8px;padding:1px 6px;white-space:nowrap}.pvtag.k{background:#F7AA00;color:#33363b}.pvtag.w{background:#A8D1BF;color:#2f4a40}
+#predv{padding:4px 16px 16px}#predv[hidden]{display:none}
+html.dark .pvrow{background:#2c3a35;border-color:#5f8f7c}html.dark .pvlab{color:#A8D1BF}html.dark .pvbtn,html.dark .pvx,html.dark .pvtabs button,html.dark .pvctl input,html.dark .pvctl select{background:#303337;color:#e3e4e6;border-color:#62666c}
+html.dark .pvtabs button.on{background:#F7AA00;border-color:#F7AA00;color:#33363b}html.dark .pvkick,html.dark .pvbig b,html.dark .pvhow summary{color:#F7AA00}
+html.dark .pvbar{background:#484c52}html.dark .pvnotes{background:#2c3a35;border-color:#A8D1BF}html.dark .pvwhy{color:#d6d7da}html.dark .pvnew{background:#3d5148;color:#A8D1BF}
+html.dark .pvpill.l4{background:#052e1a;color:#86efac}html.dark .pvpill.l3{background:#1a2e05;color:#bef264}html.dark .pvpill.l2{background:#422006;color:#fde68a}html.dark .pvpill.l1{background:#431407;color:#F7AA00}html.dark .pvpill.l0{background:#450a0a;color:#fecaca}
+.pvpd{display:none;font-size:11px;font-weight:400;color:var(--mute)}
+@media(max-width:600px){#predv{padding-left:10px;padding-right:10px}.pvbox{padding:10px}.pvdlg{width:calc(100% - 12px)}.pvhead h2{font-size:16px}.pvctl select{flex:1 1 45%}.pvbig b{font-size:20px}
+ .pvtable thead{display:none}.pvtable tbody tr{display:grid;grid-template-columns:1fr auto;gap:3px 8px;padding:7px 8px 7px 12px;border-bottom:1px solid var(--line)}
+ .pvtable td{border:0;padding:0}.pvtable td:nth-child(2),.pvtable td:nth-child(3){display:none}.pvtable td.pvwhy{grid-column:1/-1;min-width:0}
+ .pvtable tr.R{box-shadow:inset 4px 0 var(--r)}.pvtable tr.D{box-shadow:inset 4px 0 var(--d)}.pvtable tr.R td:first-child,.pvtable tr.D td:first-child{box-shadow:none}
+ .pvname{white-space:normal}.pvpd{display:block}.pvtable td:nth-child(4){text-align:right}
+ .pvlist{min-width:0}}
+@media print{.pvdlg,.pvrow{display:none!important}}
+
+/* ===== Aligned brand theme (Aligned_BrandStandards_01, Jan 2018) =====
+   Yellow #F7AA00, Dark Gray #545960, Medium Gray #A8AAAF, Aqua #A8D1BF, Warm Red #F44702.
+   Fonts: Bitter (headlines), Raleway (body), Montserrat (subheads/callouts). Dark text (#33363b) sits on yellow for contrast. */
+:root{--y:#F7AA00;--g:#545960;--mg:#A8AAAF;--aq:#A8D1BF;--wr:#F44702;--onY:#33363b}
+body{font-family:Raleway,"Segoe UI",system-ui,Arial,sans-serif;font-variant-numeric:lining-nums;font-size:14.5px}
+h1,h2{font-family:Bitter,Georgia,serif}
+header{background:var(--g);border-bottom:4px solid var(--y);padding:10px 16px}
+header .brand{display:flex;align-items:center;gap:16px;flex-wrap:wrap;min-width:0}
+header .logo{height:46px;width:auto;max-width:100%;display:block}
+header h1{font:900 19px/1.2 Bitter,Georgia,serif;color:#fff;margin:0;letter-spacing:.2px}
+header #gen{color:#fff;font-family:Raleway,system-ui,sans-serif}
+header button,#syncbtn{background:var(--y);color:var(--onY);font:700 12.5px Montserrat,system-ui,sans-serif;border:0;border-radius:16px;padding:6px 14px}
+header button:hover,#syncbtn:hover{background:#ffc233}
+#syncstat.ok{color:#cfeadf}#syncstat.err{color:#ffd5c4}#syncstat.busy{color:#ffe29a}
+a{color:var(--g);text-decoration:underline;text-decoration-color:var(--y);text-decoration-thickness:2px;text-underline-offset:2px}
+a:hover{color:#2f3237;text-decoration-color:var(--g)}
+html.dark a{color:#ffc233}html.dark a:hover{color:#fff}
+.wl,.bill h4 a,.hrow .bl a,.pvdlg a{text-decoration:none}
+nav button,.controls select,.controls input,#more{font-family:Montserrat,system-ui,sans-serif;font-size:12.5px;font-weight:500}
+nav button{border-color:var(--mg);color:var(--g);font-weight:700}
+nav button:hover{border-color:var(--y);background:#fff6e0}
+nav button.on,html.dark nav button.on{background:var(--y);border-color:var(--y);color:var(--onY)}
+html.dark nav button{color:#ececed}html.dark nav button:hover{background:#3b3f44;border-color:var(--y)}
+.bill h4,.st,.badge,.kt,.wtch,.chip,.tally b,.pvlab,.posrow label{font-family:Montserrat,system-ui,sans-serif}
+.tally{border-top:3px solid var(--y)}
+.tally b{font-weight:700;color:var(--g)}html.dark .tally b{color:var(--y)}
+.bill.key{outline:2px solid var(--y)}
+.kt.on,.hrow .bl a.k,.pvtag.k{background:var(--y);border-color:#c78700;color:var(--onY)}
+.wtch.on,.pvtag.w{background:var(--aq);border-color:#5f8f7c;color:#26372f}
+html.dark .kt.on{background:var(--y);color:var(--onY)}html.dark .wtch.on{background:var(--aq);color:#26372f;border-color:#5f8f7c}
+.prog i.cur{background:var(--y)}html.dark .prog i.cur{background:var(--y)}
+.day h3,.syncdlg h3,.schead h2,.pvhead h3{font-family:Raleway,system-ui,sans-serif;font-weight:700}
+.day h3::before,.syncdlg h3::before,.schead h2::before{content:"\25E2";color:var(--y);margin-right:7px;font-size:.9em}
+.schead h2{color:var(--g);font-family:Raleway,sans-serif}html.dark .schead h2{color:#fff}
+.syncdlg h2,.pvhead h2,.scmember h2{font-family:Bitter,Georgia,serif;font-weight:900}
+.syncdlg .row button.pri,html.dark .syncdlg .row button.pri,.pvtabs button.on,html.dark .pvtabs button.on{background:var(--y);border-color:var(--y);color:var(--onY)}
+#importbar{background:var(--g);border-bottom:3px solid var(--y)}html.dark #importbar{background:#3b3e43}
+#importbar button{background:var(--y);color:var(--onY)}
+#preview{background:var(--g);border-left:6px solid var(--y)}
+#note,html.dark #note{color:#a83300}html.dark #note{color:#ffc233}
+.sbtn,.scbtn,.pvbtn,.possel,.wtsel,.syncdlg .row button{border-color:var(--mg);color:var(--g)}
+.sbtn:hover,.scbtn:hover,.pvbtn:hover{border-color:var(--y);background:#fff6e0}
+html.dark .sbtn,html.dark .scbtn,html.dark .pvbtn,html.dark .syncdlg .row button{background:#303337;color:#ececed;border-color:#62666c}
+html.dark .sbtn:hover,html.dark .scbtn:hover,html.dark .pvbtn:hover{border-color:var(--y);background:#3b3f44}
+.scname,html.dark .scname{font-family:Raleway,sans-serif;font-weight:700}
+.scname{color:var(--g)}html.dark .scname{color:#ffc233}
+.scbig b,.pvbig b{font-family:Bitter,Georgia,serif;font-weight:900;color:var(--g)}html.dark .scbig b,html.dark .pvbig b{color:var(--y)}
+.pvkick,.pvhow summary,.pvlab{color:var(--g)}html.dark .pvkick,html.dark .pvhow summary,html.dark .pvlab{color:var(--y)}
+.osum{border-left-color:var(--y)}.osum .oh b{color:var(--g)}html.dark .osum .oh b{color:var(--y)}
+.filed{color:var(--g)}html.dark .filed{color:var(--y)}
+.hear,.pvnotes{border-color:#6fb297}
+.afoot{margin:8px 16px 24px;padding:12px 14px;border-top:4px solid var(--y);background:var(--card);border-radius:0 0 8px 8px;box-shadow:0 1px 2px #0002;font-size:12.5px;color:var(--mute);line-height:1.5}
+.afoot b{font-family:Montserrat,sans-serif;color:var(--g);letter-spacing:.5px}html.dark .afoot b{color:var(--y)}
+.afoot div+div{margin-top:3px}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.scbrand{border-bottom:4px solid var(--y)}.scbrand img{height:52px;width:auto}
+.scbk{font:700 12px Montserrat,system-ui,sans-serif;letter-spacing:2px;color:var(--g)}.scbt2{font:900 19px Bitter,Georgia,serif}
+@media(max-width:600px){.controls select,.controls input{min-width:0;max-width:100%}#sources{overflow-x:auto}header .logo{height:38px}header h1{font-size:16px}header{gap:8px}.afoot{margin:8px 10px 20px}}
+@media print{header .logo{display:none}.afoot{display:none}.scbrand{border-bottom:4px solid #F7AA00!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.scbk{color:#545960!important}a{text-decoration:none}}
+</style>
+<script>(function(){var k="aligned-mo-leg-dark",s=localStorage.getItem(k),u=(location.search.match(/theme=(dark|light)/)||[])[1],d=u?u==="dark":s?s==="1":matchMedia("(prefers-color-scheme: dark)").matches;function a(v){document.documentElement.classList.toggle("dark",v);var b=document.getElementById("darkbtn");if(b)b.textContent=v?"☀️ Light mode":"🌙 Dark mode"}a(d);document.addEventListener("DOMContentLoaded",function(){a(d);document.getElementById("darkbtn").onclick=function(){d=!d;localStorage.setItem(k,d?"1":"0");a(d)}})})()</script>
+<script>window.ALIGNED_LOGO_LIGHT="__LOGO_LIGHT__"</script>
+</head><body>
+<header><div class="brand"><img class="logo" src="__LOGO_DARK__" alt="Aligned: Every. Student. Prepared."><div class="ttlwrap"><h1 id="title">Missouri General Assembly Bill Tracker</h1></div></div>
+<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div id="gen">Loading…</div>
+<button type="button" id="syncbtn">Sync my key bills</button><span id="syncstat" hidden></span>
+<button id="darkbtn">🌙 Dark mode</button></div></header>
+<div id="importbar" role="status"><span id="importmsg"></span><button type="button" id="import-yes">Add them here</button><button type="button" id="import-no">Not now</button></div>
+<dialog id="syncdlg" class="syncdlg"><div class="box">
+<h2>Sync my key bills</h2>
+<p>Your starred bills, watched bills, Supported/Opposed positions and scorecard weights stay private. They are saved in this browser, and if you connect a GitHub token they are also stored in a <b>secret Gist</b> that only your GitHub account can see. They are never added to this website or its public repository. Each person who connects uses their own Gist, so you only ever see your own stars.</p>
+<div id="sync-connected" hidden>
+<p>This browser is connected and will update your private Gist when you star or unstar a bill.</p>
+<p class="hint" id="sync-status-detail"></p>
+<div class="row"><button type="button" id="sync-now">Sync now</button><button type="button" id="sync-dis">Disconnect</button></div>
+<p class="hint" style="margin-top:10px">Disconnect clears the token from this browser. Your stars stay here, and the Gist is left in your GitHub account so another computer can still use it.</p>
+</div>
+<div id="sync-setup">
+<p><b>To keep the same stars on another computer</b> (one-time setup):</p>
+<ol>
+<li>Sign in to GitHub, then open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">the new-token page</a>.</li>
+<li>Name the token, for example “Bill tracker key bills,” and pick an expiration (90 days is fine).</li>
+<li>Resource owner: your own GitHub account. Under Repository access, choose “No access” if you see it (this does not need access to any repository). If the page requires a repository choice, pick “Public repositories.”</li>
+<li>Open Account permissions and set <b>Gists</b> to <b>Read and write</b>. Leave every other permission as No access.</li>
+<li>Generate the token, copy it, and paste it below. It is saved only in this browser — never in the website or the address bar.</li>
+</ol>
+<p class="hint">If you don’t see a Gists permission, use a <a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=Bill%20tracker%20key%20bills" target="_blank" rel="noopener">classic token</a> instead, and check only the <b>gist</b> scope.</p>
+<label>GitHub token <input type="password" id="sync-token" autocomplete="off" spellcheck="false"></label>
+<div class="row"><button type="button" class="pri" id="sync-connect">Connect</button></div>
+</div>
+<h3>Or copy a link (no token)</h3>
+<p>Copies a link with your current stars in the address. Open it on another computer and you will be asked whether to add them there. Anyone who has the link could import those stars, so treat it like a private note.</p>
+<div class="row"><button type="button" id="sync-copy">Copy my key bills link</button><button type="button" id="sync-close">Close</button></div>
+<p class="hint" id="sync-copy-msg"></p>
+</div></dialog>
+
+<div id="preview"></div>
+<section class="tallies" id="tallies"></section>
+<div class="live" id="live"></div>
+<nav id="tabs"></nav>
+<div class="controls" id="controls">
+<input id="q" type="search" placeholder="Search bill number, title, sponsor, topic…" aria-label="Search bills">
+<select id="fsp" aria-label="Sponsor"><option value="">All sponsors</option></select>
+<select id="fcm" aria-label="Committee"><option value="">All committees</option></select>
+<select id="ftp" aria-label="Topic"><option value="">All topics</option></select>
+<select id="fst" aria-label="Status"><option value="">All statuses</option></select>
+<select id="fpos" aria-label="Position"><option value="">All positions</option><option value="supported">Supported</option><option value="opposed">Opposed</option><option value="neutral">Neutral</option><option value="none">No position</option></select>
+<select id="fpt" aria-label="Party"><option value="">Both parties</option><option value="R">Republican sponsor</option><option value="D">Democratic sponsor</option></select>
+<select id="srt" aria-label="Sort"><option value="num">Sort: bill number</option><option value="recent">Sort: latest action</option><option value="stage">Sort: furthest along</option></select>
+<label><input type="checkbox" id="fchg"> Changed today</label>
+</div>
+<div id="note"></div><div id="count"></div>
+<section id="grid"></section><button id="more">Show more bills</button>
+<section id="cal"></section>
+<section id="score" hidden></section>
+<section id="predv" hidden></section>
+<section id="printsc" hidden></section>
+<section id="sources"></section>
+<footer class="afoot"><div><b>Aligned</b> · Every. Student. Prepared. · <a href="https://wearealigned.org" target="_blank" rel="noopener">wearealigned.org</a></div><div>Bill, vote and hearing data come from the official Missouri House and Senate websites. Predictions are estimates, not a whip count.</div></footer>
+<script src="key-sync.js"></script>
+<script src="scorecard.js"></script>
+<script src="scorecard-ui.js"></script>
+<script src="predict-ui.js"></script>
+<script>
+var OPEN={},FULL=null,FULLP=null,D,KEYS,TAB=((location.search.match(/tab=(\w+)/)||[])[1])||"key",SHOWN=120,CFG;
+var MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
+function fd(s){if(!s)return"";var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s);if(m)return MON[+m[2]-1]+" "+(+m[3])+", "+m[1];return s}
+function ct(iso){var d=new Date(iso);var p=new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",year:"numeric",month:"long",day:"numeric",hour:"numeric",minute:"2-digit"}).formatToParts(d),o={};p.forEach(function(x){o[x.type]=x.value});return o.month+" "+o.day+", "+o.year+" at "+o.hour+":"+o.minute+" "+o.dayPeriod+" CT"}
+function ctDay(d){var p=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Chicago"}).format(d||new Date());return p}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function tc(s){if(!s)return"";if(s!==s.toUpperCase())return s;return s.toLowerCase().replace(/\b([a-z])/g,function(m){return m.toUpperCase()}).replace(/\b(And|Of|The|For|To|In|On|Or|A)\b/g,function(m,w,i){return i?m.toLowerCase():m})}
+// stars are saved per session: bill numbers restart every session, so 2026 HB 1 is not 2027 HB 1
+function keyName(){return "aligned-mo-leg-keys-"+CFG.session_year}
+function loadKeys(){var s={};try{s=JSON.parse(localStorage.getItem(keyName())||(String(CFG.session_year)==="2026"&&localStorage.getItem("aligned-mo-leg-keys"))||"{}")}catch(e){}return window.MOKeySync?MOKeySync.norm(s):(s.add=s.add||[],s.del=s.del||[],s)}
+function saveKeys(){localStorage.setItem(keyName(),JSON.stringify({add:KEYS.add||[],del:KEYS.del||[],ts:KEYS.ts||{}}))}
+function isKey(b){if(KEYS.add.indexOf(b.id)>=0)return true;if(KEYS.del.indexOf(b.id)>=0)return false;return !!b.key}
+function toggleKey(id){var b=D.bills.find(function(x){return x.id===id});var on=isKey(b);KEYS.add=KEYS.add.filter(function(x){return x!==id});KEYS.del=KEYS.del.filter(function(x){return x!==id});
+ if(on)KEYS.del.push(id);else KEYS.add.push(id);KEYS.ts=KEYS.ts||{};KEYS.ts[id]=Date.now();saveKeys();if(window.MOKeySync)MOKeySync.schedulePush();tabs();render(true)}
+var WATCH={add:[],del:[],ts:{}};
+function watchName(){return "aligned-mo-leg-watch-"+CFG.session_year}
+function loadWatch(){var s={};try{s=JSON.parse(localStorage.getItem(watchName())||"{}")}catch(e){}return window.MOKeySync&&MOKeySync.normList?MOKeySync.normList(s):(s.add=s.add||[],s.del=s.del||[],s.ts=s.ts||{},s)}
+function saveWatch(){localStorage.setItem(watchName(),JSON.stringify({add:WATCH.add||[],del:WATCH.del||[],ts:WATCH.ts||{}}))}
+function isWatch(b){var id=typeof b==="string"?b:b.id;if(WATCH.add.indexOf(id)>=0)return true;if(WATCH.del.indexOf(id)>=0)return false;return false}
+function toggleWatch(id){var on=isWatch(id);WATCH.add=WATCH.add.filter(function(x){return x!==id});WATCH.del=WATCH.del.filter(function(x){return x!==id});
+ if(on)WATCH.del.push(id);else WATCH.add.push(id);WATCH.ts=WATCH.ts||{};WATCH.ts[id]=Date.now();saveWatch();if(window.MOKeySync)MOKeySync.schedulePush();tabs();render(true)}
+function watchBtn(b){var w=isWatch(b);return '<button type="button" class="wtch'+(w?" on":"")+'" data-w="'+esc(b.id)+'" aria-pressed="'+(w?"true":"false")+'" title="'+(w?"Stop watching this bill":"Watch this bill (not a key bill; not scored)")+'"><span aria-hidden="true">👁</span> Watch</button>'}
+// Scorecard rule: a bill counts if you marked it Supported/Opposed, unless it is watched but not a key bill.
+function scorecardExcluded(id){var b=D.bills.find(function(x){return x.id===id});return isWatch(id)&&!(b?isKey(b):false)}
+var POSN={supported:"Supported",opposed:"Opposed",neutral:"Neutral"};
+function posName(){return "aligned-mo-leg-pos-"+CFG.session_year}
+function loadPos(){var s={};try{s=JSON.parse(localStorage.getItem(posName())||"{}")}catch(e){}return window.MOKeySync?MOKeySync.normPos(s):(s||{})}
+function savePos(){localStorage.setItem(posName(),JSON.stringify(POS))}
+function posOf(id){var e=POS&&POS[id];return e&&e.p?e.p:""}
+function setPos(id,val){POS=POS||{};POS[id]={p:(window.MOKeySync&&MOKeySync.POS_VALUES.indexOf(val)>=0)?val:"",ts:Date.now()};savePos();if(window.MOKeySync)MOKeySync.schedulePush()}
+function posSelect(b){var v=posOf(b.id),id="pos-"+b.id;
+ return '<div class="posrow"><label for="'+esc(id)+'">Position</label><select class="possel" id="'+esc(id)+'" data-pos="'+esc(b.id)+'">'+
+  '<option value=""'+(v?"":" selected")+'>No position</option>'+["supported","opposed","neutral"].map(function(x){return '<option value="'+x+'"'+(v===x?" selected":"")+'>'+POSN[x]+'</option>'}).join("")+'</select>'+
+  (v?'<span class="poslbl pos-'+v+'">'+({"supported":"✓ ","opposed":"✕ ","neutral":"● "})[v]+POSN[v]+'</span>':"")+((v==="supported"||v==="opposed")&&window.billWtCtl?billWtCtl(b.id):"")+'</div>'}
+var WT={};
+function wtName(){return "aligned-mo-leg-wt-"+CFG.session_year}
+function loadWt(){var s={};try{s=JSON.parse(localStorage.getItem(wtName())||"{}")}catch(e){}return window.MOKeySync?MOKeySync.normW(s):(s||{})}
+function saveWt(){localStorage.setItem(wtName(),JSON.stringify(WT))}
+// scorecard weights: bill weights 1-5 (default 1); per-vote overrides stored as "vote:<vote id>" (0 = override removed)
+function billWeight(id){var e=WT&&WT[id];return e&&e.w>=1?e.w:1}
+function voteOverride(vid){var e=WT&&WT["vote:"+vid];return e&&e.w>=1?e.w:0}
+function voteWeight(v){return voteOverride(v.id)||billWeight1(v)}
+function billWeight1(v){var w=1;(v.bills||[]).forEach(function(b){w=Math.max(w,billWeight(b))});return w}
+function setWeight(key,w){WT=WT||{};WT[key]={w:w,ts:Date.now()};saveWt();if(window.MOKeySync)MOKeySync.schedulePush()}
+var POS={},POSFOCUS=null;
+function changedToday(b){return b.changed_at&&ctDay(new Date(b.changed_at))===ctDay()}
+function wl(s,extra){if(!s)return"";var st=D.streams[s];if(!st)return"";return '<a class="wl '+(st.kind==="audio"?"audio":"")+'" href="'+esc(st.url)+'" target="_blank" rel="noopener">'+(st.kind==="audio"?"🎧 ":"▶ ")+esc(extra||st.label)+'</a>'}
+function spn(b){var s=b.sponsor||{};var t=(s.chamber==="Senate"?"Sen. ":"Rep. ")+esc(s.name||"");if(s.party)t+=" ("+s.party+(s.district?"-"+(+s.district):"")+")";else if(s.district)t+=" (District "+(+s.district)+")";return t}
+function badge(b){var s=b.status||"",c="";if(/vetoed in part/i.test(s))c="b-signed";else if(/veto/i.test(s))c="b-veto";else if(/^signed/i.test(s))c="b-signed";else if(/truly agreed/i.test(s))c="b-tafp";else if(/withdrawn|defeated/i.test(s))c="b-dead";return '<span class="badge '+c+'">'+esc(s)+'</span>'}
+function prog(b){var labels=D.stage_labels[b.chamber].slice();if(/JR$/.test(b.type))labels[7]="Goes to ballot";var cls=/withdrawn|defeated/i.test(b.status)?"dead":/^signed/i.test(b.status)?"signed":/veto/i.test(b.status)?"vetoed":"";
+ var h='<div class="prog '+cls+'" title="'+esc(labels.map(function(l,i){return(i+1)+". "+l}).join("\n"))+'">';for(var i=1;i<=8;i++)h+='<i class="'+(i<b.stage?"f":i===b.stage?"cur":"")+'"></i>';
+ return h+'</div><div class="pl"><span>Stage '+b.stage+' of 8: '+esc(b.stage===8?b.status:(labels[b.stage-1]||"Filed"))+'</span><span>'+esc(b.chamber)+' bill</span></div>'}
+function card(b){var k=isKey(b),h='<div class="bill '+(b.sponsor&&b.sponsor.party||"")+(k?" key":"")+'">';
+ h+='<h4><a href="'+esc(b.url)+'" target="_blank" rel="noopener">'+esc(b.label)+'</a><span class="badges">'+(changedToday(b)?'<span class="badge b-chg" title="'+esc(b.change||"Changed")+'">Changed today</span>':"")+badge(b)+'<span class="kw">'+'<button class="kt'+(k?" on":"")+'" data-k="'+b.id+'" title="Mark as a key bill">'+(k?"★ Key":"☆ Key")+'</button>'+watchBtn(b)+'</span></span></h4>';
+ h+=posSelect(b);
+ h+='<div class="st">'+esc(tc(b.short_title)||b.title)+'</div>';if(b.short_title)h+='<div class="ttl">'+esc(b.title)+'</div>';
+ if(b.bill_string&&b.bill_string.replace(/\s/g,"")!==b.label.replace(/\s/g,""))h+='<div class="ttl">Current version: '+esc(b.bill_string)+'</div>';
+ if(TAB==="new"){if(b.filed_date)h+='<div class="meta filed"><b>'+esc(b.filed_kind||"Filed")+':</b> '+esc(fd(b.filed_date))+'</div>';else if(b.first_seen)h+='<div class="meta filed"><b>First seen on this site:</b> '+esc(ct(b.first_seen))+'</div>'}
+ h+='<div class="meta"><b>Sponsor:</b> '+spn(b)+(b.cosponsors?' + '+b.cosponsors+' co-sponsor'+(b.cosponsors>1?"s":""):"")+(b.handler&&!/^n\/?a$/i.test(b.handler.trim())?' · <b>House handler:</b> '+esc(b.handler.split(",").reverse().join(" ").trim()):"")+'</div>';
+ h+=prog(b);
+ if(b.committee&&b.stage<7)h+='<div class="meta"><b>'+(b.in_committee?"In committee":"Last committee")+':</b> '+esc(b.committee_chamber)+' '+esc(b.committee)+'</div>';
+ (b.hearings||[]).forEach(function(x){h+='<div class="hear"><b>Hearing:</b> '+esc(fd(x.date)||"Date to be announced")+(x.time?", "+esc(x.time):"")+(x.room?" · "+esc(x.room):"")+(x.committee?" · "+esc(x.chamber)+" "+esc(x.committee):"")+(x.status&&!/upcoming/i.test(x.status)?" · <b>"+esc(x.status)+"</b>":"")+(x.stream?'<div style="margin-top:4px">'+wl(x.stream)+'</div>':(x.room?'<div style="margin-top:2px;opacity:.8">No live stream for this room</div>':""))+'</div>'});
+ if(b.on_calendar)h+='<div class="hear"><b>On House floor calendar:</b> '+esc(tc(b.on_calendar))+'<div style="margin-top:4px">'+wl("house_chamber_video","Watch House floor")+' '+wl("house_chamber_audio","Listen")+'</div></div>';
+ if(!(b.hearings||[]).length&&b.last_hearing)h+='<div class="meta"><b>Last hearing:</b> '+esc(fd(b.last_hearing.date))+'</div>';
+ if(b.last_action&&b.last_action.date)h+='<div class="meta"><b>Last action:</b> '+esc(fd(b.last_action.date))+' — '+esc(b.last_action.text)+'</div>';
+ if(D.show_ai&&k&&b.ai_summary)h+='<div class="sum"><b>Summary (Grok):</b> '+esc(b.ai_summary)+'</div>';
+ if(b.sum_preview){var open=OPEN[b.id],full=open&&FULL&&FULL[b.id];
+  h+='<div class="osum"><div class="oh"><b>Official summary</b><span class="ov">'+esc(b.sum_version||"Current")+' · '+(b.chamber==="House"?"Missouri House":"Missouri Senate")+'</span></div>'+
+   (full?'<div class="otext">'+full.text.split(/\n\n+/).map(function(p){return'<p>'+esc(p).replace(/\n/g,"<br>")+'</p>'}).join("")+'</div>':'<div class="oprev">'+esc(b.sum_preview)+'</div>')+
+   '<div class="oact">'+(b.sum_full_len>b.sum_preview.length+5||open?'<button class="sbtn" data-s="'+b.id+'" aria-expanded="'+(open?"true":"false")+'">'+(open?(full?"Show less ▲":"Loading…"):"Read full summary ▼")+'</button>':"")+
+   (b.sum_url?'<a href="'+esc(b.sum_url)+'" target="_blank" rel="noopener">'+(b.chamber==="House"?"Official summary (PDF)":"Summary on senate.mo.gov")+'</a>':"")+'</div></div>'}
+ else h+='<div class="meta" style="opacity:.75">No official summary posted yet.</div>';
+ if((b.topics||[]).length)h+='<div class="chips">'+b.topics.slice(0,4).map(function(t){return'<button class="chip" data-t="'+esc(t)+'">'+esc(t)+'</button>'}).join("")+(b.topics.length>4?'<span class="chip" style="cursor:default">+'+(b.topics.length-4)+'</span>':"")+'</div>';
+ if(window.predRow)h+=predRow(b);
+ h+='<div class="links">'+(b.text_url?'<a href="'+esc(b.text_url)+'" target="_blank" rel="noopener">📄 Bill text'+(b.text_version?" ("+esc(b.text_version)+")":"")+'</a>':"")+'<a href="'+esc(b.url)+'" target="_blank" rel="noopener">🏛 Official page</a>';
+ (b.recordings||[]).forEach(function(r){h+='<a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+(r.kind==="audio"?"🎧 ":"▶ ")+esc(r.label)+(r.kind==="audio"?", "+esc(fd(r.date)):"")+'</a>'});
+ return h+'</div></div>'}
+function shiftDay(iso,n){var p=iso.split("-").map(Number),d=new Date(Date.UTC(p[0],p[1]-1,p[2]+n));return d.toISOString().slice(0,10)}
+// Official filed dates have no time, so "last 48 hours" = filed today or yesterday (Central Time).
+// Bills with no official date use first_seen (a timestamp saved in the data between runs) and a true 48-hour window.
+function isNewBill(b){if(b.filed_date){var t=ctDay(),y=shiftDay(t,-1);return b.filed_date===t||b.filed_date===y}
+ if(b.first_seen){var ms=Date.parse(b.first_seen);return !isNaN(ms)&&ms<=Date.now()+36e5&&Date.now()-ms<=48*36e5}return false}
+function newSortKey(b){if(b.filed_date)return b.filed_date+"T23:59:59";return b.first_seen||""}
+function inTab(b){if(TAB==="key")return isKey(b);if(TAB==="watch")return isWatch(b);if(TAB==="new")return isNewBill(b);if(TAB==="house")return b.chamber==="House"&&!/JR$/.test(b.type);if(TAB==="senate")return b.chamber==="Senate"&&!/JR$/.test(b.type);if(TAB==="jr")return /JR$/.test(b.type);if(TAB==="moving")return !!b.moving;return true}
+function anyFilter(){return [document.getElementById("q").value.trim(),fsp.value,fcm.value,ftp.value,fst.value,fpt.value,fpos&&fpos.value,fchg.checked].some(Boolean)}
+function filtered(){var q=document.getElementById("q").value.trim().toLowerCase().replace(/\s+/g," "),sp=fsp.value,cm=fcm.value,tp=ftp.value,st=fst.value,pt=fpt.value,ch=fchg.checked;
+ var qn=q.replace(/\s/g,"");
+ var r=D.bills.filter(function(b){if(!inTab(b))return false;if(sp&&(b.sponsor||{}).name!==sp)return false;if(cm&&b.committee!==cm)return false;if(tp&&(b.topics||[]).indexOf(tp)<0)return false;if(st&&b.status!==st)return false;if(pt&&(b.sponsor||{}).party!==pt)return false;if(fpos.value){var pv=posOf(b.id);if(fpos.value==="none"){if(pv)return false}else if(pv!==fpos.value)return false}if(ch&&!changedToday(b))return false;
+  if(q){var hay=(b.label+" "+b.id+" "+(b.bill_string||"")+" "+(b.short_title||"")+" "+b.title+" "+((b.sponsor||{}).name||"")+" "+(b.topics||[]).join(" ")+" "+(b.committee||"")).toLowerCase();if(hay.indexOf(q)<0&&hay.replace(/\s/g,"").indexOf(qn)<0)return false}return true});
+ var s=srt.value;if(TAB==="new"&&s==="num")r.sort(function(a,b){return newSortKey(b).localeCompare(newSortKey(a))||(b.number-a.number)});else if(s==="recent")r.sort(function(a,b){return((b.last_action||{}).date||"").localeCompare((a.last_action||{}).date||"")});else if(s==="stage")r.sort(function(a,b){return b.stage-a.stage||((b.last_action||{}).date||"").localeCompare((a.last_action||{}).date||"")});
+ return r}
+function render(keep){var cal=document.getElementById("cal"),g=document.getElementById("grid"),c=document.getElementById("controls"),sc=document.getElementById("score"),pv=document.getElementById("predv");
+ if(TAB==="pred"){g.style.display="none";g.innerHTML="";c.style.display="none";more.style.display="none";cal.style.display="none";sc.hidden=true;sc.innerHTML="";document.getElementById("count").textContent="";document.getElementById("note").textContent="";pv.hidden=false;if(window.renderPredTab)renderPredTab(pv);return}
+ pv.hidden=true;pv.innerHTML="";
+ if(TAB==="score"){g.style.display="none";g.innerHTML="";c.style.display="none";more.style.display="none";cal.style.display="none";document.getElementById("count").textContent="";document.getElementById("note").textContent="";sc.hidden=false;renderScore(sc);return}
+ sc.hidden=true;sc.innerHTML="";
+ if(TAB==="cal"){g.style.display="none";c.style.display="none";more.style.display="none";document.getElementById("count").textContent="";document.getElementById("note").textContent="";cal.style.display="block";calendar();return}
+ cal.style.display="none";g.style.display="";c.style.display="";if(!keep)SHOWN=120;var r=filtered();
+ document.getElementById("note").textContent=TAB==="new"?"The House and Senate publish the filed or prefiled date without a time, so this tab counts bills whose official filed date is today or yesterday (Central Time). If a bill has no official date, it is counted from when this site first saw it, over the last 48 hours. Newest first.":TAB==="moving"?(D.moving_note||"")+" Includes bills with an upcoming hearing, on a floor calendar, or with an action in the last 7 days.":TAB==="key"&&!r.length?"":"";
+ document.getElementById("count").textContent=r.length.toLocaleString()+" bill"+(r.length===1?"":"s")+(r.length>SHOWN?" · showing "+SHOWN:"")+(fpos&&fpos.value?" · position: "+(fpos.value==="none"?"No position":POSN[fpos.value]):"");
+ g.innerHTML=r.length?r.slice(0,SHOWN).map(card).join(""):'<div class="empty">'+(!D.bills.length?"<b>No bills prefiled yet for the "+esc(CFG.session_label||"session")+".</b><br>House and Senate prefiling opens December 1. Bills show up here within about an hour of being posted on house.mo.gov and senate.mo.gov (December checks run hourly 7 AM–9 PM Central).":TAB==="key"&&!anyFilter()?"No key bills yet. Tap ☆ Key on any bill to add it here.":TAB==="watch"&&!D.bills.some(isWatch)?"<b>No watched bills yet.</b><br>Tap 👁 Watch, just to the right of ☆ Key on any bill, to follow it here. Watched bills are private to you and sync with your key bills. A bill that is only watched (not starred as key) is left out of the scorecard.":TAB==="new"&&!D.bills.some(isNewBill)?"<b>No new bills in the last 48 hours.</b><br>Bills appear here when the House or Senate posts them with a filed or prefiled date of today or yesterday.":"No bills match these filters.")+'</div>';
+ more.style.display=r.length>SHOWN?"block":"none";
+ if(POSFOCUS){var pf=document.getElementById(POSFOCUS);if(pf&&document.activeElement!==pf)pf.focus()}}
+function calendar(){var cal=document.getElementById("cal"),hs=D.hearings||[],keys={};D.bills.forEach(function(b){if(isKey(b))keys[b.id]=1});
+ var h='<div class="day"><h3>Floor sessions</h3><div class="live" style="padding:0">'+wl("house_chamber_video")+wl("house_chamber_audio")+wl("senate_chamber_audio")+'<a class="wl arch" href="'+esc(D.archives.house_video.url)+'" target="_blank" rel="noopener">🗂 '+esc(D.archives.house_video.label)+'</a><a class="wl arch" href="'+esc(D.archives.senate_audio.url)+'" target="_blank" rel="noopener">🗂 '+esc(D.archives.senate_audio.label)+'</a></div><div class="meta" style="margin-top:6px">Live links play only while the chamber or room is in session. The Senate streams audio only; the House streams video.</div></div>';
+ var today=ctDay(),end=new Date(Date.now()+8*864e5),endS=ctDay(end),by={};
+ hs.forEach(function(x){var d=x.date||"TBA";if(d!=="TBA"&&(d<today||d>endS))return;(by[d]=by[d]||[]).push(x)});
+ var days=Object.keys(by).sort();
+ if(!days.length)h+='<div class="empty"><b>No committee hearings are posted for the week ahead.</b><br>The House and Senate post hearing schedules about a week in advance during session. The 2027 session begins January 6, 2027; this calendar fills in automatically from <a href="https://house.mo.gov/HearingsTimeOrder.aspx" target="_blank" rel="noopener">House hearings</a> and <a href="https://www.senate.mo.gov/HearingsSchedule/hrings.htm" target="_blank" rel="noopener">Senate hearings</a>.</div>';
+ days.forEach(function(d){h+='<div class="day"><h3>'+(d==="TBA"?"Date to be announced":new Date(d+"T12:00:00").toLocaleDateString("en-US",{weekday:"long"})+", "+fd(d))+'</h3>';
+  by[d].forEach(function(x){h+='<div class="hrow"><div><b>'+esc(x.time||"")+'</b><div class="ttl">'+esc(x.chamber)+'</div></div><div><b>'+esc(x.committee)+'</b>'+(x.status&&!/upcoming/i.test(x.status)?' <span class="badge">'+esc(x.status)+'</span>':"")+'<div class="ttl">'+esc(x.room)+'</div>'+(x.stream?'<div style="margin-top:4px">'+wl(x.stream)+'</div>':'<div class="ttl">No live stream for this room</div>')+((x.bills||[]).length?'<div class="bl">'+x.bills.map(function(y){var b=D.bills.find(function(z){return z.id===y.id});return'<a class="'+(keys[y.id]?"k":"")+'" href="'+esc(b?b.url:"#")+'" target="_blank" rel="noopener" title="'+esc(b?(tc(b.short_title)||b.title):"")+'">'+(keys[y.id]?"★ ":"")+esc(y.id.replace(/([A-Z]+)(\d+)/,"$1 $2"))+(y.exec?" (exec.)":"")+'</a>'}).join("")+'</div>':"")+(x.note?'<div class="ttl" style="margin-top:3px">'+esc(x.note)+'</div>':"")+'</div></div>'});
+  h+='</div>'});
+ cal.innerHTML=h}
+function tabs(){var n={key:0,watch:0,new:0,house:0,senate:0,jr:0,moving:0};D.bills.forEach(function(b){if(isKey(b))n.key++;if(isWatch(b))n.watch++;if(isNewBill(b))n.new++;if(/JR$/.test(b.type))n.jr++;else if(b.chamber==="House")n.house++;else n.senate++;if(b.moving)n.moving++});
+ var hc=(D.hearings||[]).length;var T=[["key","★ Key bills",n.key],["watch","👁 Watch",n.watch],["new","New bills",n.new],["house","House bills",n.house],["senate","Senate bills",n.senate],["jr","Joint resolutions",n.jr],["moving","Moving this week",n.moving],["cal","Hearings calendar",hc],["score","📊 Scorecard",scoreTabCount()],["pred","🔮 Predictions",window.predTabCount?predTabCount():0]];
+ document.getElementById("tabs").innerHTML=T.map(function(t){return'<button data-tab="'+t[0]+'" class="'+(TAB===t[0]?"on":"")+'">'+t[1]+'<span class="n">'+t[2].toLocaleString()+'</span></button>'}).join("")}
+function opts(id,vals){var el=document.getElementById(id),first=el.options[0].outerHTML;el.innerHTML=first+vals.map(function(v){return'<option>'+esc(v)+'</option>'}).join("")}
+function init(d){D=d;CFG=d.config;KEYS=loadKeys();POS=loadPos();WT=loadWt();WATCH=loadWatch();
+ document.getElementById("title").textContent=(CFG.title||"Bill Tracker")+" · "+(CFG.session_label||"");
+ document.getElementById("gen").textContent="Updated "+ct(d.generated);
+ if(CFG.preview){var p=document.getElementById("preview");p.style.display="block";p.textContent="PREVIEW · "+(CFG.preview_note||"")}
+ var B=d.bills,c=function(f){return B.filter(f).length};
+ var tl=[["Bills filed",B.length],["In committee",c(function(b){return b.in_committee&&b.stage<7})],["Passed first chamber",c(function(b){return b.stage>=4})],["Truly agreed & finally passed",c(function(b){return b.stage>=7})],["Signed by Governor",c(function(b){return /^signed/i.test(b.status)})],["Changed today",c(changedToday)]];
+ document.getElementById("tallies").innerHTML=tl.map(function(t){return'<div class="tally"><b>'+t[1].toLocaleString()+'</b><span>'+t[0]+'</span></div>'}).join("");
+ document.getElementById("live").innerHTML='<span class="lab">Watch / listen live:</span>'+wl("house_chamber_video","House floor video")+wl("house_chamber_audio","House floor audio")+wl("senate_chamber_audio","Senate floor audio")+'<a class="wl arch" href="'+esc(d.archives.house_video.url)+'" target="_blank" rel="noopener">🗂 House video archive</a><a class="wl arch" href="'+esc(d.archives.senate_audio.url)+'" target="_blank" rel="noopener">🗂 Senate audio archive</a>';
+ var u=function(f){var s={};B.forEach(function(b){[].concat(f(b)).forEach(function(v){if(v)s[v]=1})});return Object.keys(s).sort()};
+ opts("fsp",u(function(b){return(b.sponsor||{}).name}));opts("fcm",u(function(b){return b.committee}));opts("ftp",u(function(b){return b.topics||[]}));opts("fst",u(function(b){return b.status}));
+ var op=(location.search.match(/open=([A-Z]+\d+)/)||[])[1];if(op&&!OPEN[op]){OPEN[op]=1;FULLP=fetch("data/summaries-full.json?"+d.generated).then(function(r){return r.json()});FULLP.then(function(j){FULL=j;render(true)})}
+ tabs();render();setupKeySync();loadVotes(d.generated);if(window.loadPredictions)loadPredictions(d.generated);
+ document.getElementById("sources").innerHTML='<h3 style="margin:6px 0">Data sources</h3><table><tr><th>Source</th><th>Status</th><th>Detail</th><th>Checked</th></tr>'+d.sources.map(function(s){return'<tr><td>'+esc(s.name.replace(/_/g," "))+'</td><td class="'+(s.ok?"ok":"fail")+'">'+(s.ok?"OK":"Failed")+'</td><td>'+esc(s.detail)+'</td><td>'+esc(ct(s.at))+'</td></tr>'}).join("")+'</table><p>Bill data comes from the official <a href="https://house.mo.gov" target="_blank" rel="noopener">Missouri House</a> XML downloads and <a href="https://www.senate.mo.gov" target="_blank" rel="noopener">Missouri Senate</a> bill tracking pages. Scorecard votes and predicted votes come from the official House roll calls and journals and the Senate journals (past sessions back to 2021 for predictions). Key bills, positions and scorecard weights are saved in this browser (and, if you connect under Sync my key bills, in a secret Gist only you can see). The default list is set in config.json.</p>'}
+
+function collectKeySessions(){
+ var out={},cur=String(CFG.session_year);out[cur]=MOKeySync.norm(KEYS);out[cur].positions=MOKeySync.normPos(POS);
+ var cw=MOKeySync.normW(WT);if(Object.keys(cw).length)out[cur].weights=cw;
+ var ct_=MOKeySync.normList(WATCH);if(ct_.add.length||ct_.del.length)out[cur].watch=ct_;
+ var years={};
+ try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i),m=/^aligned-mo-leg-(keys|pos|wt|watch)-(\d+)$/.exec(k);if(m)years[m[2]]=1}}catch(e){}
+ Object.keys(years).forEach(function(y){if(y===cur)return;
+  var ks={},ps={},ws={};try{ks=JSON.parse(localStorage.getItem("aligned-mo-leg-keys-"+y)||"{}")}catch(e){}
+  try{ps=JSON.parse(localStorage.getItem("aligned-mo-leg-pos-"+y)||"{}")}catch(e){}
+  try{ws=JSON.parse(localStorage.getItem("aligned-mo-leg-wt-"+y)||"{}")}catch(e){}
+  out[y]=MOKeySync.norm(ks);out[y].positions=MOKeySync.normPos(ps);
+  ws=MOKeySync.normW(ws);if(Object.keys(ws).length)out[y].weights=ws;
+  var xs={};try{xs=JSON.parse(localStorage.getItem("aligned-mo-leg-watch-"+y)||"{}")}catch(e){}
+  xs=MOKeySync.normList(xs);if(xs.add.length||xs.del.length)out[y].watch=xs});
+ return out}
+function applyKeySessions(sessions){
+ Object.keys(sessions||{}).forEach(function(y){
+  var n=MOKeySync.norm(sessions[y]);
+  var ps=MOKeySync.normPos(sessions[y]&&sessions[y].positions);
+  var ws=MOKeySync.normW(sessions[y]&&sessions[y].weights);
+  var xs=MOKeySync.normList(sessions[y]&&sessions[y].watch);
+  if(String(y)===String(CFG.session_year)){KEYS=n;saveKeys();POS=ps;savePos();WT=ws;saveWt();WATCH=xs;saveWatch()}
+  else{localStorage.setItem("aligned-mo-leg-keys-"+y,JSON.stringify(n));localStorage.setItem("aligned-mo-leg-pos-"+y,JSON.stringify(ps));localStorage.setItem("aligned-mo-leg-wt-"+y,JSON.stringify(ws));localStorage.setItem("aligned-mo-leg-watch-"+y,JSON.stringify(xs))}
+ });tabs();render(true)}
+function setSyncStatus(state,msg){
+ var el=document.getElementById("syncstat"),btn=document.getElementById("syncbtn");
+ var on=!!(window.MOKeySync&&MOKeySync.getToken());
+ document.getElementById("sync-connected").hidden=!on;
+ document.getElementById("sync-setup").hidden=on;
+ if(!on){el.hidden=true;el.textContent="";el.className="";btn.textContent="Sync my key bills";return}
+ btn.textContent="Key bill sync";
+ el.hidden=false;el.className=state==="error"?"err":state==="busy"?"busy":"ok";
+ el.textContent=state==="error"?"Sync error":state==="busy"?"Syncing…":"Synced";
+ var d=document.getElementById("sync-status-detail");if(d)d.textContent=msg||""}
+var pendingImport=null;
+function offerImport(sessions){
+ var np=sessions?Object.keys(sessions).reduce(function(a,y){var ps=(sessions[y]||{}).positions||{};return a+Object.keys(ps).filter(function(id){return ps[id]&&ps[id].p}).length},0):0;
+ var nw=sessions?Object.keys(sessions).reduce(function(a,y){return a+Object.keys(MOKeySync.normW((sessions[y]||{}).weights)).length},0):0;
+ var nx=sessions?Object.keys(sessions).reduce(function(a,y){return a+(MOKeySync.normList((sessions[y]||{}).watch).add).length},0):0;
+ if(!sessions||!MOKeySync.countStars(sessions)&&!np&&!nw&&!nx&&!Object.keys(sessions).some(function(y){return (sessions[y].del||[]).length})){return}
+ pendingImport=sessions;
+ var n=MOKeySync.countStars(sessions);
+ document.getElementById("importmsg").textContent="This link includes "+n+" starred key bill"+(n===1?"":"s")+(np?" and "+np+" bill position"+(np===1?"":"s"):"")+(nw?" and "+nw+" scorecard weight"+(nw===1?"":"s"):"")+(nx?" and "+nx+" watched bill"+(nx===1?"":"s"):"")+" from another browser. Add them to the list in this browser?";
+ document.getElementById("importbar").className="on"}
+var keySyncBound=false;
+function setupKeySync(){
+ if(!window.MOKeySync)return;
+ MOKeySync.attach({
+  getYear:function(){return CFG.session_year},
+  collectSessions:collectKeySessions,
+  applySessions:applyKeySessions,
+  onStatus:setSyncStatus
+ });
+ setSyncStatus(MOKeySync.getToken()?"busy":"off","");
+ if(keySyncBound){if(MOKeySync.getToken())MOKeySync.pullAndMerge().catch(function(){});return}
+ keySyncBound=true;
+ var dlg=document.getElementById("syncdlg");
+ document.getElementById("syncbtn").onclick=function(){if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","")}
+ document.getElementById("sync-close").onclick=function(){if(dlg.close)dlg.close();else dlg.removeAttribute("open")}
+ document.getElementById("sync-connect").onclick=function(){
+  var tok=document.getElementById("sync-token").value;
+  document.getElementById("sync-token").value="";
+  MOKeySync.connect(tok).then(function(){setSyncStatus("ok","Synced");if(dlg.close)dlg.close()}).catch(function(){})}
+ document.getElementById("sync-now").onclick=function(){MOKeySync.pullAndMerge().catch(function(){})}
+ document.getElementById("sync-dis").onclick=function(){MOKeySync.disconnect();setSyncStatus("off","");if(dlg.close)dlg.close()}
+ document.getElementById("sync-copy").onclick=function(){
+  var url=location.origin+location.pathname+location.search+"#"+MOKeySync.encodeHash(collectKeySessions());
+  var msg=document.getElementById("sync-copy-msg");
+  function ok(){msg.textContent="Link copied. Open it on the other computer and choose Add them here."}
+  function fail(){msg.textContent=url;window.prompt("Copy this link:",url)}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(ok,fail);else fail()}
+ document.getElementById("import-yes").onclick=function(){
+  if(pendingImport){applyKeySessions(MOKeySync.mergeAll(collectKeySessions(),pendingImport));if(MOKeySync.getToken())MOKeySync.schedulePush()}
+  pendingImport=null;document.getElementById("importbar").className="";
+  if(history.replaceState)history.replaceState(null,"",location.pathname+location.search)}
+ document.getElementById("import-no").onclick=function(){pendingImport=null;document.getElementById("importbar").className=""}
+ document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&MOKeySync.getToken())MOKeySync.pullAndMerge().catch(function(){})});
+ window.addEventListener("focus",function(){if(MOKeySync.getToken())MOKeySync.pullAndMerge().catch(function(){})});
+ var fromHash=MOKeySync.decodeHash(location.hash||"");
+ if(fromHash)offerImport(fromHash);
+ if(MOKeySync.getToken())MOKeySync.pullAndMerge().catch(function(){})}
+document.addEventListener("click",function(e){var t=e.target.closest("[data-tab]");if(t){TAB=t.dataset.tab;tabs();render();return}var k=e.target.closest("[data-k]");if(k){toggleKey(k.dataset.k);return}var wb=e.target.closest("[data-w]");if(wb){toggleWatch(wb.dataset.w);return}var sb=e.target.closest("[data-s]");if(sb){var id=sb.dataset.s;if(OPEN[id]){delete OPEN[id];render(true);return}OPEN[id]=1;render(true);
+  if(!FULL){FULLP=FULLP||fetch("data/summaries-full.json?"+D.generated).then(function(r){return r.json()});FULLP.then(function(j){FULL=j;render(true)}).catch(function(){delete OPEN[id];FULLP=null;render(true);alert("Could not load the full summary. Use the official summary link instead.")})}return}
+ var c=e.target.closest("[data-t]");if(c){ftp.value=c.dataset.t;if(TAB==="key"||TAB==="cal"){TAB="all"}render();tabs();window.scrollTo({top:document.getElementById("tabs").offsetTop,behavior:"smooth"})}});
+var fsp,fcm,ftp,fst,fpt,fpos,fchg,srt,more;
+document.addEventListener("focusin",function(e){var ps=e.target.closest&&e.target.closest("select[data-pos]");POSFOCUS=ps?ps.id:null},true);
+document.addEventListener("change",function(e){var ps=e.target.closest&&e.target.closest("select[data-pos]");if(!ps)return;POSFOCUS=ps.id;setPos(ps.dataset.pos,ps.value);var fid=ps.id;tabs();render(true);var f=document.getElementById(fid);if(f)f.focus()});
+document.addEventListener("DOMContentLoaded",function(){fpos=document.getElementById("fpos");fsp=document.getElementById("fsp");fcm=document.getElementById("fcm");ftp=document.getElementById("ftp");fst=document.getElementById("fst");fpt=document.getElementById("fpt");fchg=document.getElementById("fchg");srt=document.getElementById("srt");more=document.getElementById("more");
+ ["q","fsp","fcm","ftp","fst","fpt","fpos","fchg","srt"].forEach(function(id){document.getElementById(id).addEventListener(id==="q"?"input":"change",function(){if(TAB==="cal")TAB="key";render()})});
+ more.onclick=function(){SHOWN+=120;render(true)};
+ fetch("data/bills.json?"+Date.now()).then(function(r){return r.json()}).then(init).catch(function(e){document.getElementById("gen").textContent="Could not load data: "+e});
+ setInterval(function(){fetch("data/bills.json?"+Date.now()).then(function(r){return r.json()}).then(function(d){if(d.generated!==D.generated){var t=TAB;init(d);TAB=t;tabs();render(true)}}).catch(function(){})},15*60*1000)});
+</script></body></html>

@@ -1,0 +1,71 @@
+# Refreshes site/data/bills.json from house.mo.gov + senate.mo.gov and deploys site/ to the gh-pages branch
+# (GitHub Pages source: gh-pages / root), same deploy method as earlsimms/mo-legislature-2027.
+#
+# Schedule is in America/Chicago (Central Time), not UTC. GitHub can delay a slot by several
+# minutes, and under heavy load it may skip one; the next hour retries.
+#   - hourly at :17, January through May (the House asks scripts not to poll more than every 30 min)
+#   - hourly at :17 from 7:17 AM to 9:17 PM Central every day in December, for prefiled bills
+#     (the page switches from 2026 to 2027 by itself on the first run that finds 2027 bills)
+#   - plus a run on every push to main and on manual "Run workflow"
+# Outside those months nothing runs on a schedule, so GitHub never sends "run failed" email in the off-season.
+# Changing the cron expression re-registers the schedule with GitHub (needed if it sat idle and never fired).
+# Every fetch step is tolerant (a down website keeps the last good data and is listed in the page's Data sources table),
+# so a run only fails if GitHub itself can't deploy.
+name: update-bills
+on:
+  push:
+    branches: [main]        # deploy right after code/config changes (same as the election site)
+  workflow_dispatch:
+  schedule:
+    - cron: "17 * * 1-5 *"
+      timezone: "America/Chicago"
+    - cron: "17 7-21 * 12 *"
+      timezone: "America/Chicago"
+concurrency: {group: bills, cancel-in-progress: false}
+permissions: {contents: write, pages: write, actions: write}
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+        with: {fetch-depth: 1}
+      - name: Install Python packages (no apt/system packages, so an Ubuntu mirror outage can't fail the run)
+        run: pip install -q --retries 5 beautifulsoup4 lxml curl_cffi pymupdf numpy
+      - name: Restore previous data ("Changed today" baseline, Senate cache, House summary-PDF text cache, optional Grok summaries, roll-call votes)
+        continue-on-error: true
+        run: |
+          git fetch -q --depth 1 origin gh-pages || exit 0
+          mkdir -p site/data
+          git show origin/gh-pages:data/full.json > site/data/full.json || rm -f site/data/full.json
+          git show origin/gh-pages:data/summaries.json > site/data/summaries.json || rm -f site/data/summaries.json
+          git show origin/gh-pages:data/official_summaries_cache.json > site/data/official_summaries_cache.json || rm -f site/data/official_summaries_cache.json
+          git show origin/gh-pages:data/votes.json > site/data/votes.json || rm -f site/data/votes.json
+      - name: Fetch bills
+        continue-on-error: true
+        env:
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}   # optional; only used if summaries.enabled is true in config.json
+        run: python3 -m fetcher.fetch || true
+      - name: Build page
+        run: python3 build_page.py
+      - name: Deploy to gh-pages
+        run: |
+          test -s site/data/bills.json || { echo "no data yet; skipping deploy"; exit 0; }
+          rm -rf /tmp/out && cp -r site /tmp/out && rm -f /tmp/out/template.html && touch /tmp/out/.nojekyll
+          cd /tmp/out && git init -q -b gh-pages && git add -A
+          git -c user.name=bills-bot -c user.email=bills-bot@users.noreply.github.com commit -qm "deploy $(date -u +%FT%TZ)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
+      - name: Turn on GitHub Pages (gh-pages / root) if it isn't on yet
+        if: always()
+        continue-on-error: true
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          gh api "repos/${{ github.repository }}/pages" --jq .html_url && exit 0
+          gh api -X POST "repos/${{ github.repository }}/pages" -f "source[branch]=gh-pages" -f "source[path]=/" --jq .html_url && exit 0
+          echo "::warning::GitHub Pages is off. Turn it on once: repo Settings > Pages > Deploy from a branch > gh-pages / (root) > Save."
+      - name: Keep the schedule switched on (GitHub pauses schedules in repos with no commits for 60 days)
+        if: always()
+        continue-on-error: true
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/update.yml/enable" && echo "schedule kept on"
+      # Daily digest email (optional, off by default). See README "Daily digest" for how to turn it on.
