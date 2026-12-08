@@ -1,0 +1,20 @@
+{
+  "_comment": "Session settings. The page tracks session_year. Until the first bills for that year are posted on house.mo.gov / senate.mo.gov, it keeps showing the 'fallback' session with a PREVIEW banner, then switches over by itself. To undo the automatic switch: set session_year to 2026, session_label to \"2026 Regular Session\", key_bills to [\"SB1442\", \"HB2872\"], and delete the fallback block.",
+  "session_year": 2027,
+  "session_code": "R",
+  "title": "Missouri General Assembly Bill Tracker",
+  "session_label": "2027 Regular Session",
+  "key_bills": [],
+  "_key_bills_comment": "Default key bills for the 2027 session (none picked yet). Bill numbers restart every session, so each session has its own list; 2026's list is in fallback.key_bills.",
+  "fallback": {
+    "session_year": 2026,
+    "session_code": "R",
+    "session_label": "2026 Regular Session",
+    "key_bills": ["SB1442", "HB2872"],
+    "preview_note": "Showing real 2026 regular-session bills. 2027 prefiling opens December 1, 2026; this page switches to 2027 bills automatically within about an hour of the first ones being posted (December checks run hourly 7 AM–9 PM Central)."
+  },
+  "bill_types": {"House": ["HB", "HJR"], "Senate": ["SB", "SJR"]},
+  "moving_window_days": 7,
+  "summaries": {"_comment": "Optional Grok summaries for key bills (needs XAI_API_KEY). Off by default; the official chamber summary is always shown.", "enabled": false, "show_on_cards": false, "model": "grok-4", "max_bills": 60},
+  "workers": {"house": 6, "senate": 5}
+}

@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+site/data/
+site/index.html
+preview-*.png
+screenshots-local/
+screenshots-live/
+notes/
