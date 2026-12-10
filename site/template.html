@@ -278,20 +278,20 @@ html.dark .sbtn:hover,html.dark .scbtn:hover,html.dark .pvbtn:hover{border-color
 </head><body>
 <header><div class="brand"><img class="logo" src="__LOGO_DARK__" alt="Aligned: Every. Student. Prepared."><div class="ttlwrap"><h1 id="title">Missouri General Assembly Bill Tracker</h1></div></div>
 <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div id="gen">Loading…</div>
-<button type="button" id="syncbtn">Sync my key bills</button><span id="syncstat" hidden></span>
+<button type="button" id="syncbtn">Sync my Key and watched bills</button><span id="syncstat" hidden></span>
 <button id="darkbtn">🌙 Dark mode</button></div></header>
 <div id="importbar" role="status"><span id="importmsg"></span><button type="button" id="import-yes">Add them here</button><button type="button" id="import-no">Not now</button></div>
 <dialog id="syncdlg" class="syncdlg"><div class="box">
-<h2>Sync my key bills</h2>
-<p>Your starred bills, watched bills, Supported/Opposed positions and scorecard weights stay private. They are saved in this browser, and if you connect a GitHub token they are also stored in a <b>secret Gist</b> that only your GitHub account can see. They are never added to this website or its public repository. Each person who connects uses their own Gist, so you only ever see your own stars.</p>
+<h2>Sync my Key and watched bills</h2>
+<p>Your starred bills, watched bills, Supported/Opposed positions and scorecard weights stay private. They are saved in this browser, and if you connect a GitHub token they are also stored in a <b>secret Gist</b> that only your GitHub account can see. They are never added to this website or its public repository. Each person who connects uses their own Gist, so you only ever see your own Key and watched bills.</p>
 <div id="sync-connected" hidden>
-<p>This browser is connected and will update your private Gist when you star or unstar a bill.</p>
+<p>This browser is connected and will update your private Gist when you mark or unmark a Key or watched bill.</p>
 <p class="hint" id="sync-status-detail"></p>
 <div class="row"><button type="button" id="sync-now">Sync now</button><button type="button" id="sync-dis">Disconnect</button></div>
-<p class="hint" style="margin-top:10px">Disconnect clears the token from this browser. Your stars stay here, and the Gist is left in your GitHub account so another computer can still use it.</p>
+<p class="hint" style="margin-top:10px">Disconnect clears the token from this browser. Your Key and watched bills stay here, and the Gist is left in your GitHub account so another computer can still use it.</p>
 </div>
 <div id="sync-setup">
-<p><b>To keep the same stars on another computer</b> (one-time setup):</p>
+<p><b>To keep the same Key and watched bills on another computer</b> (one-time setup):</p>
 <ol>
 <li>Sign in to GitHub, then open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">the new-token page</a>.</li>
 <li>Name the token, for example “Bill tracker key bills,” and pick an expiration (90 days is fine).</li>
@@ -304,8 +304,8 @@ html.dark .sbtn:hover,html.dark .scbtn:hover,html.dark .pvbtn:hover{border-color
 <div class="row"><button type="button" class="pri" id="sync-connect">Connect</button></div>
 </div>
 <h3>Or copy a link (no token)</h3>
-<p>Copies a link with your current stars in the address. Open it on another computer and you will be asked whether to add them there. Anyone who has the link could import those stars, so treat it like a private note.</p>
-<div class="row"><button type="button" id="sync-copy">Copy my key bills link</button><button type="button" id="sync-close">Close</button></div>
+<p>Copies a link with your current Key and watched bills in the address. Open it on another computer and you will be asked whether to add them there. Anyone who has the link could import those bills, so treat it like a private note.</p>
+<div class="row"><button type="button" id="sync-copy">Copy my Key and watched bills link</button><button type="button" id="sync-close">Close</button></div>
 <p class="hint" id="sync-copy-msg"></p>
 </div></dialog>
 
@@ -496,7 +496,7 @@ function init(d){D=d;CFG=d.config;KEYS=loadKeys();POS=loadPos();WT=loadWt();WATC
  opts("fsp",u(function(b){return(b.sponsor||{}).name}));opts("fcm",u(function(b){return b.committee}));opts("ftp",u(function(b){return b.topics||[]}));opts("fst",u(function(b){return b.status}));
  var op=(location.search.match(/open=([A-Z]+\d+)/)||[])[1];if(op&&!OPEN[op]){OPEN[op]=1;FULLP=fetch("data/summaries-full.json?"+d.generated).then(function(r){return r.json()});FULLP.then(function(j){FULL=j;render(true)})}
  tabs();render();setupKeySync();loadVotes(d.generated);if(window.loadPredictions)loadPredictions(d.generated);
- document.getElementById("sources").innerHTML='<h3 style="margin:6px 0">Data sources</h3><table><tr><th>Source</th><th>Status</th><th>Detail</th><th>Checked</th></tr>'+d.sources.map(function(s){return'<tr><td>'+esc(s.name.replace(/_/g," "))+'</td><td class="'+(s.ok?"ok":"fail")+'">'+(s.ok?"OK":"Failed")+'</td><td>'+esc(s.detail)+'</td><td>'+esc(ct(s.at))+'</td></tr>'}).join("")+'</table><p>Bill data comes from the official <a href="https://house.mo.gov" target="_blank" rel="noopener">Missouri House</a> XML downloads and <a href="https://www.senate.mo.gov" target="_blank" rel="noopener">Missouri Senate</a> bill tracking pages. Scorecard votes and predicted votes come from the official House roll calls and journals and the Senate journals (past sessions back to 2021 for predictions). Key bills, positions and scorecard weights are saved in this browser (and, if you connect under Sync my key bills, in a secret Gist only you can see). The default list is set in config.json.</p>'}
+ document.getElementById("sources").innerHTML='<h3 style="margin:6px 0">Data sources</h3><table><tr><th>Source</th><th>Status</th><th>Detail</th><th>Checked</th></tr>'+d.sources.map(function(s){return'<tr><td>'+esc(s.name.replace(/_/g," "))+'</td><td class="'+(s.ok?"ok":"fail")+'">'+(s.ok?"OK":"Failed")+'</td><td>'+esc(s.detail)+'</td><td>'+esc(ct(s.at))+'</td></tr>'}).join("")+'</table><p>Bill data comes from the official <a href="https://house.mo.gov" target="_blank" rel="noopener">Missouri House</a> XML downloads and <a href="https://www.senate.mo.gov" target="_blank" rel="noopener">Missouri Senate</a> bill tracking pages. Scorecard votes and predicted votes come from the official House roll calls and journals and the Senate journals (past sessions back to 2021 for predictions). Key bills, positions and scorecard weights are saved in this browser (and, if you connect under Sync my Key and watched bills, in a secret Gist only you can see). The default list is set in config.json.</p>'}
 
 function collectKeySessions(){
  var out={},cur=String(CFG.session_year);out[cur]=MOKeySync.norm(KEYS);out[cur].positions=MOKeySync.normPos(POS);
@@ -530,8 +530,8 @@ function setSyncStatus(state,msg){
  var on=!!(window.MOKeySync&&MOKeySync.getToken());
  document.getElementById("sync-connected").hidden=!on;
  document.getElementById("sync-setup").hidden=on;
- if(!on){el.hidden=true;el.textContent="";el.className="";btn.textContent="Sync my key bills";return}
- btn.textContent="Key bill sync";
+ if(!on){el.hidden=true;el.textContent="";el.className="";btn.textContent="Sync my Key and watched bills";return}
+ btn.textContent="Key and watched bill sync";
  el.hidden=false;el.className=state==="error"?"err":state==="busy"?"busy":"ok";
  el.textContent=state==="error"?"Sync error":state==="busy"?"Syncing…":"Synced";
  var d=document.getElementById("sync-status-detail");if(d)d.textContent=msg||""}

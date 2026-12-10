@@ -81,7 +81,7 @@ var SC_METHOD = '<b>How scores work.</b> Only bills you mark <b>Supported</b> or
   'Each bill has a weight from 1 to 5 (default 1); you can also give a single vote its own weight in a legislator’s detail view. ' +
   'Procedural votes (amendments, previous question, emergency clauses, journal approval) are not scored, and a vote that was reconsidered is replaced by the new vote. ' +
   'Watched bills (<b>👁 Watch</b>) are never <b>★ Key</b> and never scored; ★ Key bills and Supported/Opposed bills that are not watched still count. ' +
-  'Your positions and weights are private: saved in this browser and, if you use Sync my key bills, in your own secret Gist.';
+  'Your positions and weights are private: saved in this browser and, if you use Sync my Key and watched bills, in your own secret Gist.';
 
 function wtSelect(key, cur, labelText, defLabel) {
   var id = "wt-" + key.replace(/[^\w-]/g, "-");
