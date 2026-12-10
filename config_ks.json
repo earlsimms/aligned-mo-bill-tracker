@@ -1,0 +1,13 @@
+{
+  "_comment": "Kansas side of the Aligned tracker. Kansas runs a two-year biennium; bills filed in 2027 carry over to 2028 until the biennium ends. session_year is the first year of the biennium. Until the Kansas Legislature's official API (kslegislature.gov/li/api) switches to the 2027-2028 biennium, the page shows the biennium the API is serving (2025-2026) with a PREVIEW banner, then switches over by itself on the first run that finds 2027-2028 bills.",
+  "state": "ks",
+  "session_year": 2027,
+  "title": "Kansas Legislature Bill Tracker",
+  "session_label": "2027–2028 Biennium",
+  "key_bills": [],
+  "fallback_preview_note": "Showing real {label} bills from the Kansas Legislature. The 2027 session begins in January 2027; this page switches to 2027–2028 bills automatically within about an hour of the first ones being posted on kslegislature.gov.",
+  "bill_types": ["HB", "SB", "HCR", "SCR"],
+  "moving_window_days": 7,
+  "workers": 4,
+  "max_bill_pages_per_run": 400
+}
