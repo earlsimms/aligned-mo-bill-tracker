@@ -1,3 +1,9 @@
+## Stat boxes at the top link to their bills (Dec 10, 2026)
+
+The six totals at the top (**Bills filed**, **In committee**, **Passed first chamber**, **Truly agreed & finally passed**, **Signed by Governor**, **Changed today**) are buttons. Click one (or focus it and press Enter or Space) to see exactly the bills that number counts, in the normal bill list. The list uses the same rules as the numbers, so the count above the list matches the box. The box you picked gets an outline and a "✓ Showing these bills" line, and a bar above the list says which filter is on, with a **✕ Clear filter** button. Clicking the same box again also clears it, and so does clicking a top tab.
+
+Each filtered view has a shareable link in the same style as `?tab=`: `?tab=all&stat=filed`, `?stat=committee`, `?stat=passed`, `?stat=agreed`, `?stat=signed`, `?stat=changed` (`?stat=` alone also works; it opens all bills, not only Key bills). Clicking a box clears any search or dropdown filters that were set, so the list matches the box. Test: `python3 tests/test_stat_links.py`.
+
 # Aligned MO Bill Tracker (Missouri General Assembly)
 
 A card dashboard of every Missouri House and Senate bill and joint resolution, in Aligned's branding: key-bill stars, Watch,
