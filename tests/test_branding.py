@@ -1,4 +1,4 @@
-"""Aligned branding checks: no leftover Missouri Strategies branding, brand colors/fonts present, logo files valid and
+"""Aligned branding checks: no leftover Missouri Strategies branding (Kansas is allowed: the Aligned site has a Kansas tab since Dec 10 2026), brand colors/fonts present, logo files valid and
 undistorted, favicon set, the same private-sync identity as the Missouri Strategies tracker, and readable
 text contrast (WCAG AA) for the main controls in light and dark mode."""
 import base64, io, json, re, struct, sys, threading, http.server, socketserver, subprocess
@@ -21,9 +21,9 @@ def png_info(b64):
 text_files = [p for p in ROOT.rglob("*") if p.is_file() and p.suffix in {".py", ".js", ".html", ".md", ".yml", ".json", ".b64"} and
               not any(x in p.parts for x in ("history", "screenshots-live", "screenshots-local", "notes", "__pycache__", "data", ".git")) and p.name != "index.html" and "fixtures" not in p.parts
               and p.name != Path(__file__).name]
-bad = re.compile(r"missouri strategies|missouri-strategies|missouristrategies|kansas|#0b3d6b|#a51c36", re.I)
+bad = re.compile(r"missouri strategies|missouri-strategies|missouristrategies|#0b3d6b|#a51c36", re.I)
 hits = [str(p.relative_to(ROOT)) for p in text_files if p.suffix != ".b64" and bad.search(p.read_text(errors="ignore"))]
-check(not hits, f"no Missouri Strategies / Kansas branding or old brand colors left in source ({hits})")
+check(not hits, f"no Missouri Strategies branding or old brand colors left in source ({hits})")
 tpl = (ROOT / "site" / "template.html").read_text()
 for c in ("#F7AA00", "#545960", "#A8AAAF", "#A8D1BF", "#F44702"):
     check(c.lower() in tpl.lower(), f"brand color {c} defined")
@@ -46,8 +46,11 @@ check(dims["aligned-mark-128"][0] == dims["aligned-mark-128"][1], "favicon is sq
 ks = (ROOT / "site" / "key-sync.js").read_text()
 check('"Missouri General Assembly Bill Tracker — private key bills"' in ks and '"mo-bill-tracker-key-bills.json"' in ks, "same gist description and filename as the Missouri Strategies tracker")
 check('"mo-leg-gist-token"' in ks and '"mo-leg-gist-id"' in ks, "same browser storage keys (same github.io origin, so the token and stars are shared)")
-for key in ("mo-leg-keys-", "mo-leg-watch-", "mo-leg-pos-", "mo-leg-wt-"):
-    check(key in tpl, f"storage key {key}<year> used")
+# Missouri keeps the shared names mo-leg-keys-/watch-/pos-/wt-<year>; Kansas uses its own ks-leg-... names
+check('mo:{id:"mo",name:"Missouri",data:"data/",store:"mo-leg-",sess:""' in tpl, "Missouri storage prefix mo-leg- and plain-year gist sessions")
+check('store:"ks-leg-",sess:"ks-"' in tpl, "Kansas has its own storage prefix ks-leg- and ks-<year> gist sessions")
+for kind in ("keys", "watch", "pos", "wt"):
+    check(f'return ST.store+"{kind}-"+CFG.session_year' in tpl, f"storage key <state>-leg-{kind}-<year> used")
 check("aligned-mo-leg" not in tpl + ks, "no separate Aligned storage keys")
 
 # --- rendered checks --------------------------------------------------------------------------------

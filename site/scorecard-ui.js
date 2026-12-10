@@ -6,7 +6,10 @@ var SC_PANEL = null; // bills panel open/closed (null = open only while nothing 
 var PARTY = { R: "Republican", D: "Democrat", I: "Independent" };
 
 function loadVotes(gen) {
-  return fetch("data/votes.json?" + encodeURIComponent(gen || Date.now())).then(function (r) {
+  if (typeof ST !== "undefined" && ST && ST.votes === false) { /* Kansas roll-call votes are not loaded yet */
+    VOTES = { members: [], votes: [], deferred: true }; tabs(); if (TAB === "score") render(true); return Promise.resolve();
+  }
+  return fetch(((typeof ST !== "undefined" && ST) ? ST.data : "data/") + "votes.json?" + encodeURIComponent(gen || Date.now())).then(function (r) {
     if (!r.ok) throw new Error("HTTP " + r.status);
     return r.json();
   }).then(function (j) {
@@ -17,6 +20,7 @@ function loadVotes(gen) {
   });
 }
 
+function scName() { return (typeof ST !== "undefined" && ST) ? ST.name.toLowerCase() : "missouri"; }
 var _billMap = null, _billMapGen = null;
 function billById(id) {
   if (!_billMap || _billMapGen !== D.generated) {
@@ -97,11 +101,15 @@ function billWtCtl(id) {
 
 function scHeader(st) {
   return '<div class="schead"><h2>Legislator scorecard · ' + esc(CFG.session_label || CFG.session_year) + '</h2>' +
-    '<p class="scmeth">' + SC_METHOD + '</p></div>';
+    (typeof ST !== "undefined" && ST && ST.votes === false ? '' : '<p class="scmeth">' + SC_METHOD + '</p>') + '</div>';
 }
 
 function scEmpty(st) {
   var V = st.V;
+  if (V.deferred) {
+    return '<div class="empty"><b>Kansas roll-call votes are not loaded yet, so scores can\'t be calculated.</b><br>' +
+      'Vote history for Kansas is coming later. You can already mark bills <b>Supported</b> or <b>Opposed</b> and set their weights on the bill cards; they are saved and synced, and scores will appear once Kansas votes are added.</div>';
+  }
   if (!V.votes || !V.votes.length) {
     return '<div class="empty"><b>No floor votes have been recorded yet for the ' + esc(CFG.session_label || "session") + '.</b><br>' +
       'The 2027 session opens January 6, 2027, and recorded roll-call votes usually start a few weeks later. This scorecard fills in by itself as the ' +
@@ -202,7 +210,7 @@ function scDetail(st, r, forPrint) {
     });
     h += '</tbody></table></div>';
   }
-  h += '<p class="scfoot">' + SC_METHOD + '</p><p class="scfoot">Votes from the official Missouri House roll calls and journals (house.mo.gov) and Missouri Senate journals (senate.mo.gov). ' +
+  h += '<p class="scfoot">' + SC_METHOD + '</p><p class="scfoot">' + (typeof STATE !== "undefined" && STATE === "ks" ? 'Kansas roll-call votes are coming later. ' : 'Votes from the official Missouri House roll calls and journals (house.mo.gov) and Missouri Senate journals (senate.mo.gov). ') +
     (VOTES && VOTES.generated ? 'Vote data updated ' + esc(ct(VOTES.generated)) + '. ' : '') + 'Prepared by Aligned (wearealigned.org).</p>';
   return h + '</div>';
 }
@@ -269,12 +277,12 @@ document.addEventListener("click", function (e) {
   if (TAB !== "score") return;
   var t = e.target;
   if (t.closest("[data-scback]")) { SC_MEMBER = null; render(true); return; }
-  if (t.closest("#sccsv")) { download("missouri-scorecard-" + CFG.session_year + ".csv", listCSV()); return; }
+  if (t.closest("#sccsv")) { download(scName() + "-scorecard-" + CFG.session_year + ".csv", listCSV()); return; }
   if (t.closest("#scprintall")) { printAll(); return; }
   if (t.closest("#scprint")) { window.print(); return; }
   if (t.closest("#sccsv1")) {
     var st = scoreState(), r = st.results.find(function (x) { return x.m.id === SC_MEMBER; });
-    if (r) download("missouri-scorecard-" + CFG.session_year + "-" + slug(memberTitle(r.m)) + ".csv", memberCSV(r));
+    if (r) download(scName() + "-scorecard-" + CFG.session_year + "-" + slug(memberTitle(r.m)) + ".csv", memberCSV(r));
     return;
   }
   if (t.closest("a,select,input")) return;

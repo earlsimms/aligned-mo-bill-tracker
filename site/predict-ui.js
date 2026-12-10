@@ -74,8 +74,17 @@
   /* ------------------------------------------------------------------ page UI */
   var PRED = null, PRED_DET = {}, PV = { id: null, ch: null, pt: "", lab: "", q: "", sort: "p", dir: "desc" };
 
+  /* Kansas: vote predictions are not built yet (coming later). Nothing is fetched; the tab shows a short note.
+     To turn them on later, set predictions:true for Kansas in STATES (template.html) and publish data/ks/predictions.json. */
+  function predOff() { return typeof ST !== "undefined" && ST && ST.predictions === false; }
   root.loadPredictions = function (gen) {
-    return fetch("data/predictions.json?" + encodeURIComponent(gen || Date.now())).then(function (r) {
+    if (predOff()) {
+      PRED = { bills: {}, members: [], coming_later: true };
+      if (typeof tabs === "function") tabs();
+      if (typeof render === "function") render(true);
+      return Promise.resolve();
+    }
+    return fetch(((typeof ST !== "undefined" && ST) ? ST.data : "data/") + "predictions.json?" + encodeURIComponent(gen || Date.now())).then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status); return r.json();
     }).then(function (j) {
       PRED = (j && String(j.session_year) === String(CFG.session_year)) ? j : { bills: {}, members: [], missing: true };
@@ -147,7 +156,7 @@
     PV.id = id; PV.ch = ch || nextChamber(b); PV.pt = ""; PV.lab = ""; PV.q = "";
     var d = dlg(); drawPV(); if (!d.open) { if (d.showModal) d.showModal(); else d.setAttribute("open", ""); }
     if (!PRED_DET[id]) {
-      fetch("data/pred/" + id + ".json?" + encodeURIComponent(D.generated || "")).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      fetch(((typeof ST !== "undefined" && ST) ? ST.data : "data/") + "pred/" + id + ".json?" + encodeURIComponent(D.generated || "")).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
         .then(function (j) { PRED_DET[id] = j; if (PV.id === id) drawPV(); })
         .catch(function () { PRED_DET[id] = { error: true }; if (PV.id === id) drawPV(); });
     }
@@ -217,6 +226,11 @@
 
   /* ---- Predictions tab: key and watched bills */
   root.renderPredTab = function (el) {
+    if (predOff() || (PRED && PRED.coming_later)) {
+      el.innerHTML = '<div class="empty"><b>' + esc(((typeof ST !== "undefined" && ST) ? ST.name : "") + " vote predictions are coming later.") + '</b><br>' +
+        'Predictions for this state have not been built yet. Everything else on this page (bill tracking, Key and Watch lists, positions and sync) works now.</div>';
+      return;
+    }
     var h = '<div class="schead"><h2>🔮 Predicted votes for your key and watched bills</h2></div>';
     if (!PRED) { el.innerHTML = h + '<div class="empty">Loading predictions…</div>'; return; }
     if (PRED.missing) { el.innerHTML = h + '<div class="empty">Predictions are not available yet. They are rebuilt on every hourly update.</div>' + howText(); return; }

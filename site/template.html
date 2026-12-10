@@ -286,10 +286,36 @@ html.dark .sbtn:hover,html.dark .scbtn:hover,html.dark .pvbtn:hover{border-color
 @media print{header .logo{display:none}.afoot{display:none}.scbrand{border-bottom:4px solid #F7AA00!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.scbk{color:#545960!important}a{text-decoration:none}}
 .kwsec{grid-column:1/-1;margin:6px 0 0;font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px;padding:4px 2px;border-bottom:2px solid var(--line)}
 .kwsec .n{font-size:12px;font-weight:600;opacity:.7;background:var(--chip);border-radius:10px;padding:1px 8px}
+#statetabs{display:flex;gap:0;background:#33363b;padding:0;margin:0}
+#statetabs a.stt{flex:1 1 50%;text-align:center;padding:14px 10px 12px;font:900 20px/1.1 Bitter,Georgia,serif;letter-spacing:.3px;color:#e3e4e6;text-decoration:none;border-bottom:5px solid transparent;background:#3d4046;transition:background .15s,color .15s}
+#statetabs a.stt:hover{background:#545960;color:#fff}
+#statetabs a.stt:focus-visible{outline:3px solid #F7AA00;outline-offset:-3px}
+#statetabs a.stt.on{background:#545960;color:#fff;border-bottom-color:#F7AA00}
+#statetabs a.stt.on::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#F7AA00;margin-right:9px;vertical-align:2px}
+@media(max-width:600px){#statetabs a.stt{font-size:18px;padding:12px 6px 10px}}
+@media print{#statetabs{display:none}}
 </style>
+<script>/* State switch (Aligned only): Missouri (default) or Kansas (?state=ks). Each state has its own data folder,
+   its own browser storage names and its own section in the private Gist, so marks never mix. */
+var STATE=/[?&]state=ks(?:&|#|$)/i.test(location.search)?"ks":"mo";
+var STATES={
+ mo:{id:"mo",name:"Missouri",data:"data/",store:"mo-leg-",sess:"",resType:/JR$/,resLabel:"Joint resolutions",agreedLabel:"Truly agreed & finally passed",predictions:true,votes:true,
+  doc:"Missouri General Assembly Bill Tracker | Aligned"},
+ ks:{id:"ks",name:"Kansas",data:"data/ks/",store:"ks-leg-",sess:"ks-",resType:/CR$/,resLabel:"Concurrent resolutions",agreedLabel:"Passed both chambers",predictions:false,votes:false,
+  doc:"Kansas Legislature Bill Tracker | Aligned"}};
+var ST=STATES[STATE];
+/* gist session ids: Missouri uses the plain year ("2027"), as on the original Missouri tracker; Kansas uses "ks-<first year of the biennium>" */
+function stSess(y){return ST.sess+String(y)}
+function isMySess(k){return STATE==="ks"?/^ks-\d+$/.test(k):/^\d+$/.test(k)}
+function sessYear(k){return String(k).replace(/^ks-/,"")}
+function isRes(b){return ST.resType.test(b.type||"")}
+if(STATE==="ks")document.title=ST.doc;
+</script>
 <script>(function(){var k="mo-leg-dark",s=localStorage.getItem(k),u=(location.search.match(/theme=(dark|light)/)||[])[1],d=u?u==="dark":s?s==="1":matchMedia("(prefers-color-scheme: dark)").matches;function a(v){document.documentElement.classList.toggle("dark",v);var b=document.getElementById("darkbtn");if(b)b.textContent=v?"☀️ Light mode":"🌙 Dark mode"}a(d);document.addEventListener("DOMContentLoaded",function(){a(d);document.getElementById("darkbtn").onclick=function(){d=!d;localStorage.setItem(k,d?"1":"0");a(d)}})})()</script>
 <script>window.ALIGNED_LOGO_LIGHT="__LOGO_LIGHT__"</script>
 </head><body>
+<nav id="statetabs" aria-label="Choose a state"><a href="./" data-state="mo" class="stt">Missouri</a><a href="./?state=ks" data-state="ks" class="stt">Kansas</a></nav>
+<script>(function(){var n=document.getElementById("statetabs");[].forEach.call(n.querySelectorAll("a"),function(a){var on=a.dataset.state===STATE;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","page")})})()</script>
 <header><div class="brand"><img class="logo" src="__LOGO_DARK__" alt="Aligned: Every. Student. Prepared."><div class="ttlwrap"><h1 id="title">Missouri General Assembly Bill Tracker</h1></div></div>
 <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div id="gen">Loading…</div>
 <button type="button" id="syncbtn">Sync my Key and watched bills</button><span id="syncstat" hidden></span>
@@ -346,7 +372,8 @@ html.dark .sbtn:hover,html.dark .scbtn:hover,html.dark .pvbtn:hover{border-color
 <section id="predv" hidden></section>
 <section id="printsc" hidden></section>
 <section id="sources"></section>
-<footer class="afoot"><div><b>Aligned</b> · Every. Student. Prepared. · <a href="https://wearealigned.org" target="_blank" rel="noopener">wearealigned.org</a></div><div>Bill, vote and hearing data come from the official Missouri House and Senate websites. Predictions are estimates, not a whip count.</div></footer>
+<footer class="afoot"><div><b>Aligned</b> · Every. Student. Prepared. · <a href="https://wearealigned.org" target="_blank" rel="noopener">wearealigned.org</a></div><div id="footsrc">Bill, vote and hearing data come from the official Missouri House and Senate websites. Predictions are estimates, not a whip count.</div></footer>
+<script>if(STATE==="ks")document.getElementById("footsrc").textContent="Kansas bill and hearing data come from the official Kansas Legislature website (kslegislature.gov). Kansas vote predictions are coming later.";</script>
 <script src="key-sync.js"></script>
 <script src="scorecard.js"></script>
 <script src="scorecard-ui.js"></script>
@@ -365,7 +392,7 @@ var STATS=[
  ["filed","Bills filed",function(b){return true}],
  ["committee","In committee",function(b){return b.in_committee&&b.stage<7}],
  ["passed","Passed first chamber",function(b){return b.stage>=4}],
- ["agreed","Truly agreed & finally passed",function(b){return b.stage>=7}],
+ ["agreed",ST.agreedLabel,function(b){return b.stage>=7}],
  ["signed","Signed by Governor",function(b){return /^signed/i.test(b.status)}],
  ["changed","Changed today",changedToday]];
 function statDef(id){for(var i=0;i<STATS.length;i++)if(STATS[i][0]===id)return STATS[i];return null}
@@ -394,8 +421,8 @@ function ctDay(d){var p=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Chica
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function tc(s){if(!s)return"";if(s!==s.toUpperCase())return s;return s.toLowerCase().replace(/\b([a-z])/g,function(m){return m.toUpperCase()}).replace(/\b(And|Of|The|For|To|In|On|Or|A)\b/g,function(m,w,i){return i?m.toLowerCase():m})}
 // stars are saved per session: bill numbers restart every session, so 2026 HB 1 is not 2027 HB 1
-function keyName(){return "mo-leg-keys-"+CFG.session_year}
-function loadKeys(){var s={};try{s=JSON.parse(localStorage.getItem(keyName())||(String(CFG.session_year)==="2026"&&localStorage.getItem("mo-leg-keys"))||"{}")}catch(e){}return window.MOKeySync?MOKeySync.norm(s):(s.add=s.add||[],s.del=s.del||[],s)}
+function keyName(){return ST.store+"keys-"+CFG.session_year}
+function loadKeys(){var s={};try{s=JSON.parse(localStorage.getItem(keyName())||(STATE==="mo"&&String(CFG.session_year)==="2026"&&localStorage.getItem("mo-leg-keys"))||"{}")}catch(e){}return window.MOKeySync?MOKeySync.norm(s):(s.add=s.add||[],s.del=s.del||[],s)}
 function saveKeys(){localStorage.setItem(keyName(),JSON.stringify({add:KEYS.add||[],del:KEYS.del||[],ts:KEYS.ts||{}}))}
 function isKey(b){if(KEYS.add.indexOf(b.id)>=0)return true;if(KEYS.del.indexOf(b.id)>=0)return false;return !!b.key}
 function toggleKey(id){var b=D.bills.find(function(x){return x.id===id});var on=isKey(b);KEYS.add=KEYS.add.filter(function(x){return x!==id});KEYS.del=KEYS.del.filter(function(x){return x!==id});
@@ -405,7 +432,7 @@ function toggleKey(id){var b=D.bills.find(function(x){return x.id===id});var on=
 function unwatchId(id,now){WATCH.add=WATCH.add.filter(function(x){return x!==id});WATCH.del=WATCH.del.filter(function(x){return x!==id});WATCH.del.push(id);WATCH.ts=WATCH.ts||{};WATCH.ts[id]=now;saveWatch()}
 function unkeyId(id,now){KEYS.add=KEYS.add.filter(function(x){return x!==id});KEYS.del=KEYS.del.filter(function(x){return x!==id});KEYS.del.push(id);KEYS.ts=KEYS.ts||{};KEYS.ts[id]=now;saveKeys()}
 var WATCH={add:[],del:[],ts:{}};
-function watchName(){return "mo-leg-watch-"+CFG.session_year}
+function watchName(){return ST.store+"watch-"+CFG.session_year}
 function loadWatch(){var s={};try{s=JSON.parse(localStorage.getItem(watchName())||"{}")}catch(e){}return window.MOKeySync&&MOKeySync.normList?MOKeySync.normList(s):(s.add=s.add||[],s.del=s.del||[],s.ts=s.ts||{},s)}
 function saveWatch(){localStorage.setItem(watchName(),JSON.stringify({add:WATCH.add||[],del:WATCH.del||[],ts:WATCH.ts||{}}))}
 function isWatch(b){var id=typeof b==="string"?b:b.id;if(WATCH.add.indexOf(id)>=0)return true;if(WATCH.del.indexOf(id)>=0)return false;return false}
@@ -417,7 +444,7 @@ function watchBtn(b){var w=isWatch(b);return '<button type="button" class="wtch'
 // Scorecard rule: a bill counts if you marked it Supported/Opposed, unless it is watched (watched bills are never key).
 function scorecardExcluded(id){var b=D.bills.find(function(x){return x.id===id});return isWatch(id)&&!(b?isKey(b):false)}
 var POSN={supported:"Supported",opposed:"Opposed",neutral:"Neutral"};
-function posName(){return "mo-leg-pos-"+CFG.session_year}
+function posName(){return ST.store+"pos-"+CFG.session_year}
 function loadPos(){var s={};try{s=JSON.parse(localStorage.getItem(posName())||"{}")}catch(e){}return window.MOKeySync?MOKeySync.normPos(s):(s||{})}
 function savePos(){localStorage.setItem(posName(),JSON.stringify(POS))}
 function posOf(id){var e=POS&&POS[id];return e&&e.p?e.p:""}
@@ -427,7 +454,7 @@ function posSelect(b){var v=posOf(b.id),id="pos-"+b.id;
   '<option value=""'+(v?"":" selected")+'>No position</option>'+["supported","opposed","neutral"].map(function(x){return '<option value="'+x+'"'+(v===x?" selected":"")+'>'+POSN[x]+'</option>'}).join("")+'</select>'+
   (v?'<span class="poslbl pos-'+v+'">'+({"supported":"✓ ","opposed":"✕ ","neutral":"● "})[v]+POSN[v]+'</span>':"")+((v==="supported"||v==="opposed")&&window.billWtCtl?billWtCtl(b.id):"")+'</div>'}
 var WT={};
-function wtName(){return "mo-leg-wt-"+CFG.session_year}
+function wtName(){return ST.store+"wt-"+CFG.session_year}
 function loadWt(){var s={};try{s=JSON.parse(localStorage.getItem(wtName())||"{}")}catch(e){}return window.MOKeySync?MOKeySync.normW(s):(s||{})}
 function saveWt(){localStorage.setItem(wtName(),JSON.stringify(WT))}
 // scorecard weights: bill weights 1-5 (default 1); per-vote overrides stored as "vote:<vote id>" (0 = override removed)
@@ -439,9 +466,9 @@ function setWeight(key,w){WT=WT||{};WT[key]={w:w,ts:Date.now()};saveWt();if(wind
 var POS={},POSFOCUS=null;
 function changedToday(b){return b.changed_at&&ctDay(new Date(b.changed_at))===ctDay()}
 function wl(s,extra){if(!s)return"";var st=D.streams[s];if(!st)return"";return '<a class="wl '+(st.kind==="audio"?"audio":"")+'" href="'+esc(st.url)+'" target="_blank" rel="noopener">'+(st.kind==="audio"?"🎧 ":"▶ ")+esc(extra||st.label)+'</a>'}
-function spn(b){var s=b.sponsor||{};var t=(s.chamber==="Senate"?"Sen. ":"Rep. ")+esc(s.name||"");if(s.party)t+=" ("+s.party+(s.district?"-"+(+s.district):"")+")";else if(s.district)t+=" (District "+(+s.district)+")";return t}
-function badge(b){var s=b.status||"",c="";if(/vetoed in part/i.test(s))c="b-signed";else if(/veto/i.test(s))c="b-veto";else if(/^signed/i.test(s))c="b-signed";else if(/truly agreed/i.test(s))c="b-tafp";else if(/withdrawn|defeated/i.test(s))c="b-dead";return '<span class="badge '+c+'">'+esc(s)+'</span>'}
-function prog(b){var labels=D.stage_labels[b.chamber].slice();if(/JR$/.test(b.type))labels[7]="Goes to ballot";var cls=/withdrawn|defeated/i.test(b.status)?"dead":/^signed/i.test(b.status)?"signed":/veto/i.test(b.status)?"vetoed":"";
+function spn(b){var s=b.sponsor||{};if(s.kind==="committee")return esc(s.name||"");var t=(s.chamber==="Senate"?"Sen. ":"Rep. ")+esc(s.name||"");if(s.party)t+=" ("+s.party+(s.district?"-"+(+s.district):"")+")";else if(s.district)t+=" (District "+(+s.district)+")";return t}
+function badge(b){var s=b.status||"",c="";if(STATE==="ks"&&/veto overridden|law without|^signed/i.test(s))c="b-signed";else if(STATE==="ks"&&/veto sustained/i.test(s))c="b-veto";else if(/vetoed in part/i.test(s))c="b-signed";else if(/veto/i.test(s))c="b-veto";else if(/^signed/i.test(s))c="b-signed";else if(/truly agreed/i.test(s)||(STATE==="ks"&&/enrolled|adopted by both|veto overridden|law without/i.test(s)))c=/veto overridden|law without/i.test(s)?"b-signed":"b-tafp";else if(/withdrawn|defeated/i.test(s)||(STATE==="ks"&&/^died|failed/i.test(s)))c="b-dead";return '<span class="badge '+c+'">'+esc(s)+'</span>'}
+function prog(b){var labels=D.stage_labels[b.chamber].slice();if(STATE!=="ks"&&/JR$/.test(b.type))labels[7]="Goes to ballot";if(STATE==="ks"&&isRes(b)){labels[6]="Adopted by both chambers";labels[7]="Ballot or filed"}var cls=/withdrawn|defeated/i.test(b.status)||(STATE==="ks"&&/^died|failed final/i.test(b.status))?"dead":/^signed/i.test(b.status)||(STATE==="ks"&&/veto overridden|law without/i.test(b.status))?"signed":/veto/i.test(b.status)?"vetoed":"";
  var h='<div class="prog '+cls+'" title="'+esc(labels.map(function(l,i){return(i+1)+". "+l}).join("\n"))+'">';for(var i=1;i<=8;i++)h+='<i class="'+(i<b.stage?"f":i===b.stage?"cur":"")+'"></i>';
  return h+'</div><div class="pl"><span>Stage '+b.stage+' of 8: '+esc(b.stage===8?b.status:(labels[b.stage-1]||"Filed"))+'</span><span>'+esc(b.chamber)+' bill</span></div>'}
 function card(b){var k=isKey(b),h='<div class="bill '+(b.sponsor&&b.sponsor.party||"")+(k?" key":"")+'">';
@@ -459,10 +486,10 @@ function card(b){var k=isKey(b),h='<div class="bill '+(b.sponsor&&b.sponsor.part
  if(b.last_action&&b.last_action.date)h+='<div class="meta"><b>Last action:</b> '+esc(fd(b.last_action.date))+' — '+esc(b.last_action.text)+'</div>';
  if(D.show_ai&&k&&b.ai_summary)h+='<div class="sum"><b>Summary (Grok):</b> '+esc(b.ai_summary)+'</div>';
  if(b.sum_preview){var open=OPEN[b.id],full=open&&FULL&&FULL[b.id];
-  h+='<div class="osum"><div class="oh"><b>Official summary</b><span class="ov">'+esc(b.sum_version||"Current")+' · '+(b.chamber==="House"?"Missouri House":"Missouri Senate")+'</span></div>'+
+  h+='<div class="osum"><div class="oh"><b>Official summary</b><span class="ov">'+esc(b.sum_version||"Current")+' · '+(STATE==="ks"?"Kansas Legislative Research Dept. supplemental note":(b.chamber==="House"?"Missouri House":"Missouri Senate"))+'</span></div>'+
    (full?'<div class="otext">'+full.text.split(/\n\n+/).map(function(p){return'<p>'+esc(p).replace(/\n/g,"<br>")+'</p>'}).join("")+'</div>':'<div class="oprev">'+esc(b.sum_preview)+'</div>')+
    '<div class="oact">'+(b.sum_full_len>b.sum_preview.length+5||open?'<button class="sbtn" data-s="'+b.id+'" aria-expanded="'+(open?"true":"false")+'">'+(open?(full?"Show less ▲":"Loading…"):"Read full summary ▼")+'</button>':"")+
-   (b.sum_url?'<a href="'+esc(b.sum_url)+'" target="_blank" rel="noopener">'+(b.chamber==="House"?"Official summary (PDF)":"Summary on senate.mo.gov")+'</a>':"")+'</div></div>'}
+   (b.sum_url?'<a href="'+esc(b.sum_url)+'" target="_blank" rel="noopener">'+(STATE==="ks"?"Supplemental note (PDF)":(b.chamber==="House"?"Official summary (PDF)":"Summary on senate.mo.gov"))+'</a>':"")+'</div></div>'}
  else h+='<div class="meta" style="opacity:.75">No official summary posted yet.</div>';
  if((b.topics||[]).length)h+='<div class="chips">'+b.topics.slice(0,4).map(function(t){return'<button class="chip" data-t="'+esc(t)+'">'+esc(t)+'</button>'}).join("")+(b.topics.length>4?'<span class="chip" style="cursor:default">+'+(b.topics.length-4)+'</span>':"")+'</div>';
  if(window.predRow)h+=predRow(b);
@@ -475,7 +502,7 @@ function shiftDay(iso,n){var p=iso.split("-").map(Number),d=new Date(Date.UTC(p[
 function isNewBill(b){if(b.filed_date){var t=ctDay(),y=shiftDay(t,-1);return b.filed_date===t||b.filed_date===y}
  if(b.first_seen){var ms=Date.parse(b.first_seen);return !isNaN(ms)&&ms<=Date.now()+36e5&&Date.now()-ms<=48*36e5}return false}
 function newSortKey(b){if(b.filed_date)return b.filed_date+"T23:59:59";return b.first_seen||""}
-function inTab(b){if(TAB==="key")return isKey(b);if(TAB==="watch")return isWatch(b);if(TAB==="key,watch")return isKey(b)||isWatch(b);if(TAB==="new")return isNewBill(b);if(TAB==="house")return b.chamber==="House"&&!/JR$/.test(b.type);if(TAB==="senate")return b.chamber==="Senate"&&!/JR$/.test(b.type);if(TAB==="jr")return /JR$/.test(b.type);if(TAB==="moving")return !!b.moving;return true}
+function inTab(b){if(TAB==="key")return isKey(b);if(TAB==="watch")return isWatch(b);if(TAB==="key,watch")return isKey(b)||isWatch(b);if(TAB==="new")return isNewBill(b);if(TAB==="house")return b.chamber==="House"&&!isRes(b);if(TAB==="senate")return b.chamber==="Senate"&&!isRes(b);if(TAB==="jr")return isRes(b);if(TAB==="moving")return !!b.moving;return true}
 function anyFilter(){return [document.getElementById("q").value.trim(),fsp.value,fcm.value,ftp.value,fst.value,fpt.value,fpos&&fpos.value,fchg.checked].some(Boolean)}
 function filtered(){var q=document.getElementById("q").value.trim().toLowerCase().replace(/\s+/g," "),sp=fsp.value,cm=fcm.value,tp=ftp.value,st=fst.value,pt=fpt.value,ch=fchg.checked;
  var qn=q.replace(/\s/g,"");
@@ -500,21 +527,21 @@ function render(keep){var cal=document.getElementById("cal"),g=document.getEleme
  cal.style.display="none";g.style.display="";c.style.display="";if(!keep)SHOWN=120;var r=filtered();
  document.getElementById("note").textContent=TAB==="new"?"The House and Senate publish the filed or prefiled date without a time, so this tab counts bills whose official filed date is today or yesterday (Central Time). If a bill has no official date, it is counted from when this site first saw it, over the last 48 hours. Newest first.":TAB==="moving"?(D.moving_note||"")+" Includes bills with an upcoming hearing, on a floor calendar, or with an action in the last 7 days.":TAB==="key"&&!r.length?"":"";
  document.getElementById("count").textContent=r.length.toLocaleString()+" bill"+(r.length===1?"":"s")+(r.length>SHOWN?" · showing "+SHOWN:"")+(fpos&&fpos.value?" · position: "+(fpos.value==="none"?"No position":POSN[fpos.value]):"");
- g.innerHTML=r.length?(TAB==="key,watch"?combinedHtml(r):r.slice(0,SHOWN).map(card).join("")):'<div class="empty">'+(!D.bills.length?"<b>No bills prefiled yet for the "+esc(CFG.session_label||"session")+".</b><br>House and Senate prefiling opens December 1. Bills show up here within about an hour of being posted on house.mo.gov and senate.mo.gov (December checks run hourly 7 AM–9 PM Central).":TAB==="key"&&!anyFilter()?"No key bills yet. Tap ☆ Key on any bill to add it here.":TAB==="key,watch"&&!anyFilter()?"<b>No key or watched bills yet.</b><br>Tap ☆ Key or 👁 Watch on any bill to add it here.":TAB==="watch"&&!D.bills.some(isWatch)?"<b>No watched bills yet.</b><br>Tap 👁 Watch, just to the right of ☆ Key on any bill, to follow it here. Watched bills are private to you and sync with your key bills. A bill that is only watched (not starred as key) is left out of the scorecard.":TAB==="new"&&!D.bills.some(isNewBill)?"<b>No new bills in the last 48 hours.</b><br>Bills appear here when the House or Senate posts them with a filed or prefiled date of today or yesterday.":"No bills match these filters.")+'</div>';
+ g.innerHTML=r.length?(TAB==="key,watch"?combinedHtml(r):r.slice(0,SHOWN).map(card).join("")):'<div class="empty">'+(!D.bills.length?(STATE==="ks"?"<b>No bills posted yet for the "+esc(CFG.session_label||"biennium")+".</b><br>Bills show up here within about an hour of being posted on kslegislature.gov.":"<b>No bills prefiled yet for the "+esc(CFG.session_label||"session")+".</b><br>House and Senate prefiling opens December 1. Bills show up here within about an hour of being posted on house.mo.gov and senate.mo.gov (December checks run hourly 7 AM–9 PM Central)."):TAB==="key"&&!anyFilter()?"No key bills yet. Tap ☆ Key on any bill to add it here.":TAB==="key,watch"&&!anyFilter()?"<b>No key or watched bills yet.</b><br>Tap ☆ Key or 👁 Watch on any bill to add it here.":TAB==="watch"&&!D.bills.some(isWatch)?"<b>No watched bills yet.</b><br>Tap 👁 Watch, just to the right of ☆ Key on any bill, to follow it here. Watched bills are private to you and sync with your key bills. A bill that is only watched (not starred as key) is left out of the scorecard.":TAB==="new"&&!D.bills.some(isNewBill)?"<b>No new bills in the last 48 hours.</b><br>Bills appear here when the House or Senate posts them with a filed or prefiled date of today or yesterday.":"No bills match these filters.")+'</div>';
  more.style.display=r.length>SHOWN?"block":"none";
  if(POSFOCUS){var pf=document.getElementById(POSFOCUS);if(pf&&document.activeElement!==pf)pf.focus()}}
 function calendar(){var cal=document.getElementById("cal"),hs=D.hearings||[],keys={};D.bills.forEach(function(b){if(isKey(b))keys[b.id]=1});
- var h='<div class="day"><h3>Floor sessions</h3><div class="live" style="padding:0">'+wl("house_chamber_video")+wl("house_chamber_audio")+wl("senate_chamber_audio")+'<a class="wl arch" href="'+esc(D.archives.house_video.url)+'" target="_blank" rel="noopener">🗂 '+esc(D.archives.house_video.label)+'</a><a class="wl arch" href="'+esc(D.archives.senate_audio.url)+'" target="_blank" rel="noopener">🗂 '+esc(D.archives.senate_audio.label)+'</a></div><div class="meta" style="margin-top:6px">Live links play only while the chamber or room is in session. The Senate streams audio only; the House streams video.</div></div>';
+ var h='<div class="day"><h3>Floor sessions</h3><div class="live" style="padding:0">'+wl("house_chamber_video")+wl("house_chamber_audio")+wl("senate_chamber_audio")+wl("senate_chamber_video")+'<a class="wl arch" href="'+esc(D.archives.house_video.url)+'" target="_blank" rel="noopener">🗂 '+esc(D.archives.house_video.label)+'</a><a class="wl arch" href="'+esc(D.archives.senate_audio.url)+'" target="_blank" rel="noopener">🗂 '+esc(D.archives.senate_audio.label)+'</a></div><div class="meta" style="margin-top:6px">'+(STATE==="ks"?"Live links play only while the chamber is in session. Both the House and the Senate stream video.":"Live links play only while the chamber or room is in session. The Senate streams audio only; the House streams video.")+'</div></div>';
  var today=ctDay(),end=new Date(Date.now()+8*864e5),endS=ctDay(end),by={};
  hs.forEach(function(x){var d=x.date||"TBA";if(d!=="TBA"&&(d<today||d>endS))return;(by[d]=by[d]||[]).push(x)});
  var days=Object.keys(by).sort();
- if(!days.length)h+='<div class="empty"><b>No committee hearings are posted for the week ahead.</b><br>The House and Senate post hearing schedules about a week in advance during session. The 2027 session begins January 6, 2027; this calendar fills in automatically from <a href="https://house.mo.gov/HearingsTimeOrder.aspx" target="_blank" rel="noopener">House hearings</a> and <a href="https://www.senate.mo.gov/HearingsSchedule/hrings.htm" target="_blank" rel="noopener">Senate hearings</a>.</div>';
+ if(!days.length)h+=STATE==="ks"?'<div class="empty"><b>No committee hearings are posted for the week ahead.</b><br>This calendar fills in automatically from the hearing entries in each bill\'s official history on kslegislature.gov. See also the Legislature\'s <a href="https://www.kslegislature.gov/'+esc(CFG.session_code||"")+'/hearings/" target="_blank" rel="noopener">hearing schedule</a>.</div>':'<div class="empty"><b>No committee hearings are posted for the week ahead.</b><br>The House and Senate post hearing schedules about a week in advance during session. The 2027 session begins January 6, 2027; this calendar fills in automatically from <a href="https://house.mo.gov/HearingsTimeOrder.aspx" target="_blank" rel="noopener">House hearings</a> and <a href="https://www.senate.mo.gov/HearingsSchedule/hrings.htm" target="_blank" rel="noopener">Senate hearings</a>.</div>';
  days.forEach(function(d){h+='<div class="day"><h3>'+(d==="TBA"?"Date to be announced":new Date(d+"T12:00:00").toLocaleDateString("en-US",{weekday:"long"})+", "+fd(d))+'</h3>';
   by[d].forEach(function(x){h+='<div class="hrow"><div><b>'+esc(x.time||"")+'</b><div class="ttl">'+esc(x.chamber)+'</div></div><div><b>'+esc(x.committee)+'</b>'+(x.status&&!/upcoming/i.test(x.status)?' <span class="badge">'+esc(x.status)+'</span>':"")+'<div class="ttl">'+esc(x.room)+'</div>'+(x.stream?'<div style="margin-top:4px">'+wl(x.stream)+'</div>':'<div class="ttl">No live stream for this room</div>')+((x.bills||[]).length?'<div class="bl">'+x.bills.map(function(y){var b=D.bills.find(function(z){return z.id===y.id});return'<a class="'+(keys[y.id]?"k":"")+'" href="'+esc(b?b.url:"#")+'" target="_blank" rel="noopener" title="'+esc(b?(tc(b.short_title)||b.title):"")+'">'+(keys[y.id]?"★ ":"")+esc(y.id.replace(/([A-Z]+)(\d+)/,"$1 $2"))+(y.exec?" (exec.)":"")+'</a>'}).join("")+'</div>':"")+(x.note?'<div class="ttl" style="margin-top:3px">'+esc(x.note)+'</div>':"")+'</div></div>'});
   h+='</div>'});
  cal.innerHTML=h}
-function tabs(){var n={key:0,watch:0,new:0,house:0,senate:0,jr:0,moving:0};D.bills.forEach(function(b){if(isKey(b))n.key++;if(isWatch(b))n.watch++;if(isNewBill(b))n.new++;if(/JR$/.test(b.type))n.jr++;else if(b.chamber==="House")n.house++;else n.senate++;if(b.moving)n.moving++});
- var hc=(D.hearings||[]).length;var T=[["key","★ Key bills",n.key],["watch","👁 Watch",n.watch],["new","New bills",n.new],["house","House bills",n.house],["senate","Senate bills",n.senate],["jr","Joint resolutions",n.jr],["moving","Moving this week",n.moving],["cal","Hearings calendar",hc],["score","📊 Scorecard",scoreTabCount()],["pred","🔮 Predictions",window.predTabCount?predTabCount():0]];
+function tabs(){var n={key:0,watch:0,new:0,house:0,senate:0,jr:0,moving:0};D.bills.forEach(function(b){if(isKey(b))n.key++;if(isWatch(b))n.watch++;if(isNewBill(b))n.new++;if(isRes(b))n.jr++;else if(b.chamber==="House")n.house++;else n.senate++;if(b.moving)n.moving++});
+ var hc=(D.hearings||[]).length;var T=[["key","★ Key bills",n.key],["watch","👁 Watch",n.watch],["new","New bills",n.new],["house","House bills",n.house],["senate","Senate bills",n.senate],["jr",ST.resLabel,n.jr],["moving","Moving this week",n.moving],["cal","Hearings calendar",hc],["score","📊 Scorecard",scoreTabCount()],["pred","🔮 Predictions",window.predTabCount?predTabCount():0]];
  document.getElementById("tabs").innerHTML=T.map(function(t){var on=(t[0]==="key"||t[0]==="watch")?kwOn(t[0]):TAB===t[0];var toggle=(t[0]==="key"||t[0]==="watch")?' aria-pressed="'+(on?"true":"false")+'"':' aria-pressed="'+(on?"true":"false")+'"';
   return'<button data-tab="'+t[0]+'" class="'+(on?"on":"")+'"'+toggle+'>'+t[1]+'<span class="n">'+t[2].toLocaleString()+'</span></button>'}).join("")}
 function opts(id,vals){var el=document.getElementById(id),first=el.options[0].outerHTML;el.innerHTML=first+vals.map(function(v){return'<option>'+esc(v)+'</option>'}).join("")}
@@ -527,44 +554,44 @@ function enforceExclusive(){var ch=false;var sess={add:KEYS.add||[],del:KEYS.del
  return ch}
 function init(d){D=d;CFG=d.config;KEYS=loadKeys();POS=loadPos();WT=loadWt();WATCH=loadWatch();
  if(enforceExclusive()&&window.MOKeySync)MOKeySync.schedulePush();
- document.getElementById("title").textContent=(CFG.title||"Bill Tracker")+" · "+(CFG.session_label||"");
+ document.getElementById("title").textContent=(CFG.title||"Bill Tracker")+" · "+(CFG.session_label||"");document.title=(CFG.title||"Bill Tracker")+" | Aligned";
  document.getElementById("gen").textContent="Updated "+ct(d.generated);
  if(CFG.preview){var p=document.getElementById("preview");p.style.display="block";p.textContent="PREVIEW · "+(CFG.preview_note||"")}
  var B=d.bills,c=function(f){return B.filter(f).length};
  renderStatBar();
- document.getElementById("live").innerHTML='<span class="lab">Watch / listen live:</span>'+wl("house_chamber_video","House floor video")+wl("house_chamber_audio","House floor audio")+wl("senate_chamber_audio","Senate floor audio")+'<a class="wl arch" href="'+esc(d.archives.house_video.url)+'" target="_blank" rel="noopener">🗂 House video archive</a><a class="wl arch" href="'+esc(d.archives.senate_audio.url)+'" target="_blank" rel="noopener">🗂 Senate audio archive</a>';
+ document.getElementById("live").innerHTML=STATE==="ks"?'<span class="lab">Watch live:</span>'+wl("house_chamber_video","House floor video")+wl("senate_chamber_video","Senate floor video")+'<a class="wl arch" href="'+esc(d.archives.house_video.url)+'" target="_blank" rel="noopener">🗂 '+esc(d.archives.house_video.label)+'</a><a class="wl arch" href="'+esc(d.archives.senate_audio.url)+'" target="_blank" rel="noopener">🗂 '+esc(d.archives.senate_audio.label)+'</a>':'<span class="lab">Watch / listen live:</span>'+wl("house_chamber_video","House floor video")+wl("house_chamber_audio","House floor audio")+wl("senate_chamber_audio","Senate floor audio")+'<a class="wl arch" href="'+esc(d.archives.house_video.url)+'" target="_blank" rel="noopener">🗂 House video archive</a><a class="wl arch" href="'+esc(d.archives.senate_audio.url)+'" target="_blank" rel="noopener">🗂 Senate audio archive</a>';
  var u=function(f){var s={};B.forEach(function(b){[].concat(f(b)).forEach(function(v){if(v)s[v]=1})});return Object.keys(s).sort()};
  opts("fsp",u(function(b){return(b.sponsor||{}).name}));opts("fcm",u(function(b){return b.committee}));opts("ftp",u(function(b){return b.topics||[]}));opts("fst",u(function(b){return b.status}));
- var op=(location.search.match(/open=([A-Z]+\d+)/)||[])[1];if(op&&!OPEN[op]){OPEN[op]=1;FULLP=fetch("data/summaries-full.json?"+d.generated).then(function(r){return r.json()});FULLP.then(function(j){FULL=j;render(true)})}
+ var op=(location.search.match(/open=([A-Z]+\d+)/)||[])[1];if(op&&!OPEN[op]){OPEN[op]=1;FULLP=fetch(ST.data+"summaries-full.json?"+d.generated).then(function(r){return r.json()});FULLP.then(function(j){FULL=j;render(true)})}
  tabs();render();setupKeySync();loadVotes(d.generated);if(window.loadPredictions)loadPredictions(d.generated);
- document.getElementById("sources").innerHTML='<h3 style="margin:6px 0">Data sources</h3><table><tr><th>Source</th><th>Status</th><th>Detail</th><th>Checked</th></tr>'+d.sources.map(function(s){return'<tr><td>'+esc(s.name.replace(/_/g," "))+'</td><td class="'+(s.ok?"ok":"fail")+'">'+(s.ok?"OK":"Failed")+'</td><td>'+esc(s.detail)+'</td><td>'+esc(ct(s.at))+'</td></tr>'}).join("")+'</table><p>Bill data comes from the official <a href="https://house.mo.gov" target="_blank" rel="noopener">Missouri House</a> XML downloads and <a href="https://www.senate.mo.gov" target="_blank" rel="noopener">Missouri Senate</a> bill tracking pages. Scorecard votes and predicted votes come from the official House roll calls and journals and the Senate journals (past sessions back to 2021 for predictions). Key bills, positions and scorecard weights are saved in this browser (and, if you connect under Sync my Key and watched bills, in a secret Gist only you can see). The default list is set in config.json.</p>'}
+ document.getElementById("sources").innerHTML='<h3 style="margin:6px 0">Data sources</h3><table><tr><th>Source</th><th>Status</th><th>Detail</th><th>Checked</th></tr>'+d.sources.map(function(s){return'<tr><td>'+esc(s.name.replace(/_/g," "))+'</td><td class="'+(s.ok?"ok":"fail")+'">'+(s.ok?"OK":"Failed")+'</td><td>'+esc(s.detail)+'</td><td>'+esc(ct(s.at))+'</td></tr>'}).join("")+'</table><p>'+(STATE==="ks"?'Kansas bill data comes only from the official <a href="https://www.kslegislature.gov" target="_blank" rel="noopener">Kansas Legislature</a> website: its public bill-status and legislator API, the subject index, and each bill\'s official page (bill text and the Kansas Legislative Research Department\'s supplemental notes). Hearings come from the hearing entries in each bill\'s official history. Kansas runs a two-year biennium, so bills filed in the first year carry over to the second. Kansas roll-call votes and vote predictions are not loaded yet; they are coming later. Key bills, positions and scorecard weights are saved in this browser (and, if you connect under Sync my Key and watched bills, in a secret Gist only you can see), in a Kansas section kept separate from Missouri.</p>':'Bill data comes from the official <a href="https://house.mo.gov" target="_blank" rel="noopener">Missouri House</a> XML downloads and <a href="https://www.senate.mo.gov" target="_blank" rel="noopener">Missouri Senate</a> bill tracking pages. Scorecard votes and predicted votes come from the official House roll calls and journals and the Senate journals (past sessions back to 2021 for predictions). Key bills, positions and scorecard weights are saved in this browser (and, if you connect under Sync my Key and watched bills, in a secret Gist only you can see). The default list is set in config.json.</p>')}
 
 function collectKeySessions(){
- var out={},cur=String(CFG.session_year);out[cur]=MOKeySync.norm(KEYS);out[cur].positions=MOKeySync.normPos(POS);
+ var out={},cur=stSess(CFG.session_year);out[cur]=MOKeySync.norm(KEYS);out[cur].positions=MOKeySync.normPos(POS);
  var cw=MOKeySync.normW(WT);if(Object.keys(cw).length)out[cur].weights=cw;
  var ct_=MOKeySync.normList(WATCH);if(ct_.add.length||ct_.del.length)out[cur].watch=ct_;
  MOKeySync.resolveExclusive&&MOKeySync.resolveExclusive(out[cur]);
  var years={};
- try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i),m=/^mo-leg-(keys|pos|wt|watch)-(\d+)$/.exec(k);if(m)years[m[2]]=1}}catch(e){}
+ try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i),m=/^(mo|ks)-leg-(keys|pos|wt|watch)-(\d+)$/.exec(k);if(m&&m[1]+"-leg-"===ST.store)years[stSess(m[3])]=1}}catch(e){}
  Object.keys(years).forEach(function(y){if(y===cur)return;
-  var ks={},ps={},ws={};try{ks=JSON.parse(localStorage.getItem("mo-leg-keys-"+y)||"{}")}catch(e){}
-  try{ps=JSON.parse(localStorage.getItem("mo-leg-pos-"+y)||"{}")}catch(e){}
-  try{ws=JSON.parse(localStorage.getItem("mo-leg-wt-"+y)||"{}")}catch(e){}
+  var ks={},ps={},ws={};try{ks=JSON.parse(localStorage.getItem(ST.store+"keys-"+sessYear(y))||"{}")}catch(e){}
+  try{ps=JSON.parse(localStorage.getItem(ST.store+"pos-"+sessYear(y))||"{}")}catch(e){}
+  try{ws=JSON.parse(localStorage.getItem(ST.store+"wt-"+sessYear(y))||"{}")}catch(e){}
   out[y]=MOKeySync.norm(ks);out[y].positions=MOKeySync.normPos(ps);
   ws=MOKeySync.normW(ws);if(Object.keys(ws).length)out[y].weights=ws;
-  var xs={};try{xs=JSON.parse(localStorage.getItem("mo-leg-watch-"+y)||"{}")}catch(e){}
+  var xs={};try{xs=JSON.parse(localStorage.getItem(ST.store+"watch-"+sessYear(y))||"{}")}catch(e){}
   xs=MOKeySync.normList(xs);if(xs.add.length||xs.del.length)out[y].watch=xs;
   MOKeySync.resolveExclusive&&MOKeySync.resolveExclusive(out[y])});
  return out}
 function applyKeySessions(sessions){
- Object.keys(sessions||{}).forEach(function(y){
+ Object.keys(sessions||{}).forEach(function(y){if(!isMySess(y))return; /* the other state's section stays in the Gist untouched */
   var n=MOKeySync.norm(sessions[y]);
   var ps=MOKeySync.normPos(sessions[y]&&sessions[y].positions);
   var ws=MOKeySync.normW(sessions[y]&&sessions[y].weights);
   var xs=MOKeySync.normList(sessions[y]&&sessions[y].watch);
   var ex={add:n.add,del:n.del,ts:n.ts,watch:xs};if(MOKeySync.resolveExclusive)MOKeySync.resolveExclusive(ex);xs=ex.watch||{add:[],del:[],ts:{}};
-  if(String(y)===String(CFG.session_year)){KEYS=n;saveKeys();POS=ps;savePos();WT=ws;saveWt();WATCH=xs;saveWatch()}
-  else{localStorage.setItem("mo-leg-keys-"+y,JSON.stringify(n));localStorage.setItem("mo-leg-pos-"+y,JSON.stringify(ps));localStorage.setItem("mo-leg-wt-"+y,JSON.stringify(ws));localStorage.setItem("mo-leg-watch-"+y,JSON.stringify(xs))}
+  if(String(y)===stSess(CFG.session_year)){KEYS=n;saveKeys();POS=ps;savePos();WT=ws;saveWt();WATCH=xs;saveWatch()}
+  else{var yy=sessYear(y);localStorage.setItem(ST.store+"keys-"+yy,JSON.stringify(n));localStorage.setItem(ST.store+"pos-"+yy,JSON.stringify(ps));localStorage.setItem(ST.store+"wt-"+yy,JSON.stringify(ws));localStorage.setItem(ST.store+"watch-"+yy,JSON.stringify(xs))}
  });if(D&&enforceExclusive()&&window.MOKeySync)MOKeySync.schedulePush();tabs();render(true)}
 function setSyncStatus(state,msg){
  var el=document.getElementById("syncstat"),btn=document.getElementById("syncbtn");
@@ -578,6 +605,7 @@ function setSyncStatus(state,msg){
  var d=document.getElementById("sync-status-detail");if(d)d.textContent=msg||""}
 var pendingImport=null;
 function offerImport(sessions){
+ if(sessions){var own={};Object.keys(sessions).forEach(function(y){if(isMySess(y))own[y]=sessions[y]});sessions=own} /* a copy-link only brings in marks for the state on screen */
  var np=sessions?Object.keys(sessions).reduce(function(a,y){var ps=(sessions[y]||{}).positions||{};return a+Object.keys(ps).filter(function(id){return ps[id]&&ps[id].p}).length},0):0;
  var nw=sessions?Object.keys(sessions).reduce(function(a,y){return a+Object.keys(MOKeySync.normW((sessions[y]||{}).weights)).length},0):0;
  var nx=sessions?Object.keys(sessions).reduce(function(a,y){return a+(MOKeySync.normList((sessions[y]||{}).watch).add).length},0):0;
@@ -624,7 +652,7 @@ function setupKeySync(){
  if(fromHash)offerImport(fromHash);
  if(MOKeySync.getToken())MOKeySync.pullAndMerge().catch(function(){})}
 document.addEventListener("click",function(e){var t=e.target.closest("[data-tab]");if(t){clickTab(t.dataset.tab);if(STAT){STAT="";setStatUrl()}tabs();render();renderStatBar();return}var stb=e.target.closest("[data-stat]");if(stb){applyStat(stb.dataset.stat);return}if(e.target.closest("#statclear")){clearStat();return}var k=e.target.closest("[data-k]");if(k){toggleKey(k.dataset.k);return}var wb=e.target.closest("[data-w]");if(wb){toggleWatch(wb.dataset.w);return}var sb=e.target.closest("[data-s]");if(sb){var id=sb.dataset.s;if(OPEN[id]){delete OPEN[id];render(true);return}OPEN[id]=1;render(true);
-  if(!FULL){FULLP=FULLP||fetch("data/summaries-full.json?"+D.generated).then(function(r){return r.json()});FULLP.then(function(j){FULL=j;render(true)}).catch(function(){delete OPEN[id];FULLP=null;render(true);alert("Could not load the full summary. Use the official summary link instead.")})}return}
+  if(!FULL){FULLP=FULLP||fetch(ST.data+"summaries-full.json?"+D.generated).then(function(r){return r.json()});FULLP.then(function(j){FULL=j;render(true)}).catch(function(){delete OPEN[id];FULLP=null;render(true);alert("Could not load the full summary. Use the official summary link instead.")})}return}
  var c=e.target.closest("[data-t]");if(c){ftp.value=c.dataset.t;if(TAB==="key"||TAB==="cal"){TAB="all"}render();tabs();window.scrollTo({top:document.getElementById("tabs").offsetTop,behavior:"smooth"})}});
 var fsp,fcm,ftp,fst,fpt,fpos,fchg,srt,more;
 document.addEventListener("focusin",function(e){var ps=e.target.closest&&e.target.closest("select[data-pos]");POSFOCUS=ps?ps.id:null},true);
@@ -632,6 +660,6 @@ document.addEventListener("change",function(e){var ps=e.target.closest&&e.target
 document.addEventListener("DOMContentLoaded",function(){fpos=document.getElementById("fpos");fsp=document.getElementById("fsp");fcm=document.getElementById("fcm");ftp=document.getElementById("ftp");fst=document.getElementById("fst");fpt=document.getElementById("fpt");fchg=document.getElementById("fchg");srt=document.getElementById("srt");more=document.getElementById("more");
  ["q","fsp","fcm","ftp","fst","fpt","fpos","fchg","srt"].forEach(function(id){document.getElementById(id).addEventListener(id==="q"?"input":"change",function(){if(TAB==="cal")TAB="key";render()})});
  more.onclick=function(){SHOWN+=120;render(true)};
- fetch("data/bills.json?"+Date.now()).then(function(r){return r.json()}).then(init).catch(function(e){document.getElementById("gen").textContent="Could not load data: "+e});
- setInterval(function(){fetch("data/bills.json?"+Date.now()).then(function(r){return r.json()}).then(function(d){if(d.generated!==D.generated){var t=TAB;init(d);TAB=t;tabs();render(true)}}).catch(function(){})},15*60*1000)});
+ fetch(ST.data+"bills.json?"+Date.now()).then(function(r){return r.json()}).then(init).catch(function(e){document.getElementById("gen").textContent="Could not load data: "+e});
+ setInterval(function(){fetch(ST.data+"bills.json?"+Date.now()).then(function(r){return r.json()}).then(function(d){if(d.generated!==D.generated){var t=TAB;init(d);TAB=t;tabs();render(true)}}).catch(function(){})},15*60*1000)});
 </script></body></html>
