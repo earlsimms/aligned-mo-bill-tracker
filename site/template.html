@@ -11,8 +11,22 @@ header h1{font-size:18px;margin:0}#gen{font-size:12px;opacity:.9}
 header button{cursor:pointer;border:0;border-radius:14px;padding:5px 12px;font-weight:600;background:#fff;color:#111}
 #preview{background:#33363b;color:#fff;padding:8px 16px;font-weight:600;display:none}
 .tallies{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;padding:12px 16px 0}
-.tally{background:var(--card);border-radius:8px;padding:10px 12px;box-shadow:0 1px 2px #0002}
-.tally b{display:block;font-size:22px}.tally span{font-size:12px;color:var(--mute)}
+button.tally{display:block;width:100%;min-width:0;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:2px solid transparent;border-radius:8px;padding:8px 10px;box-shadow:0 1px 2px #0002;cursor:pointer;transition:box-shadow .15s,border-color .15s,transform .15s}
+button.tally:hover{border-color:var(--navy);box-shadow:0 3px 10px #0003;transform:translateY(-1px)}
+button.tally:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+button.tally[aria-pressed="true"]{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy),0 1px 2px #0002}
+button.tally b{display:block;font-size:22px}
+button.tally span{display:block;font-size:12px;color:var(--mute)}
+button.tally .hint{font-size:11px;color:var(--mute);opacity:.85;margin-top:2px}
+button.tally[aria-pressed="true"] .hint{font-weight:700;color:var(--navy);opacity:1}
+html.dark button.tally:hover,html.dark button.tally[aria-pressed="true"]{border-color:#93c5fd}
+html.dark button.tally[aria-pressed="true"]{box-shadow:inset 0 0 0 1px #93c5fd,0 1px 2px #0004}
+html.dark button.tally[aria-pressed="true"] .hint{color:#93c5fd}
+#statbar{display:none;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 16px 0;padding:8px 12px;background:var(--card);border-left:4px solid var(--navy);border-radius:6px;box-shadow:0 1px 2px #0002;font-size:13px}
+#statbar.on{display:flex}
+#statbar button{cursor:pointer;border:1px solid var(--navy);background:transparent;color:var(--navy);border-radius:14px;padding:3px 10px;font-weight:600;font-size:12px}
+html.dark #statbar{border-left-color:#93c5fd}html.dark #statbar button{border-color:#93c5fd;color:#93c5fd}
+@media(max-width:600px){#statbar{margin-left:10px;margin-right:10px}}
 .live{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px 0;font-size:13px}
 .live .lab{font-weight:700;margin-right:2px}
 .wl{display:inline-flex;align-items:center;gap:4px;border:1px solid #A8D1BF;background:#eaf4ef;color:#3d4046;border-radius:14px;padding:3px 10px;text-decoration:none;font-size:12px;font-weight:600;white-space:nowrap}
@@ -310,7 +324,8 @@ html.dark .sbtn:hover,html.dark .scbtn:hover,html.dark .pvbtn:hover{border-color
 </div></dialog>
 
 <div id="preview"></div>
-<section class="tallies" id="tallies"></section>
+<section class="tallies" id="tallies" aria-label="Session totals"></section>
+<div id="statbar" role="status"></div>
 <div class="live" id="live"></div>
 <nav id="tabs"></nav>
 <div class="controls" id="controls">
@@ -344,7 +359,34 @@ function parseTab(search){var m=/[?&]tab=([^&#]*)/.exec(search||"");if(!m)return
 function kwOn(which){return TAB===which||TAB==="key,watch"}
 function setTabUrl(){try{var u=new URL(location.href);if(TAB==="key")u.searchParams.delete("tab");else u.searchParams.set("tab",TAB);if(history.replaceState)history.replaceState(null,"",u.pathname+u.search.replace(/%2C/gi,",")+u.hash)}catch(e){}}
 function clickTab(id){if(id==="key"||id==="watch"){var k=kwOn("key"),w=kwOn("watch");if(id==="key")k=!k;else w=!w;TAB=k&&w?"key,watch":k?"key":w?"watch":"all"}else TAB=id;setTabUrl()}
+/* Stat boxes at the top (Bills filed, In committee, ...). Each box is a button: click shows exactly the bills that number counts.
+   The stat filter is in the URL as ?stat=filed|committee|passed|agreed|signed|changed, next to ?tab= (the list uses ?tab=all so every bill is considered). */
+var STATS=[
+ ["filed","Bills filed",function(b){return true}],
+ ["committee","In committee",function(b){return b.in_committee&&b.stage<7}],
+ ["passed","Passed first chamber",function(b){return b.stage>=4}],
+ ["agreed","Truly agreed & finally passed",function(b){return b.stage>=7}],
+ ["signed","Signed by Governor",function(b){return /^signed/i.test(b.status)}],
+ ["changed","Changed today",changedToday]];
+function statDef(id){for(var i=0;i<STATS.length;i++)if(STATS[i][0]===id)return STATS[i];return null}
+function parseStat(search){var m=/[?&]stat=([^&#]*)/.exec(search||"");if(!m)return "";var v=decodeURIComponent(m[1]).toLowerCase().trim();return statDef(v)?v:""}
+function setStatUrl(){try{var u=new URL(location.href);if(STAT)u.searchParams.set("stat",STAT);else u.searchParams.delete("stat");if(history.replaceState)history.replaceState(null,"",u.pathname+u.search.replace(/%2C/gi,",")+u.hash)}catch(e){}}
+function clearControls(){["q","fsp","fcm","ftp","fst","fpt","fpos"].forEach(function(id){var el=document.getElementById(id);if(el)el.value=""});if(fchg)fchg.checked=false}
+function applyStat(id){STAT=(STAT===id)?"":id;clearControls();if(STAT)TAB="all";setTabUrl();setStatUrl();tabs();render();renderStatBar();
+ if(STAT)window.scrollTo({top:Math.max(0,document.getElementById("tabs").offsetTop-8),behavior:"smooth"})}
+function clearStat(){STAT="";setStatUrl();render();renderStatBar()}
+function renderTallies(){var B=D.bills;
+ document.getElementById("tallies").innerHTML=STATS.map(function(t){var n=B.filter(t[2]).length,on=STAT===t[0];
+  return '<button type="button" class="tally" data-stat="'+t[0]+'" aria-pressed="'+(on?"true":"false")+'" title="'+(on?"Clear this filter":"Show the list of these bills")+'"><b>'+n.toLocaleString()+'</b><span>'+t[1]+'</span><span class="hint">'+(on?"✓ Showing these bills":"Show list ›")+'</span></button>'}).join("")}
+function renderStatBar(){var el=document.getElementById("statbar"),t=statDef(STAT);
+ if(!t){el.className="";el.innerHTML="";renderTallies();return}
+ var n=D.bills.filter(t[2]).length;
+ el.className="on";
+ el.innerHTML='<span>Filter from the totals at the top: <b>'+t[1]+'</b> · '+n.toLocaleString()+' bill'+(n===1?"":"s")+'</span><button type="button" id="statclear">✕ Clear filter</button>';
+ renderTallies()}
 var OPEN={},FULL=null,FULLP=null,D,KEYS,TAB=parseTab(location.search),SHOWN=120,CFG;
+var STAT=parseStat(location.search);
+if(STAT)TAB="all";
 var MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
 function fd(s){if(!s)return"";var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s);if(m)return MON[+m[2]-1]+" "+(+m[3])+", "+m[1];return s}
 function ct(iso){var d=new Date(iso);var p=new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",year:"numeric",month:"long",day:"numeric",hour:"numeric",minute:"2-digit"}).formatToParts(d),o={};p.forEach(function(x){o[x.type]=x.value});return o.month+" "+o.day+", "+o.year+" at "+o.hour+":"+o.minute+" "+o.dayPeriod+" CT"}
@@ -437,7 +479,7 @@ function inTab(b){if(TAB==="key")return isKey(b);if(TAB==="watch")return isWatch
 function anyFilter(){return [document.getElementById("q").value.trim(),fsp.value,fcm.value,ftp.value,fst.value,fpt.value,fpos&&fpos.value,fchg.checked].some(Boolean)}
 function filtered(){var q=document.getElementById("q").value.trim().toLowerCase().replace(/\s+/g," "),sp=fsp.value,cm=fcm.value,tp=ftp.value,st=fst.value,pt=fpt.value,ch=fchg.checked;
  var qn=q.replace(/\s/g,"");
- var r=D.bills.filter(function(b){if(!inTab(b))return false;if(sp&&(b.sponsor||{}).name!==sp)return false;if(cm&&b.committee!==cm)return false;if(tp&&(b.topics||[]).indexOf(tp)<0)return false;if(st&&b.status!==st)return false;if(pt&&(b.sponsor||{}).party!==pt)return false;if(fpos.value){var pv=posOf(b.id);if(fpos.value==="none"){if(pv)return false}else if(pv!==fpos.value)return false}if(ch&&!changedToday(b))return false;
+ var SD=statDef(STAT);var r=D.bills.filter(function(b){if(SD&&!SD[2](b))return false;if(!inTab(b))return false;if(sp&&(b.sponsor||{}).name!==sp)return false;if(cm&&b.committee!==cm)return false;if(tp&&(b.topics||[]).indexOf(tp)<0)return false;if(st&&b.status!==st)return false;if(pt&&(b.sponsor||{}).party!==pt)return false;if(fpos.value){var pv=posOf(b.id);if(fpos.value==="none"){if(pv)return false}else if(pv!==fpos.value)return false}if(ch&&!changedToday(b))return false;
   if(q){var hay=(b.label+" "+b.id+" "+(b.bill_string||"")+" "+(b.short_title||"")+" "+b.title+" "+((b.sponsor||{}).name||"")+" "+(b.topics||[]).join(" ")+" "+(b.committee||"")).toLowerCase();if(hay.indexOf(q)<0&&hay.replace(/\s/g,"").indexOf(qn)<0)return false}return true});
  var s=srt.value;if(TAB==="new"&&s==="num")r.sort(function(a,b){return newSortKey(b).localeCompare(newSortKey(a))||(b.number-a.number)});else if(s==="recent")r.sort(function(a,b){return((b.last_action||{}).date||"").localeCompare((a.last_action||{}).date||"")});else if(s==="stage")r.sort(function(a,b){return b.stage-a.stage||((b.last_action||{}).date||"").localeCompare((a.last_action||{}).date||"")});
  return r}
@@ -489,8 +531,7 @@ function init(d){D=d;CFG=d.config;KEYS=loadKeys();POS=loadPos();WT=loadWt();WATC
  document.getElementById("gen").textContent="Updated "+ct(d.generated);
  if(CFG.preview){var p=document.getElementById("preview");p.style.display="block";p.textContent="PREVIEW · "+(CFG.preview_note||"")}
  var B=d.bills,c=function(f){return B.filter(f).length};
- var tl=[["Bills filed",B.length],["In committee",c(function(b){return b.in_committee&&b.stage<7})],["Passed first chamber",c(function(b){return b.stage>=4})],["Truly agreed & finally passed",c(function(b){return b.stage>=7})],["Signed by Governor",c(function(b){return /^signed/i.test(b.status)})],["Changed today",c(changedToday)]];
- document.getElementById("tallies").innerHTML=tl.map(function(t){return'<div class="tally"><b>'+t[1].toLocaleString()+'</b><span>'+t[0]+'</span></div>'}).join("");
+ renderStatBar();
  document.getElementById("live").innerHTML='<span class="lab">Watch / listen live:</span>'+wl("house_chamber_video","House floor video")+wl("house_chamber_audio","House floor audio")+wl("senate_chamber_audio","Senate floor audio")+'<a class="wl arch" href="'+esc(d.archives.house_video.url)+'" target="_blank" rel="noopener">🗂 House video archive</a><a class="wl arch" href="'+esc(d.archives.senate_audio.url)+'" target="_blank" rel="noopener">🗂 Senate audio archive</a>';
  var u=function(f){var s={};B.forEach(function(b){[].concat(f(b)).forEach(function(v){if(v)s[v]=1})});return Object.keys(s).sort()};
  opts("fsp",u(function(b){return(b.sponsor||{}).name}));opts("fcm",u(function(b){return b.committee}));opts("ftp",u(function(b){return b.topics||[]}));opts("fst",u(function(b){return b.status}));
@@ -582,7 +623,7 @@ function setupKeySync(){
  var fromHash=MOKeySync.decodeHash(location.hash||"");
  if(fromHash)offerImport(fromHash);
  if(MOKeySync.getToken())MOKeySync.pullAndMerge().catch(function(){})}
-document.addEventListener("click",function(e){var t=e.target.closest("[data-tab]");if(t){clickTab(t.dataset.tab);tabs();render();return}var k=e.target.closest("[data-k]");if(k){toggleKey(k.dataset.k);return}var wb=e.target.closest("[data-w]");if(wb){toggleWatch(wb.dataset.w);return}var sb=e.target.closest("[data-s]");if(sb){var id=sb.dataset.s;if(OPEN[id]){delete OPEN[id];render(true);return}OPEN[id]=1;render(true);
+document.addEventListener("click",function(e){var t=e.target.closest("[data-tab]");if(t){clickTab(t.dataset.tab);if(STAT){STAT="";setStatUrl()}tabs();render();renderStatBar();return}var stb=e.target.closest("[data-stat]");if(stb){applyStat(stb.dataset.stat);return}if(e.target.closest("#statclear")){clearStat();return}var k=e.target.closest("[data-k]");if(k){toggleKey(k.dataset.k);return}var wb=e.target.closest("[data-w]");if(wb){toggleWatch(wb.dataset.w);return}var sb=e.target.closest("[data-s]");if(sb){var id=sb.dataset.s;if(OPEN[id]){delete OPEN[id];render(true);return}OPEN[id]=1;render(true);
   if(!FULL){FULLP=FULLP||fetch("data/summaries-full.json?"+D.generated).then(function(r){return r.json()});FULLP.then(function(j){FULL=j;render(true)}).catch(function(){delete OPEN[id];FULLP=null;render(true);alert("Could not load the full summary. Use the official summary link instead.")})}return}
  var c=e.target.closest("[data-t]");if(c){ftp.value=c.dataset.t;if(TAB==="key"||TAB==="cal"){TAB="all"}render();tabs();window.scrollTo({top:document.getElementById("tabs").offsetTop,behavior:"smooth"})}});
 var fsp,fcm,ftp,fst,fpt,fpos,fchg,srt,more;
