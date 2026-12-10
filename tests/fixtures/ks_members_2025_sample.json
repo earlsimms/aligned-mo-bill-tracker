@@ -1,0 +1,445 @@
+{
+"note": "Legislator details as returned by kslegislature.gov li/api/v13/rev-1/members/<KPID>/ (subset, 2025-2026)",
+"members": {
+"rep_sweely_kyler_1": {
+"name": "Kyler Sweely",
+"short": "Representative Sweely",
+"party": "R",
+"district": "102",
+"chamber": "House",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"rep_turk_adam_1": {
+"name": "Adam Turk",
+"short": "Representative Turk",
+"party": "R",
+"district": "117",
+"chamber": "House",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"rep_xu_rui_1": {
+"name": "Rui Xu",
+"short": "Representative Xu",
+"party": "D",
+"district": "25",
+"chamber": "House",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"rep_waymaster_troy_1": {
+"name": "Troy Waymaster",
+"short": "Representative Waymaster",
+"party": "R",
+"district": "109",
+"chamber": "House",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"rep_sutton_william_1": {
+"name": "Bill Sutton",
+"short": "Representative Sutton",
+"party": "R",
+"district": "43",
+"chamber": "House",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"rep_steele_megan_1": {
+"name": "Megan Steele",
+"short": "Representative Steele",
+"party": "R",
+"district": "51",
+"chamber": "House",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"rep_seiwert_joe_1": {
+"name": "Joe Seiwert",
+"short": "Representative Seiwert",
+"party": "R",
+"district": "101",
+"chamber": "House",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"rep_schwertfeger_kevin_1": {
+"name": "Kevin Schwertfeger",
+"short": "Representative Schwertfeger",
+"party": "R",
+"district": "114",
+"chamber": "House",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"rep_rhiley_bill_1": {
+"name": "Bill Rhiley",
+"short": "Representative Rhiley",
+"party": "R",
+"district": "80",
+"chamber": "House",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"rep_proctor_pat_1": {
+"name": "Pat Proctor",
+"short": "Representative Proctor",
+"party": "R",
+"district": "41",
+"chamber": "House",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"rep_poetter_samantha_1": {
+"name": "Samantha Poetter Parshall",
+"short": "Representative Poetter Parshall",
+"party": "R",
+"district": "6",
+"chamber": "House",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"rep_neelly_lance_1": {
+"name": "Lance W. Neelly",
+"short": "Representative Neelly",
+"party": "R",
+"district": "42",
+"chamber": "House",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"rep_moser_lisa_1": {
+"name": "Lisa M. Moser",
+"short": "Representative Moser",
+"party": "R",
+"district": "106",
+"chamber": "House",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"rep_minnix_jim_1": {
+"name": "Jim Minnix",
+"short": "Representative Minnix",
+"party": "R",
+"district": "118",
+"chamber": "House",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"rep_kessler_tom_1": {
+"name": "Tom Kessler",
+"short": "Representative Kessler",
+"party": "R",
+"district": "96",
+"chamber": "House",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"rep_howerton_cyndi_1": {
+"name": "Cyndi Howerton",
+"short": "Representative Howerton",
+"party": "R",
+"district": "98",
+"chamber": "House",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"rep_hawkins_daniel_1": {
+"name": "Daniel Hawkins",
+"short": "Representative Hawkins",
+"party": "R",
+"district": "100",
+"chamber": "House",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"rep_goddard_dan_1": {
+"name": "Dan Goddard",
+"short": "Representative Goddard",
+"party": "R",
+"district": "7",
+"chamber": "House",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"rep_francis_shannon_1": {
+"name": "Shannon Francis",
+"short": "Representative Francis",
+"party": "R",
+"district": "125",
+"chamber": "House",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"rep_fairchild_brett_1": {
+"name": "Brett Fairchild",
+"short": "Representative Fairchild",
+"party": "R",
+"district": "113",
+"chamber": "House",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"rep_ellis_ronald_1": {
+"name": "Ronald Ellis",
+"short": "Representative Ellis",
+"party": "R",
+"district": "47",
+"chamber": "House",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"rep_delperdang_leo_1": {
+"name": "Leo Delperdang",
+"short": "Representative Delperdang",
+"party": "R",
+"district": "94",
+"chamber": "House",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"rep_croft_chris_1": {
+"name": "Chris Croft",
+"short": "Representative Croft",
+"party": "R",
+"district": "8",
+"chamber": "House",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"rep_collins_kenneth_1": {
+"name": "Kenneth Collins",
+"short": "Representative Collins",
+"party": "R",
+"district": "2",
+"chamber": "House",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"rep_chauncey_shawn_1": {
+"name": "Shawn Chauncey",
+"short": "Representative Chauncey",
+"party": "R",
+"district": "65",
+"chamber": "House",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"rep_buehler_david_1": {
+"name": "David Buehler",
+"short": "Representative Buehler",
+"party": "R",
+"district": "40",
+"chamber": "House",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"rep_bohi_lauren_1": {
+"name": "Lauren Bohi",
+"short": "Representative Bohi",
+"party": "R",
+"district": "15",
+"chamber": "House",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"rep_bloom_lewis_1": {
+"name": "Lewis \"Bill\" Bloom",
+"short": "Representative Bloom",
+"party": "R",
+"district": "64",
+"chamber": "House",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"rep_blex_doug_1": {
+"name": "Doug Blex",
+"short": "Representative Blex",
+"party": "R",
+"district": "12",
+"chamber": "House",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"rep_bergquist_emil_1": {
+"name": "Emil Bergquist",
+"short": "Representative Bergquist",
+"party": "R",
+"district": "91",
+"chamber": "House",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"rep_barrett_bradley_1": {
+"name": "Bradley Barrett",
+"short": "Representative Barrett",
+"party": "R",
+"district": "76",
+"chamber": "House",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"rep_essex_robyn_1": {
+"name": "Robyn R. Essex",
+"short": "Representative Essex",
+"party": "R",
+"district": "78",
+"chamber": "House",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"rep_roeser_angelina_1": {
+"name": "Angelina Roeser",
+"short": "Representative Roeser",
+"party": "R",
+"district": "67",
+"chamber": "House",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"rep_woodard_brandon_1": {
+"name": "Brandon Woodard",
+"short": "Representative Woodard",
+"party": "D",
+"district": "108",
+"chamber": "House",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"rep_esau_charlotte_1": {
+"name": "Charlotte Esau",
+"short": "Representative Esau",
+"party": "R",
+"district": "14",
+"chamber": "House",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"rep_butler_nathan_1": {
+"name": "Nathan Butler",
+"short": "Representative Butler",
+"party": "R",
+"district": "68",
+"chamber": "House",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"sen_thompson_mike_1": {
+"name": "Mike Thompson",
+"short": "Senator Thompson",
+"party": "R",
+"district": "10",
+"chamber": "Senate",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"sen_sykes_dinah_1": {
+"name": "Dinah Sykes",
+"short": "Senator Sykes",
+"party": "D",
+"district": "21",
+"chamber": "Senate",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"sen_alley_larry_1": {
+"name": "Larry Alley",
+"short": "Senator Alley",
+"party": "R",
+"district": "32",
+"chamber": "Senate",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"sen_bowser_craig_1": {
+"name": "Craig Bowser",
+"short": "Senator Bowser",
+"party": "R",
+"district": "1",
+"chamber": "Senate",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"sen_murphy_michael_1": {
+"name": "Michael Murphy",
+"short": "Senator Murphy",
+"party": "R",
+"district": "34",
+"chamber": "Senate",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"sen_shallenburger_tim_1": {
+"name": "Tim Shallenburger",
+"short": "Senator Shallenburger",
+"party": "R",
+"district": "13",
+"chamber": "Senate",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"sen_starnes_brad_1": {
+"name": "Brad Starnes",
+"short": "Senator Starnes",
+"party": "R",
+"district": "22",
+"chamber": "Senate",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"sen_warren_kellie_1": {
+"name": "Kellie Warren",
+"short": "Senator Warren",
+"party": "R",
+"district": "11",
+"chamber": "Senate",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"sen_gossage_beverly_1": {
+"name": "Beverly Gossage",
+"short": "Senator Gossage",
+"party": "R",
+"district": "9",
+"chamber": "Senate",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"sen_erickson_renee_1": {
+"name": "Renee Erickson",
+"short": "Senator Erickson",
+"party": "R",
+"district": "30",
+"chamber": "Senate",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"sen_petersen_mike_1": {
+"name": "Mike Petersen",
+"short": "Senator Petersen",
+"party": "R",
+"district": "28",
+"chamber": "Senate",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"sen_kloos_rick_1": {
+"name": "Rick Kloos",
+"short": "Senator Kloos",
+"party": "R",
+"district": "3",
+"chamber": "Senate",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"sen_klemp_jeff_1": {
+"name": "Jeff Klemp",
+"short": "Senator Klemp",
+"party": "R",
+"district": "5",
+"chamber": "Senate",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"sen_blasi_chase_1": {
+"name": "Chase Blasi",
+"short": "Senator Blasi",
+"party": "R",
+"district": "26",
+"chamber": "Senate",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"sen_claeys_joseph_1": {
+"name": "Joseph Claeys",
+"short": "Senator Claeys, Joseph",
+"party": "R",
+"district": "27",
+"chamber": "Senate",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"sen_masterson_ty_1": {
+"name": "Ty Masterson",
+"short": "Senator Masterson",
+"party": "R",
+"district": "16",
+"chamber": "Senate",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"sen_peck_virgil_1": {
+"name": "Virgil Peck",
+"short": "Senator Peck",
+"party": "R",
+"district": "15",
+"chamber": "Senate",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"sen_tyson_caryn_1": {
+"name": "Caryn Tyson",
+"short": "Senator Tyson",
+"party": "R",
+"district": "12",
+"chamber": "Senate",
+"fetched": "2026-12-10T20:07:53+00:00"
+},
+"sen_titus_kenny_1": {
+"name": "Kenny Titus",
+"short": "Senator Titus",
+"party": "R",
+"district": "18",
+"chamber": "Senate",
+"fetched": "2026-12-10T20:07:53+00:00"
+}
+}
+}

@@ -1,0 +1,5021 @@
+{
+"api_version": 13,
+"revno": 877182,
+"content": [
+{
+"BILLNO": "HB2010",
+"EFFECTIVEDATE": "This act shall take effect and be in force from and after its publication in the statute book.",
+"HISTORY": [
+{
+"action_code": "dead_com_301",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2026-05-05T10:03:05",
+"session_date": "2026-04-10",
+"status": "Died in Committee"
+},
+{
+"action_code": "cref_cref_500",
+"chamber": "House",
+"committee_names": [
+"Committee on Health and Human Services"
+],
+"journal_page_number": "2141",
+"occurred_datetime": "2026-03-17T11:16:32",
+"session_date": "2026-03-17",
+"status": "Withdrawn from  Committee on Interstate Cooperation; Rereferred to"
+},
+{
+"action_code": "cref_cref_290",
+"chamber": "House",
+"committee_names": [
+"Committee on Interstate Cooperation"
+],
+"journal_page_number": "2130",
+"occurred_datetime": "2026-03-13T11:30:17",
+"session_date": "2026-03-13",
+"status": "Withdrawn from  Committee on Health and Human Services; Referred to"
+},
+{
+"action_code": "cref_cref_500",
+"chamber": "House",
+"committee_names": [
+"Committee on Health and Human Services"
+],
+"journal_page_number": "2073",
+"occurred_datetime": "2026-03-05T12:12:16",
+"session_date": "2026-03-05",
+"status": "Withdrawn from  Committee on Interstate Cooperation; Rereferred to"
+},
+{
+"action_code": "cref_cref_290",
+"chamber": "House",
+"committee_names": [
+"Committee on Interstate Cooperation"
+],
+"journal_page_number": "2062",
+"occurred_datetime": "2026-03-04T11:55:16",
+"session_date": "2026-03-04",
+"status": "Withdrawn from  Committee on Health and Human Services; Referred to"
+},
+{
+"action_code": "cref_cref_500",
+"chamber": "House",
+"committee_names": [
+"Committee on Health and Human Services"
+],
+"journal_page_number": "1973",
+"occurred_datetime": "2026-02-19T08:05:42",
+"session_date": "2026-02-19",
+"status": "Withdrawn from  Committee on Interstate Cooperation; Rereferred to"
+},
+{
+"action_code": "cref_cref_500",
+"chamber": "House",
+"committee_names": [
+"Committee on Interstate Cooperation"
+],
+"journal_page_number": "1752",
+"occurred_datetime": "2026-02-06T11:32:45",
+"session_date": "2026-02-06",
+"status": "Withdrawn from  Committee on Health and Human Services; Rereferred to"
+},
+{
+"action_code": "cref_cref_290",
+"chamber": "House",
+"committee_names": [
+"Committee on Health and Human Services"
+],
+"journal_page_number": "1655",
+"occurred_datetime": "2026-01-28T11:15:34",
+"session_date": "2026-01-28",
+"status": "Withdrawn from  Committee on Interstate Cooperation; Referred to"
+},
+{
+"action_code": "cref_cref_500",
+"chamber": "House",
+"committee_names": [
+"Committee on Interstate Cooperation"
+],
+"journal_page_number": "415",
+"occurred_datetime": "2025-03-10T12:43:17",
+"session_date": "2025-03-10",
+"status": "Withdrawn from  Committee on Health and Human Services; Rereferred to"
+},
+{
+"action_code": "cref_cref_500",
+"chamber": "House",
+"committee_names": [
+"Committee on Health and Human Services"
+],
+"journal_page_number": "356",
+"occurred_datetime": "2025-02-27T13:00:48",
+"session_date": "2025-02-27",
+"status": "Withdrawn from  Committee on Interstate Cooperation; Rereferred to"
+},
+{
+"action_code": "cref_cref_290",
+"chamber": "House",
+"committee_names": [
+"Committee on Interstate Cooperation"
+],
+"journal_page_number": "275",
+"occurred_datetime": "2025-02-18T12:15:26",
+"session_date": "2025-02-18",
+"status": "Withdrawn from  Committee on Health and Human Services; Referred to"
+},
+{
+"action_code": "ref_rbc_310",
+"chamber": "House",
+"committee_names": [
+"Committee on Health and Human Services"
+],
+"journal_page_number": "61",
+"occurred_datetime": "2025-01-16T10:00:28",
+"session_date": "2025-01-16",
+"status": "Referred to"
+},
+{
+"action_code": "intro_ibc_157",
+"chamber": "House",
+"journal_page_number": "24",
+"occurred_datetime": "2025-01-15T09:01:59",
+"session_date": "2025-01-15",
+"status": "Introduced"
+}
+],
+"LONGTITLE": "AN ACT concerning abortion; prohibiting abortion; creating the crimes of unlawful performance of an abortion and unlawful destruction of a fertilized embryo and establishing penalties therefor; restricting the use of fetal tissue; relating to exclusions from sales and use tax exemptions for certain abortion providers; amending K.S.A. 21-5301, 21-5302, 21-5303, 65-2837, 65-6731, 65-6732, 65-67a01, 65-67a02, 65-67a04, 65-67a07, 76-3308 and 79-32,195 and K.S.A. 2024 Supp. 60-1901, 60-1906, 65-2401, 79-32,182b, 79-32,261 and 79-3606 and repealing the existing sections; also repealing K.S.A. 38-2003, 65-4a02, 65-4a03, 65-4a04, 65-4a05, 65-4a06, 65-4a07, 65-4a08, 65-4a09, 65-4a10, 65-4a11, 65-4a12, 65-6702, 65-6703, 65-6704, 65-6705, 65-6707, 65-6709, 65-6710, 65-6711, 65-6712, 65-6714, 65-6715, 65-6721, 65-6722, 65-6724, 65-6725, 65-6726, 65-6741, 65-6743, 65-6744, 65-6745, 65-6746, 65-6747, 65-6748, 65-6749 and 65-67a09 and K.S.A. 2024 Supp. 65-445, 65-4a01, 65-6701, 65-6708, 65-6723 and 65-6742.",
+"NAME": "HB2010",
+"ORIGINAL_SPONSOR": [
+"Representative Fairchild",
+"Representative Poetter Parshall",
+"Representative Rhiley",
+"Representative Schwertfeger",
+"Representative Seiwert"
+],
+"RELATEDRS": "25rs0017",
+"SHORTTITLE": "Prohibiting abortion procedures and creating the crimes of unlawful performance of an abortion and unlawful destruction of a fertilized embryo.",
+"SPONSOR_NAMES": [
+"Representative Fairchild",
+"Representative Poetter Parshall",
+"Representative Rhiley",
+"Representative Schwertfeger",
+"Representative Seiwert"
+],
+"STATUS": "dead",
+"details": "https://www.kslegislature.gov/li/api/v13/rev-1/bill_status/HB2010"
+},
+{
+"BILLNO": "SB98",
+"EFFECTIVEDATE": "This act shall take effect and be in force from and after its publication in the statute book.",
+"HISTORY": [
+{
+"action_code": "gov_mg_150",
+"chamber": "Senate",
+"journal_page_number": "1300",
+"occurred_datetime": "2025-04-25T11:40:46",
+"session_date": "2025-04-11",
+"status": "Approved by Governor on Thursday, April 24, 2025"
+},
+{
+"action_code": "ee_enrb_149",
+"chamber": "Senate",
+"journal_page_number": "1302",
+"occurred_datetime": "2025-04-18T10:17:31",
+"session_date": "2025-04-11",
+"status": "Enrolled and presented to Governor on Friday, April 18, 2025"
+},
+{
+"action_code": "ccac_om_832",
+"chamber": "Senate",
+"journal_page_number": "1246",
+"occurred_datetime": "2025-04-11T16:26:23",
+"session_date": "2025-04-11",
+"status": "Conference Committee Report was adopted;  Yea: 26 Nay: 8"
+},
+{
+"action_code": "mot_susp_202",
+"chamber": "Senate",
+"journal_page_number": "1200",
+"occurred_datetime": "2025-04-11T16:17:08",
+"session_date": "2025-04-11",
+"status": "Motion to suspend Joint Rule 4 (k) to allow consideration adopted;"
+},
+{
+"action_code": "ccac_om_832",
+"chamber": "House",
+"journal_page_number": "1479",
+"occurred_datetime": "2025-04-11T16:07:45",
+"session_date": "2025-04-11",
+"status": "Conference Committee Report was adopted;  Yea: 85 Nay: 37"
+},
+{
+"action_code": "mot_susp_202",
+"chamber": "House",
+"journal_page_number": "1475",
+"occurred_datetime": "2025-04-11T15:28:21",
+"session_date": "2025-04-11",
+"status": "Motion to suspend Joint Rule 4 (k) to allow consideration adopted;"
+},
+{
+"action_code": "ccr_rel_100",
+"chamber": "House",
+"journal_page_number": "1479",
+"occurred_datetime": "2025-04-11T14:55:04",
+"session_date": "2025-04-11",
+"status": "Conference committee report now available"
+},
+{
+"action_code": "ccac_cc_378",
+"chamber": "Senate",
+"journal_page_number": "1299",
+"occurred_datetime": "2025-04-11T10:21:59",
+"session_date": "2025-04-11",
+"status": "Senator Alley,  Senator Owens, and  Senator Ware are appointed to replace  Senator Petersen,  Senator Kloos, and  Senator Corson on the Conference Committee"
+},
+{
+"action_code": "ccac_cc_378",
+"chamber": "House",
+"journal_page_number": "1383",
+"occurred_datetime": "2025-04-11T09:35:08",
+"session_date": "2025-04-11",
+"status": "Representative Tarwater,  Representative Turk, and  Representative Sawyer Clayton are appointed to replace  Representative Francis,  Representative Essex, and  Representative Helgerson on the Conference Committee"
+},
+{
+"action_code": "ccac_om_370",
+"chamber": "House",
+"journal_page_number": "485",
+"occurred_datetime": "2025-03-14T11:05:52",
+"session_date": "2025-03-14",
+"status": "Motion to accede adopted;  Representative Francis,  Representative Essex and  Representative Helgerson appointed as  conferees"
+},
+{
+"action_code": "cur_con_374",
+"chamber": "Senate",
+"conferee_names": [
+"Senator Petersen",
+"Senator Kloos",
+"Senator Corson"
+],
+"journal_page_number": "297",
+"occurred_datetime": "2025-03-13T15:09:51",
+"session_date": "2025-03-13",
+"status": "Nonconcurred with amendments; Conference Committee requested; appointed"
+},
+{
+"action_code": "fa_fabc_341",
+"chamber": "House",
+"journal_page_number": "452",
+"occurred_datetime": "2025-03-13T11:20:32",
+"session_date": "2025-03-13",
+"status": "Final Action - Passed as amended;  Yea: 105 Nay: 17"
+},
+{
+"action_code": "cow_jcow_191",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2025-03-12T12:10:50",
+"session_date": "2025-03-12",
+"status": "Committee of the Whole - Be passed as amended"
+},
+{
+"action_code": "cow_jcow_195",
+"chamber": "House",
+"journal_page_number": "445",
+"occurred_datetime": "2025-03-12T12:06:44",
+"session_date": "2025-03-12",
+"status": "Committee of the Whole - Committee Report be adopted"
+},
+{
+"action_code": "cow_jcow_695",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2025-03-12T12:06:11",
+"session_date": "2025-03-12",
+"status": "Committee of the Whole - Now working on"
+},
+{
+"action_code": "cr_rsc_282",
+"chamber": "House",
+"committee_names": [
+"Committee on Transportation"
+],
+"journal_page_number": "413",
+"occurred_datetime": "2025-03-07T13:10:53",
+"session_date": "2025-03-07",
+"status": "Committee Report recommending bill be passed as amended by"
+},
+{
+"action_code": "misc_he_200",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2025-02-26T11:45:22",
+"session_date": "2025-02-26",
+"status": "Hearing: Wednesday, March 5, 2025, 1:30 PM Room 582-N"
+},
+{
+"action_code": "ref_rbc_310",
+"chamber": "House",
+"committee_names": [
+"Committee on Transportation"
+],
+"journal_page_number": "301",
+"occurred_datetime": "2025-02-20T15:34:05",
+"session_date": "2025-02-20",
+"status": "Referred to"
+},
+{
+"action_code": "intro_iopbc_158",
+"chamber": "House",
+"journal_page_number": "295",
+"occurred_datetime": "2025-02-19T14:11:16",
+"session_date": "2025-02-19",
+"status": "Received and Introduced"
+},
+{
+"action_code": "fa_fabc_340",
+"chamber": "Senate",
+"journal_page_number": "196",
+"occurred_datetime": "2025-02-19T11:51:24",
+"session_date": "2025-02-19",
+"status": "Final Action - Passed;   Yea: 39 Nay: 1"
+},
+{
+"action_code": "cow_jcow_180",
+"chamber": "Senate",
+"journal_page_number": "159",
+"occurred_datetime": "2025-02-18T12:57:34",
+"session_date": "2025-02-18",
+"status": "Committee of the Whole - Be passed"
+},
+{
+"action_code": "cow_jcow_695",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-02-18T12:56:48",
+"session_date": "2025-02-18",
+"status": "Committee of the Whole - Now working on"
+},
+{
+"action_code": "cr_rsc_281",
+"chamber": "Senate",
+"committee_names": [
+"Committee on Transportation"
+],
+"journal_page_number": "140",
+"occurred_datetime": "2025-02-13T14:54:29",
+"session_date": "2025-02-13",
+"status": "Committee Report recommending bill be passed by"
+},
+{
+"action_code": "misc_he_200",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-02-06T10:12:21",
+"session_date": "2025-02-06",
+"status": "Hearing: Wednesday, February 12, 2025, 8:30 AM Room 546-S"
+},
+{
+"action_code": "ref_rbc_310",
+"chamber": "Senate",
+"committee_names": [
+"Committee on Transportation"
+],
+"journal_page_number": "87",
+"occurred_datetime": "2025-01-30T08:10:20",
+"session_date": "2025-01-30",
+"status": "Referred to"
+},
+{
+"action_code": "intro_ibc_157",
+"chamber": "Senate",
+"journal_page_number": "74",
+"occurred_datetime": "2025-01-29T17:39:41",
+"session_date": "2025-01-29",
+"status": "Introduced"
+}
+],
+"LONGTITLE": "AN ACT concerning data centers; relating to economic development; providing a sales tax exemption for the construction or remodeling of a qualified data center in Kansas, the purchase of data center equipment, eligible data center costs and certain labor costs to qualified firms that commit to a minimum investment of $250,000,000 and meet new Kansas jobs and other requirements; prohibiting public utilities from authorizing discounted economic development electric rates for customers that construct new or expanded facilities that are data centers; requiring qualified data centers to be reviewed and approved by the Kansas intelligence fusion center prior to awarding public financial assistance or benefits; amending K.S.A. 2024 Supp. 66-101j and 79-3606 and repealing the existing sections.",
+"NAME": "SB98",
+"ORIGINAL_SPONSOR": [],
+"RELATEDRS": "25rs0575",
+"SHORTTITLE": "Providing a sales tax exemption for the construction or remodeling of a qualified data center in Kansas and the purchase of data center equipment, eligible data center costs and certain labor costs to qualified firms that commit to a minimum investment of at least $250,000,000 and meet new Kansas jobs and other requirements.",
+"SPONSOR_NAMES": [],
+"STATUS": "enacted",
+"details": "https://www.kslegislature.gov/li/api/v13/rev-1/bill_status/SB98"
+},
+{
+"BILLNO": "HB2004",
+"EFFECTIVEDATE": "This act shall take effect and be in force from and after its publication in the statute book.",
+"HISTORY": [
+{
+"action_code": "gov_avm_885",
+"chamber": "Senate",
+"journal_page_number": "2591",
+"occurred_datetime": "2026-04-09T17:37:39",
+"session_date": "2026-04-09",
+"status": "Motion to override veto prevailed;  Yea: 29 Nay: 10"
+},
+{
+"action_code": "gov_avm_885",
+"chamber": "House",
+"journal_page_number": "3194",
+"occurred_datetime": "2026-04-09T14:36:15",
+"session_date": "2026-04-09",
+"status": "Motion to override veto prevailed;  Yea: 85 Nay: 38"
+},
+{
+"action_code": "gov_mg_154",
+"chamber": "House",
+"journal_page_number": "3131",
+"occurred_datetime": "2026-04-08T17:08:03",
+"session_date": "2026-04-09",
+"status": "Vetoed by Governor; Returned to House on Wednesday, April 8, 2026"
+},
+{
+"action_code": "ee_enrb_149",
+"chamber": "House",
+"journal_page_number": "3208",
+"occurred_datetime": "2026-03-30T17:28:48",
+"session_date": "2026-04-09",
+"status": "Enrolled and presented to Governor on Monday, March 30, 2026"
+},
+{
+"action_code": "ccac_om_832",
+"chamber": "House",
+"journal_page_number": "2508",
+"occurred_datetime": "2026-03-26T22:18:32",
+"session_date": "2026-03-26",
+"status": "Conference Committee Report was adopted;  Yea: 84 Nay: 37"
+},
+{
+"action_code": "ccac_om_832",
+"chamber": "Senate",
+"journal_page_number": "1916",
+"occurred_datetime": "2026-03-26T15:28:12",
+"session_date": "2026-03-26",
+"status": "Conference Committee Report was adopted;  Yea: 28 Nay: 11"
+},
+{
+"action_code": "ccr_rel_100",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2026-03-26T13:46:50",
+"session_date": "2026-03-26",
+"status": "Conference committee report now available"
+},
+{
+"action_code": "ccac_ccr_375",
+"chamber": "House",
+"journal_page_number": "2216",
+"occurred_datetime": "2026-03-23T15:36:41",
+"session_date": "2026-03-23",
+"status": "Conference Committee Report agree to disagree adopted;  Representative Awerkamp,  Representative Helwig and  Representative Wikle appointed as second conferees"
+},
+{
+"action_code": "ccac_ccr_375",
+"chamber": "Senate",
+"journal_page_number": "1686",
+"occurred_datetime": "2026-03-17T15:28:36",
+"session_date": "2026-03-17",
+"status": "Conference Committee Report agree to disagree adopted;  Senator Erickson,  Senator Murphy and  Senator Holscher appointed as second conferees"
+},
+{
+"action_code": "ccr_rel_100",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2026-03-17T15:14:48",
+"session_date": "2026-03-17",
+"status": "Conference committee report now available"
+},
+{
+"action_code": "ccac_om_370",
+"chamber": "Senate",
+"journal_page_number": "1504",
+"occurred_datetime": "2026-02-18T17:53:38",
+"session_date": "2026-02-18",
+"status": "Motion to accede adopted;  Senator Erickson,  Senator Murphy and  Senator Holscher appointed as  conferees"
+},
+{
+"action_code": "cur_con_374",
+"chamber": "House",
+"conferee_names": [
+"Representative Awerkamp",
+"Representative Helwig",
+"Representative Ousley"
+],
+"journal_page_number": "1963",
+"occurred_datetime": "2026-02-18T14:40:46",
+"session_date": "2026-02-18",
+"status": "Nonconcurred with amendments; Conference Committee requested; appointed"
+},
+{
+"action_code": "efa_fabc_925",
+"chamber": "Senate",
+"journal_page_number": "1465",
+"occurred_datetime": "2026-02-16T15:10:13",
+"session_date": "2026-02-16",
+"status": "Emergency Final Action - Substitute passed;   Yea: 28 Nay: 9"
+},
+{
+"action_code": "cow_jcow_196",
+"chamber": "Senate",
+"journal_page_number": "1465",
+"occurred_datetime": "2026-02-16T14:56:41",
+"session_date": "2026-02-16",
+"status": "Committee of the Whole - Substitute bill be passed"
+},
+{
+"action_code": "cow_jcow_704",
+"chamber": "Senate",
+"journal_page_number": "1465",
+"occurred_datetime": "2026-02-16T14:48:01",
+"session_date": "2026-02-16",
+"status": "Committee of the Whole - Committee Report be adopted recommending substitute bill be passed"
+},
+{
+"action_code": "cow_jcow_695",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2026-02-16T14:47:09",
+"session_date": "2026-02-16",
+"status": "Committee of the Whole - Now working on"
+},
+{
+"action_code": "cr_rsc_292",
+"chamber": "Senate",
+"committee_names": [
+"Committee on Government Efficiency"
+],
+"journal_page_number": "1429",
+"occurred_datetime": "2026-02-10T15:18:11",
+"session_date": "2026-02-10",
+"status": "Committee Report recommending substitute bill be passed by"
+},
+{
+"action_code": "cref_cref_290",
+"chamber": "Senate",
+"committee_names": [
+"Committee on Government Efficiency"
+],
+"journal_page_number": "1396",
+"occurred_datetime": "2026-02-03T14:30:59",
+"session_date": "2026-02-03",
+"status": "Withdrawn from  Committee on Assessment and Taxation; Referred to"
+},
+{
+"action_code": "cref_cref_316",
+"chamber": "Senate",
+"committee_names": [
+"Committee on Assessment and Taxation"
+],
+"journal_page_number": "1315",
+"occurred_datetime": "2026-01-12T10:29:22",
+"session_date": "2026-01-12",
+"status": "Withdrawn from Calendar, Rereferred to"
+},
+{
+"action_code": "cow_jcow_201",
+"chamber": "Senate",
+"journal_page_number": "400",
+"occurred_datetime": "2025-03-20T19:03:05",
+"session_date": "2025-03-20",
+"status": "Committee of the Whole - Passed over and retain a place on the calendar"
+},
+{
+"action_code": "cow_jcow_695",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-03-20T19:02:42",
+"session_date": "2025-03-20",
+"status": "Committee of the Whole - Now working on"
+},
+{
+"action_code": "cow_jcow_695",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-03-20T17:03:48",
+"session_date": "2025-03-20",
+"status": "Committee of the Whole - Now working on"
+},
+{
+"action_code": "cr_rsc_282",
+"chamber": "Senate",
+"committee_names": [
+"Committee on Assessment and Taxation"
+],
+"journal_page_number": "359",
+"occurred_datetime": "2025-03-19T10:55:35",
+"session_date": "2025-03-19",
+"status": "Committee Report recommending bill be passed as amended by"
+},
+{
+"action_code": "misc_he_200",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-02-05T15:39:05",
+"session_date": "2025-02-05",
+"status": "Hearing: Tuesday, February 11, 2025, 9:30 AM Room 548-S"
+},
+{
+"action_code": "ref_rbc_310",
+"chamber": "Senate",
+"committee_names": [
+"Committee on Assessment and Taxation"
+],
+"journal_page_number": "102",
+"occurred_datetime": "2025-02-04T08:20:46",
+"session_date": "2025-02-04",
+"status": "Referred to"
+},
+{
+"action_code": "intro_iopbc_158",
+"chamber": "Senate",
+"journal_page_number": "97",
+"occurred_datetime": "2025-02-03T14:44:37",
+"session_date": "2025-02-03",
+"status": "Received and Introduced"
+},
+{
+"action_code": "fa_fabc_340",
+"chamber": "House",
+"journal_page_number": "154",
+"occurred_datetime": "2025-01-31T11:11:10",
+"session_date": "2025-01-31",
+"status": "Final Action - Passed;   Yea: 116 Nay: 1"
+},
+{
+"action_code": "cr_rsc_283",
+"chamber": "House",
+"committee_names": [
+"Committee on Taxation"
+],
+"journal_page_number": "130",
+"occurred_datetime": "2025-01-28T11:25:52",
+"session_date": "2025-01-28",
+"status": "Committee Report recommending bill be passed and placed on Consent Calendar by"
+},
+{
+"action_code": "misc_he_200",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2025-01-15T14:06:54",
+"session_date": "2025-01-15",
+"status": "Hearing: Tuesday, January 21, 2025, 3:30 PM Room 346-S"
+},
+{
+"action_code": "cref_cref_290",
+"chamber": "House",
+"committee_names": [
+"Committee on Taxation"
+],
+"journal_page_number": "25",
+"occurred_datetime": "2025-01-15T09:02:37",
+"session_date": "2025-01-15",
+"status": "Withdrawn from  Committee on Transportation; Referred to"
+},
+{
+"action_code": "ref_rbc_310",
+"chamber": "House",
+"committee_names": [
+"Committee on Transportation"
+],
+"journal_page_number": "20",
+"occurred_datetime": "2025-01-13T15:47:56",
+"session_date": "2025-01-13",
+"status": "Referred to"
+},
+{
+"action_code": "intro_ibc_157",
+"chamber": "House",
+"journal_page_number": "18",
+"occurred_datetime": "2025-01-13T15:07:29",
+"session_date": "2025-01-13",
+"status": "Introduced"
+},
+{
+"action_code": "intro_ibc_156",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2025-01-10T11:42:16",
+"session_date": "2025-01-13",
+"status": "Prefiled for Introduction on Friday, January 10, 2025"
+}
+],
+"LONGTITLE": "AN ACT concerning public assistance; requiring the secretary for children and families and the office of inspector general to exchange information and documents related to cash assistance, childcare assistance and food assistance fraud investigations; requiring the secretary for children and families and the secretary of health and environment to execute a memorandum of understanding or other written data-sharing instrument upon written request of the United States department of agriculture or the United States department of health and human services; requiring such secretaries to comply with written data requests from such federal agencies made pursuant to such memorandum of understanding or written data-sharing instrument; amending K.S.A. 39-760 and repealing the existing section.",
+"NAME": "HB2004",
+"ORIGINAL_SPONSOR": [
+"Representative Francis"
+],
+"RELATEDRS": "26rs3490",
+"SHORTTITLE": "Requiring the secretary for children and families and the office of inspector general to exchange information and documents related to cash assistance, childcare assistance and food assistance fraud investigations and requiring the secretary for children and families and the secretary of health and environment to execute a memorandum of understanding or other written data-sharing instrument upon written request of the United States department of agriculture or the United States department of health and human services and comply with data requests from such federal agencies.",
+"SPONSOR_NAMES": [
+"Committee on Government Efficiency"
+],
+"STATUS": "introduced",
+"details": "https://www.kslegislature.gov/li/api/v13/rev-1/bill_status/HB2004"
+},
+{
+"BILLNO": "HB2018",
+"EFFECTIVEDATE": "This act shall take effect and be in force from and after its publication in the statute book.",
+"HISTORY": [
+{
+"action_code": "gov_mg_151",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2026-04-13T15:06:17",
+"session_date": "2026-04-10",
+"status": "Will become law without Governor's signature"
+},
+{
+"action_code": "ee_enrb_149",
+"chamber": "House",
+"journal_page_number": "3208",
+"occurred_datetime": "2026-04-03T10:11:22",
+"session_date": "2026-04-09",
+"status": "Enrolled and presented to Governor on Friday, April 3, 2026"
+},
+{
+"action_code": "cur_con_335",
+"chamber": "House",
+"journal_page_number": "2512",
+"occurred_datetime": "2026-03-26T23:40:20",
+"session_date": "2026-03-26",
+"status": "Concurred with amendments in conference;  Yea: 106 Nay: 14"
+},
+{
+"action_code": "ccac_om_370",
+"chamber": "Senate",
+"journal_page_number": "1778",
+"occurred_datetime": "2026-03-24T10:41:11",
+"session_date": "2026-03-24",
+"status": "Motion to accede adopted;  Senator Thompson,  Senator Blew and  Senator Faust Goudeau appointed as  conferees"
+},
+{
+"action_code": "cur_con_374",
+"chamber": "House",
+"conferee_names": [
+"Representative Kessler",
+"Representative Schmoe",
+"Representative Meyer"
+],
+"journal_page_number": "2219",
+"occurred_datetime": "2026-03-23T15:18:44",
+"session_date": "2026-03-23",
+"status": "Nonconcurred with amendments; Conference Committee requested; appointed"
+},
+{
+"action_code": "fa_fabc_920",
+"chamber": "Senate",
+"journal_page_number": "1731",
+"occurred_datetime": "2026-03-19T12:50:00",
+"session_date": "2026-03-19",
+"status": "Final Action - Substitute passed;   Yea: 34 Nay: 6"
+},
+{
+"action_code": "cow_jcow_196",
+"chamber": "Senate",
+"journal_page_number": "1708",
+"occurred_datetime": "2026-03-18T17:14:20",
+"session_date": "2026-03-18",
+"status": "Committee of the Whole - Substitute bill be passed"
+},
+{
+"action_code": "cow_jcow_704",
+"chamber": "Senate",
+"journal_page_number": "1708",
+"occurred_datetime": "2026-03-18T17:10:08",
+"session_date": "2026-03-18",
+"status": "Committee of the Whole - Committee Report be adopted recommending substitute bill be passed"
+},
+{
+"action_code": "cow_jcow_695",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2026-03-18T17:09:53",
+"session_date": "2026-03-18",
+"status": "Committee of the Whole - Now working on"
+},
+{
+"action_code": "cr_rsc_292",
+"chamber": "Senate",
+"committee_names": [
+"Committee on Federal and State Affairs"
+],
+"journal_page_number": "1694",
+"occurred_datetime": "2026-03-17T16:38:32",
+"session_date": "2026-03-17",
+"status": "Committee Report recommending substitute bill be passed by"
+},
+{
+"action_code": "ref_rbc_310",
+"chamber": "Senate",
+"committee_names": [
+"Committee on Federal and State Affairs"
+],
+"journal_page_number": "157",
+"occurred_datetime": "2025-02-18T07:21:21",
+"session_date": "2025-02-18",
+"status": "Referred to"
+},
+{
+"action_code": "intro_iopbc_158",
+"chamber": "Senate",
+"journal_page_number": "145",
+"occurred_datetime": "2025-02-17T15:09:52",
+"session_date": "2025-02-17",
+"status": "Received and Introduced"
+},
+{
+"action_code": "ee_eng_225",
+"chamber": "House",
+"journal_page_number": "258",
+"occurred_datetime": "2025-02-17T10:10:09",
+"session_date": "2025-02-17",
+"status": "Engrossed on Friday, February 14, 2025"
+},
+{
+"action_code": "efa_fabc_343",
+"chamber": "House",
+"journal_page_number": "244",
+"occurred_datetime": "2025-02-14T12:09:55",
+"session_date": "2025-02-14",
+"status": "Emergency Final Action - Passed as amended;  Yea: 107 Nay: 12"
+},
+{
+"action_code": "fa_om_912",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2025-02-14T12:08:41",
+"session_date": "2025-02-14",
+"status": "Motion to advance to Emergency Final Action adopted;"
+},
+{
+"action_code": "cow_jcow_191",
+"chamber": "House",
+"journal_page_number": "244",
+"occurred_datetime": "2025-02-14T11:22:14",
+"session_date": "2025-02-14",
+"status": "Committee of the Whole - Be passed as amended"
+},
+{
+"action_code": "cow_jcow_195",
+"chamber": "House",
+"journal_page_number": "244",
+"occurred_datetime": "2025-02-14T11:18:09",
+"session_date": "2025-02-14",
+"status": "Committee of the Whole - Committee Report be adopted"
+},
+{
+"action_code": "cow_jcow_695",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2025-02-14T11:17:52",
+"session_date": "2025-02-14",
+"status": "Committee of the Whole - Now working on"
+},
+{
+"action_code": "cr_rsc_282",
+"chamber": "House",
+"committee_names": [
+"Committee on Elections"
+],
+"journal_page_number": "196",
+"occurred_datetime": "2025-02-06T11:36:45",
+"session_date": "2025-02-06",
+"status": "Committee Report recommending bill be passed as amended by"
+},
+{
+"action_code": "misc_he_200",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2025-01-22T10:36:15",
+"session_date": "2025-01-22",
+"status": "Hearing: Tuesday, January 28, 2025, 3:30 PM Room 218-N"
+},
+{
+"action_code": "ref_rbc_310",
+"chamber": "House",
+"committee_names": [
+"Committee on Elections"
+],
+"journal_page_number": "92",
+"occurred_datetime": "2025-01-17T10:02:09",
+"session_date": "2025-01-17",
+"status": "Referred to"
+},
+{
+"action_code": "intro_ibc_157",
+"chamber": "House",
+"journal_page_number": "52",
+"occurred_datetime": "2025-01-16T11:04:20",
+"session_date": "2025-01-16",
+"status": "Introduced"
+}
+],
+"LONGTITLE": "AN ACT concerning crimes, punishment and criminal procedure; creating the crime of interference with the conduct of a religious assembly and providing criminal penalties therefor; providing for a civil cause of action for damages arising from such offense; amending K.S.A. 21-6205 and K.S.A. 2025 Supp. 75-702 and repealing the existing sections.",
+"NAME": "HB2018",
+"ORIGINAL_SPONSOR": [
+"Committee on Elections"
+],
+"RELATEDRS": "26rs4322",
+"SHORTTITLE": "Senate Substitute for HB 2018 by Committee on Federal and State Affairs - Creating the crime of interference with the conduct of a religious assembly, providing criminal penalties therefor and providing for a civil cause of action for damages.",
+"SPONSOR_NAMES": [
+"Committee on Federal and State Affairs"
+],
+"STATUS": "enacted",
+"details": "https://www.kslegislature.gov/li/api/v13/rev-1/bill_status/HB2018"
+},
+{
+"BILLNO": "HB2513",
+"EFFECTIVEDATE": "This act shall take effect and be in force from and after its publication in the Kansas register.",
+"HISTORY": [
+{
+"action_code": "misc_bs_100",
+"chamber": "Senate",
+"journal_page_number": "2608",
+"occurred_datetime": "2026-04-10T18:03:43",
+"session_date": "2026-04-10",
+"status": "Motion to override line item veto prevailed; Line item veto 26(a) 53(b) 54(w) 54(u) 78(dd) 81(h) 88(k) 96(d) 153 155 overridden  Yea: 28 Nay: 11"
+},
+{
+"action_code": "misc_bs_100",
+"chamber": "Senate",
+"journal_page_number": "2608",
+"occurred_datetime": "2026-04-10T17:22:37",
+"session_date": "2026-04-10",
+"status": "Motion to override line item veto prevailed; Line item veto 37(a) 74(q) overridden  Yea: 31 Nay: 8"
+},
+{
+"action_code": "misc_bs_100",
+"chamber": "Senate",
+"journal_page_number": "2608",
+"occurred_datetime": "2026-04-10T17:20:18",
+"session_date": "2026-04-10",
+"status": "Motion to override line item veto failed; Line item veto 54(y)   Yea: 25 Nay: 14"
+},
+{
+"action_code": "misc_bs_100",
+"chamber": "Senate",
+"journal_page_number": "2607",
+"occurred_datetime": "2026-04-10T17:06:25",
+"session_date": "2026-04-10",
+"status": "Motion to override line item veto failed; Line item veto 15(b), 15(c)  Yea: 10 Nay: 28"
+},
+{
+"action_code": "misc_bs_100",
+"chamber": "Senate",
+"journal_page_number": "2607",
+"occurred_datetime": "2026-04-10T16:59:02",
+"session_date": "2026-04-10",
+"status": "Motion to override line item veto prevailed; Line item veto 88(m) overridden  Yea: 27 Nay: 12"
+},
+{
+"action_code": "misc_bs_100",
+"chamber": "Senate",
+"journal_page_number": "2607",
+"occurred_datetime": "2026-04-10T16:45:56",
+"session_date": "2026-04-10",
+"status": "Motion to override line item veto failed; Line item veto 87(g), portion 88(a) 88(l)  Yea: 23 Nay: 16"
+},
+{
+"action_code": "misc_bs_100",
+"chamber": "Senate",
+"journal_page_number": "2606",
+"occurred_datetime": "2026-04-10T16:36:57",
+"session_date": "2026-04-10",
+"status": "Motion to override line item veto failed; Line item veto 87(f), portion 88(a)  Yea: 21 Nay: 18"
+},
+{
+"action_code": "gov_avm_887",
+"chamber": "House",
+"journal_page_number": "3223",
+"occurred_datetime": "2026-04-10T13:39:33",
+"session_date": "2026-04-10",
+"status": "Motion to override line item veto prevailed; Line item veto 96(d) overridden;  Yea: 88 Nay: 35"
+},
+{
+"action_code": "gov_avm_887",
+"chamber": "House",
+"journal_page_number": "3222",
+"occurred_datetime": "2026-04-10T13:12:20",
+"session_date": "2026-04-10",
+"status": "Motion to override line item veto prevailed; Line item veto 87(f), 87(g),88(a), 88(l) overridden;  Yea: 84 Nay: 39"
+},
+{
+"action_code": "gov_avm_887",
+"chamber": "House",
+"journal_page_number": "3221",
+"occurred_datetime": "2026-04-10T12:50:38",
+"session_date": "2026-04-10",
+"status": "Motion to override line item veto prevailed; Line item veto 153, 155 overridden;  Yea: 88 Nay: 35"
+},
+{
+"action_code": "gov_avm_887",
+"chamber": "House",
+"journal_page_number": "3221",
+"occurred_datetime": "2026-04-10T12:43:17",
+"session_date": "2026-04-10",
+"status": "Motion to override line item veto prevailed; Line item veto 81(h) overridden;  Yea: 88 Nay: 35"
+},
+{
+"action_code": "gov_avm_887",
+"chamber": "House",
+"journal_page_number": "3220",
+"occurred_datetime": "2026-04-10T12:40:18",
+"session_date": "2026-04-10",
+"status": "Motion to override line item veto prevailed; Line item veto 78(dd) overridden;  Yea: 88 Nay: 35"
+},
+{
+"action_code": "gov_avm_887",
+"chamber": "House",
+"journal_page_number": "3219",
+"occurred_datetime": "2026-04-10T12:38:11",
+"session_date": "2026-04-10",
+"status": "Motion to override line item veto prevailed; Line item veto 74(q) overridden;  Yea: 87 Nay: 36"
+},
+{
+"action_code": "gov_avm_887",
+"chamber": "House",
+"journal_page_number": "3218",
+"occurred_datetime": "2026-04-10T12:34:31",
+"session_date": "2026-04-10",
+"status": "Motion to override line item veto prevailed; Line item veto 72(l), 74(p) overridden;  Yea: 84 Nay: 39"
+},
+{
+"action_code": "gov_avm_887",
+"chamber": "House",
+"journal_page_number": "3217",
+"occurred_datetime": "2026-04-10T12:28:33",
+"session_date": "2026-04-10",
+"status": "Motion to override line item veto prevailed; Line item veto 37(a) overridden;  Yea: 87 Nay: 36"
+},
+{
+"action_code": "gov_avm_887",
+"chamber": "House",
+"journal_page_number": "3217",
+"occurred_datetime": "2026-04-10T12:25:55",
+"session_date": "2026-04-10",
+"status": "Motion to override line item veto prevailed; Line item veto 15(b), 15(c) overridden;  Yea: 87 Nay: 36"
+},
+{
+"action_code": "gov_avm_887",
+"chamber": "House",
+"journal_page_number": "3216",
+"occurred_datetime": "2026-04-10T12:11:07",
+"session_date": "2026-04-10",
+"status": "Motion to override line item veto prevailed; Line item veto 54(u), 54(y) overridden;  Yea: 88 Nay: 35"
+},
+{
+"action_code": "gov_avm_349",
+"chamber": "House",
+"journal_page_number": "3215",
+"occurred_datetime": "2026-04-10T12:09:05",
+"session_date": "2026-04-10",
+"status": "Motion to override line item veto failed; Line item veto 37(e) sustained;  Yea: 12 Nay: 111"
+},
+{
+"action_code": "gov_avm_887",
+"chamber": "House",
+"journal_page_number": "3214",
+"occurred_datetime": "2026-04-10T11:54:17",
+"session_date": "2026-04-10",
+"status": "Motion to override line item veto prevailed; Line item veto 26(a), 53(b), 54(w) overridden;  Yea: 84 Nay: 39"
+},
+{
+"action_code": "gov_avm_887",
+"chamber": "House",
+"journal_page_number": "3213",
+"occurred_datetime": "2026-04-10T11:01:42",
+"session_date": "2026-04-10",
+"status": "Motion to override line item veto prevailed; Line item veto 88(k), 88(m) overridden;  Yea: 87 Nay: 36"
+},
+{
+"action_code": "gov_mg_378",
+"chamber": "House",
+"journal_page_number": "3134",
+"occurred_datetime": "2026-04-08T17:24:48",
+"session_date": "2026-04-09",
+"status": "Approved by Governor except line item veto of Secs. 15(b) and (c); 26(a) portions; 30(a) portions; 37(a); 37(e); 38(d); 47; 53(b); 54(w); 54(s); 54(t); 54(u); 54(y); 60(c),61(i); 64(r); 65(s); 72(l); 74(p); 74(o); 81(g); 74(q); 77(b); 78(a) portions; 78(dd); 81(h); 87(f); 87(g); 88(l) 88(a) portions; 88(l); 88(a) portions; 88(k); 88(m); 96(d); 140(a) portions; 140(k); 153; 155; 163(a); 181(a). on Wednesday, April 8, 2026"
+},
+{
+"action_code": "ee_eng_225",
+"chamber": "House",
+"journal_page_number": "3207",
+"occurred_datetime": "2026-03-31T10:34:01",
+"session_date": "2026-04-09",
+"status": "Engrossed on Saturday, March 28, 2026"
+},
+{
+"action_code": "ee_enrb_149",
+"chamber": "House",
+"journal_page_number": "3208",
+"occurred_datetime": "2026-03-30T16:59:21",
+"session_date": "2026-04-09",
+"status": "Enrolled and presented to Governor on Monday, March 30, 2026"
+},
+{
+"action_code": "ccac_om_832",
+"chamber": "House",
+"journal_page_number": "2513",
+"occurred_datetime": "2026-03-27T00:17:25",
+"session_date": "2026-03-26",
+"status": "Conference Committee Report was adopted;  Yea: 67 Nay: 53"
+},
+{
+"action_code": "ccac_om_832",
+"chamber": "Senate",
+"journal_page_number": "2327",
+"occurred_datetime": "2026-03-26T22:15:13",
+"session_date": "2026-03-26",
+"status": "Conference Committee Report was adopted;  Yea: 23 Nay: 16"
+},
+{
+"action_code": "ccr_rel_100",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2026-03-26T15:13:10",
+"session_date": "2026-03-26",
+"status": "Conference committee report now available"
+},
+{
+"action_code": "ccac_ccr_375",
+"chamber": "House",
+"journal_page_number": "2224",
+"occurred_datetime": "2026-03-23T17:42:00",
+"session_date": "2026-03-23",
+"status": "Conference Committee Report agree to disagree adopted;  Representative Waymaster,  Representative Williams, K. and  Representative Ballard appointed as second conferees"
+},
+{
+"action_code": "ccac_ccr_375",
+"chamber": "Senate",
+"journal_page_number": "1771",
+"occurred_datetime": "2026-03-23T14:25:55",
+"session_date": "2026-03-23",
+"status": "Conference Committee Report agree to disagree adopted;  Senator Billinger,  Senator Kloos and  Senator Pettey appointed as second conferees"
+},
+{
+"action_code": "ccr_rel_100",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2026-03-23T13:00:27",
+"session_date": "2026-03-23",
+"status": "Conference committee report now available"
+},
+{
+"action_code": "ccac_om_370",
+"chamber": "Senate",
+"journal_page_number": "1646",
+"occurred_datetime": "2026-03-12T14:48:34",
+"session_date": "2026-03-12",
+"status": "Motion to accede adopted;  Senator Billinger,  Senator Kloos and  Senator Pettey appointed as  conferees"
+},
+{
+"action_code": "cur_con_374",
+"chamber": "House",
+"conferee_names": [
+"Representative Waymaster",
+"Representative Williams, K.",
+"Representative Ballard"
+],
+"journal_page_number": "2120",
+"occurred_datetime": "2026-03-12T11:15:41",
+"session_date": "2026-03-12",
+"status": "Nonconcurred with amendments; Conference Committee requested; appointed"
+},
+{
+"action_code": "efa_fabc_343",
+"chamber": "Senate",
+"journal_page_number": "1633",
+"occurred_datetime": "2026-03-10T18:03:26",
+"session_date": "2026-03-10",
+"status": "Emergency Final Action - Passed as amended;  Yea: 39 Nay: 1"
+},
+{
+"action_code": "cow_jcow_191",
+"chamber": "Senate",
+"journal_page_number": "1623",
+"occurred_datetime": "2026-03-10T15:24:09",
+"session_date": "2026-03-10",
+"status": "Committee of the Whole - Be passed as amended"
+},
+{
+"action_code": "cow_jcow_195",
+"chamber": "Senate",
+"journal_page_number": "1623",
+"occurred_datetime": "2026-03-10T15:22:26",
+"session_date": "2026-03-10",
+"status": "Committee of the Whole - Committee Report be adopted"
+},
+{
+"action_code": "cow_jcow_695",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2026-03-10T15:21:06",
+"session_date": "2026-03-10",
+"status": "Committee of the Whole - Now working on"
+},
+{
+"action_code": "cr_rsc_282",
+"chamber": "Senate",
+"committee_names": [
+"Committee on Ways and Means"
+],
+"journal_page_number": "",
+"occurred_datetime": "2026-03-09T15:09:34",
+"session_date": "2026-03-09",
+"status": "Committee Report recommending bill be passed as amended by"
+},
+{
+"action_code": "ref_rbc_310",
+"chamber": "Senate",
+"committee_names": [
+"Committee on Ways and Means"
+],
+"journal_page_number": "1595",
+"occurred_datetime": "2026-03-05T08:14:55",
+"session_date": "2026-03-05",
+"status": "Referred to"
+},
+{
+"action_code": "intro_iopbc_158",
+"chamber": "Senate",
+"journal_page_number": "1571",
+"occurred_datetime": "2026-03-04T14:52:35",
+"session_date": "2026-03-04",
+"status": "Received and Introduced"
+},
+{
+"action_code": "fa_fabc_340",
+"chamber": "House",
+"journal_page_number": "2063",
+"occurred_datetime": "2026-03-04T11:24:31",
+"session_date": "2026-03-04",
+"status": "Final Action - Passed;   Yea: 118 Nay: 1"
+},
+{
+"action_code": "cow_jcow_180",
+"chamber": "House",
+"journal_page_number": "2049",
+"occurred_datetime": "2026-03-03T11:59:12",
+"session_date": "2026-03-03",
+"status": "Committee of the Whole - Be passed"
+},
+{
+"action_code": "cow_jcow_695",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2026-03-03T11:57:36",
+"session_date": "2026-03-03",
+"status": "Committee of the Whole - Now working on"
+},
+{
+"action_code": "cr_rsc_281",
+"chamber": "House",
+"committee_names": [
+"Committee on Appropriations"
+],
+"journal_page_number": "2036",
+"occurred_datetime": "2026-02-26T12:37:15",
+"session_date": "2026-02-26",
+"status": "Committee Report recommending bill be passed by"
+},
+{
+"action_code": "misc_he_200",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2026-01-28T11:36:30",
+"session_date": "2026-01-28",
+"status": "Hearing: Tuesday, February 3, 2026, 9:00 AM Room 112-N"
+},
+{
+"action_code": "ref_rbc_310",
+"chamber": "House",
+"committee_names": [
+"Committee on Appropriations"
+],
+"journal_page_number": "1639",
+"occurred_datetime": "2026-01-23T12:48:18",
+"session_date": "2026-01-23",
+"status": "Referred to"
+},
+{
+"action_code": "intro_ibc_157",
+"chamber": "House",
+"journal_page_number": "1632",
+"occurred_datetime": "2026-01-22T11:04:16",
+"session_date": "2026-01-22",
+"status": "Introduced"
+}
+],
+"LONGTITLE": "AN ACT concerning making and concerning appropriations for the fiscal years ending June 30, 2026, June 30, 2027, June 30, 2028, June 30, 2029, and June 30, 2030, for state agencies; authorizing certain transfers, capital improvement projects, assessments and fees; authorizing certain transfers; imposing certain restrictions and limitations; directing or authorizing certain disbursements, procedures and acts incidental to the foregoing; amending K.S.A. 2025 Supp. 2-223, 12-1775a, 12-5256, 74-50,107, 74-8711, 74-99b34, 75-6707, 76-775, 76-7,107, 79-2989, 79-3425i and 82a-955 and repealing the existing sections.",
+"NAME": "HB2513",
+"ORIGINAL_SPONSOR": [
+"Joint Committee on Special Claims Against the State"
+],
+"RELATEDRS": "26rs2866",
+"SHORTTITLE": "Making and concerning supplemental appropriations for fiscal year 2026 and appropriations for fiscal years 2027, 2028, 2029 and 2030 for various state agencies, authorizing certain capital improvement projects and fees, authorizing certain transfers.",
+"SPONSOR_NAMES": [
+"Joint Committee on Special Claims Against the State"
+],
+"STATUS": "enacted",
+"details": "https://www.kslegislature.gov/li/api/v13/rev-1/bill_status/HB2513"
+},
+{
+"BILLNO": "HB2005",
+"EFFECTIVEDATE": "This act shall take effect and be in force from and after its publication in the statute book.",
+"HISTORY": [
+{
+"action_code": "dead_cal_201",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2026-05-05T10:54:25",
+"session_date": "2026-04-10",
+"status": "Died on Calendar"
+},
+{
+"action_code": "cr_rsc_282",
+"chamber": "House",
+"committee_names": [
+"Committee on Taxation"
+],
+"journal_page_number": "2081",
+"occurred_datetime": "2026-03-09T11:41:40",
+"session_date": "2026-03-09",
+"status": "Committee Report recommending bill be passed as amended by"
+},
+{
+"action_code": "cref_cref_316",
+"chamber": "House",
+"committee_names": [
+"Committee on Taxation"
+],
+"journal_page_number": "1620",
+"occurred_datetime": "2026-01-20T11:36:49",
+"session_date": "2026-01-20",
+"status": "Withdrawn from Calendar, Rereferred to"
+},
+{
+"action_code": "cr_rsc_282",
+"chamber": "House",
+"committee_names": [
+"Committee on Taxation"
+],
+"journal_page_number": "500",
+"occurred_datetime": "2025-03-14T12:03:36",
+"session_date": "2025-03-14",
+"status": "Committee Report recommending bill be passed as amended by"
+},
+{
+"action_code": "misc_he_200",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2025-01-29T12:05:39",
+"session_date": "2025-01-29",
+"status": "Hearing: Wednesday, February 5, 2025, 3:30 PM Room 346-S"
+},
+{
+"action_code": "ref_rbc_310",
+"chamber": "House",
+"committee_names": [
+"Committee on Taxation"
+],
+"journal_page_number": "20",
+"occurred_datetime": "2025-01-13T15:47:58",
+"session_date": "2025-01-13",
+"status": "Referred to"
+},
+{
+"action_code": "intro_ibc_157",
+"chamber": "House",
+"journal_page_number": "18",
+"occurred_datetime": "2025-01-13T15:07:48",
+"session_date": "2025-01-13",
+"status": "Introduced"
+},
+{
+"action_code": "intro_ibc_156",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2025-01-10T11:42:18",
+"session_date": "2025-01-13",
+"status": "Prefiled for Introduction on Friday, January 10, 2025"
+}
+],
+"LONGTITLE": "AN ACT concerning income taxation; establishing the veterans' valor property tax relief act; providing an income tax credit or refund for eligible individuals; discontinuing the sales tax exemption for purchases made by certain qualifying military veterans; repealing K.S.A. 2025 Supp. 79-3606h.",
+"NAME": "HB2005",
+"ORIGINAL_SPONSOR": [
+"Representative Proctor",
+"Representative Barrett",
+"Representative Bergquist",
+"Representative Blex",
+"Representative Bloom",
+"Representative Bohi",
+"Representative Buehler",
+"Representative Butler",
+"Representative Chauncey",
+"Representative Collins",
+"Representative Delperdang",
+"Representative Ellis",
+"Representative Esau",
+"Representative Essex",
+"Representative Goddard",
+"Representative Howerton",
+"Representative Kessler",
+"Representative Minnix",
+"Representative Moser",
+"Representative Neelly",
+"Representative Resman",
+"Representative Rhiley",
+"Representative Roeser",
+"Representative Steele",
+"Representative Sweely",
+"Representative Thompson",
+"Representative Turk",
+"Representative Waymaster"
+],
+"RELATEDRS": "25rs0121",
+"SHORTTITLE": "Establishing the veterans' valor property tax relief act providing an income tax credit or refund for eligible individuals and discontinuing the sales tax exemption for purchases made by certain qualifying military veterans.",
+"SPONSOR_NAMES": [
+"Representative Proctor",
+"Representative Barrett",
+"Representative Bergquist",
+"Representative Blex",
+"Representative Bloom",
+"Representative Bohi",
+"Representative Buehler",
+"Representative Butler",
+"Representative Chauncey",
+"Representative Collins",
+"Representative Delperdang",
+"Representative Ellis",
+"Representative Esau",
+"Representative Essex",
+"Representative Goddard",
+"Representative Howerton",
+"Representative Kessler",
+"Representative Minnix",
+"Representative Moser",
+"Representative Neelly",
+"Representative Resman",
+"Representative Rhiley",
+"Representative Roeser",
+"Representative Steele",
+"Representative Sweely",
+"Representative Thompson",
+"Representative Turk",
+"Representative Waymaster"
+],
+"STATUS": "dead",
+"details": "https://www.kslegislature.gov/li/api/v13/rev-1/bill_status/HB2005"
+},
+{
+"BILLNO": "HB2001",
+"EFFECTIVEDATE": "This act shall take effect and be in force from and after its publication in the Kansas register.",
+"HISTORY": [
+{
+"action_code": "dead_com_301",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2026-05-05T10:02:52",
+"session_date": "2026-04-10",
+"status": "Died in Committee"
+},
+{
+"action_code": "ref_rbc_310",
+"chamber": "House",
+"committee_names": [
+"Committee on Taxation"
+],
+"journal_page_number": "20",
+"occurred_datetime": "2025-01-13T15:47:52",
+"session_date": "2025-01-13",
+"status": "Referred to"
+},
+{
+"action_code": "intro_ibc_157",
+"chamber": "House",
+"journal_page_number": "18",
+"occurred_datetime": "2025-01-13T15:07:40",
+"session_date": "2025-01-13",
+"status": "Introduced"
+},
+{
+"action_code": "intro_ibc_156",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2024-12-23T10:11:34",
+"session_date": "2025-01-13",
+"status": "Prefiled for Introduction on Monday, December 23, 2024"
+}
+],
+"LONGTITLE": "AN ACT concerning the taxpayer notification costs fund; continuing the reimbursement from such fund for printing and postage costs of county clerks through calendar year 2029; amending K.S.A. 2024 Supp. 79-2989 and repealing the existing section.",
+"NAME": "HB2001",
+"ORIGINAL_SPONSOR": [
+"Representative Fairchild",
+"Representative Rhiley",
+"Representative Xu"
+],
+"RELATEDRS": "25rs0028",
+"SHORTTITLE": "Continuing the reimbursement from the taxpayer notification costs fund for printing and postage costs of county clerks through calendar year 2029.",
+"SPONSOR_NAMES": [
+"Representative Fairchild",
+"Representative Rhiley",
+"Representative Xu"
+],
+"STATUS": "dead",
+"details": "https://www.kslegislature.gov/li/api/v13/rev-1/bill_status/HB2001"
+},
+{
+"BILLNO": "SB22",
+"EFFECTIVEDATE": "This act shall take effect and be in force from and after January 1, 2026, and its publication in the statute book Kansas register.",
+"HISTORY": [
+{
+"action_code": "dead_conf_101",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2026-04-29T10:03:17",
+"session_date": "2026-04-10",
+"status": "Died in Conference"
+},
+{
+"action_code": "ccac_om_370",
+"chamber": "House",
+"journal_page_number": "423",
+"occurred_datetime": "2025-03-11T11:09:48",
+"session_date": "2025-03-11",
+"status": "Motion to accede adopted;  Representative Sutton,  Representative Bergkamp and  Representative Neighbor appointed as  conferees"
+},
+{
+"action_code": "cur_con_374",
+"chamber": "Senate",
+"conferee_names": [
+"Senator Dietrich",
+"Senator Fagg",
+"Senator Francisco"
+],
+"journal_page_number": "247",
+"occurred_datetime": "2025-03-10T14:24:33",
+"session_date": "2025-03-10",
+"status": "Nonconcurred with amendments; Conference Committee requested; appointed"
+},
+{
+"action_code": "efa_fabc_343",
+"chamber": "House",
+"journal_page_number": "409",
+"occurred_datetime": "2025-03-07T13:00:59",
+"session_date": "2025-03-07",
+"status": "Emergency Final Action - Passed as amended;  Yea: 94 Nay: 27"
+},
+{
+"action_code": "fa_om_912",
+"chamber": "House",
+"journal_page_number": "406",
+"occurred_datetime": "2025-03-07T12:52:47",
+"session_date": "2025-03-07",
+"status": "Motion to advance to Emergency Final Action adopted;"
+},
+{
+"action_code": "cow_jcow_191",
+"chamber": "House",
+"journal_page_number": "406",
+"occurred_datetime": "2025-03-07T12:15:17",
+"session_date": "2025-03-07",
+"status": "Committee of the Whole - Be passed as amended"
+},
+{
+"action_code": "cow_jcow_195",
+"chamber": "House",
+"journal_page_number": "406",
+"occurred_datetime": "2025-03-07T12:13:21",
+"session_date": "2025-03-07",
+"status": "Committee of the Whole - Committee Report be adopted"
+},
+{
+"action_code": "cow_jcow_695",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2025-03-07T12:13:13",
+"session_date": "2025-03-07",
+"status": "Committee of the Whole - Now working on"
+},
+{
+"action_code": "cr_rsc_282",
+"chamber": "House",
+"committee_names": [
+"Committee on Insurance"
+],
+"journal_page_number": "393",
+"occurred_datetime": "2025-03-05T11:52:24",
+"session_date": "2025-03-05",
+"status": "Committee Report recommending bill be passed as amended by"
+},
+{
+"action_code": "misc_he_200",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2025-02-27T12:20:45",
+"session_date": "2025-02-27",
+"status": "Hearing: Monday, March 3, 2025, 3:30 PM Room 218-N"
+},
+{
+"action_code": "ref_rbc_310",
+"chamber": "House",
+"committee_names": [
+"Committee on Insurance"
+],
+"journal_page_number": "350",
+"occurred_datetime": "2025-02-26T09:52:12",
+"session_date": "2025-02-26",
+"status": "Referred to"
+},
+{
+"action_code": "intro_iopbc_158",
+"chamber": "House",
+"journal_page_number": "342",
+"occurred_datetime": "2025-02-25T11:36:25",
+"session_date": "2025-02-25",
+"status": "Received and Introduced"
+},
+{
+"action_code": "fa_fabc_341",
+"chamber": "Senate",
+"journal_page_number": "188",
+"occurred_datetime": "2025-02-19T11:40:12",
+"session_date": "2025-02-19",
+"status": "Final Action - Passed as amended;  Yea: 40 Nay: 0"
+},
+{
+"action_code": "cow_jcow_191",
+"chamber": "Senate",
+"journal_page_number": "160",
+"occurred_datetime": "2025-02-18T15:57:02",
+"session_date": "2025-02-18",
+"status": "Committee of the Whole - Be passed as amended"
+},
+{
+"action_code": "cow_jcow_195",
+"chamber": "Senate",
+"journal_page_number": "160",
+"occurred_datetime": "2025-02-18T15:55:04",
+"session_date": "2025-02-18",
+"status": "Committee of the Whole - Committee Report be adopted"
+},
+{
+"action_code": "cow_jcow_695",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-02-18T15:54:53",
+"session_date": "2025-02-18",
+"status": "Committee of the Whole - Now working on"
+},
+{
+"action_code": "cr_rsc_282",
+"chamber": "Senate",
+"committee_names": [
+"Committee on Financial Institutions and Insurance"
+],
+"journal_page_number": "",
+"occurred_datetime": "2025-02-04T15:15:30",
+"session_date": "2025-02-04",
+"status": "Committee Report recommending bill be passed as amended by"
+},
+{
+"action_code": "misc_he_200",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-01-22T11:56:11",
+"session_date": "2025-01-22",
+"status": "Hearing: Wednesday, January 29, 2025, 9:30 AM Room 546-S"
+},
+{
+"action_code": "ref_rbc_310",
+"chamber": "Senate",
+"committee_names": [
+"Committee on Financial Institutions and Insurance"
+],
+"journal_page_number": "27",
+"occurred_datetime": "2025-01-17T07:47:55",
+"session_date": "2025-01-17",
+"status": "Referred to"
+},
+{
+"action_code": "intro_ibc_157",
+"chamber": "Senate",
+"journal_page_number": "23",
+"occurred_datetime": "2025-01-16T15:07:07",
+"session_date": "2025-01-16",
+"status": "Introduced"
+}
+],
+"LONGTITLE": "AN ACT concerning insurance; relating to title insurance; requiring title agents to make their audit reports available for inspection upon request of the commissioner of insurance instead of submitting such reports annually; requiring the amount of surety bonds filed with the commissioner to be $100,000; eliminating the controlled business exemption in certain counties; amending K.S.A. 40-1139 and K.S.A. 2024 Supp. 40-1137 and 40-2404 and repealing the existing sections.",
+"NAME": "SB22",
+"ORIGINAL_SPONSOR": [
+"Committee on Financial Institutions and Insurance"
+],
+"RELATEDRS": "25rs0411",
+"SHORTTITLE": "Requiring title agents to make their audit reports available for inspection instead of submitting such reports annually, requiring the amount of surety bonds filed with the commissioner of insurance to be $100,000 and eliminating the controlled business exemption in certain counties.",
+"SPONSOR_NAMES": [
+"Committee on Financial Institutions and Insurance"
+],
+"STATUS": "dead",
+"details": "https://www.kslegislature.gov/li/api/v13/rev-1/bill_status/SB22"
+},
+{
+"BILLNO": "SB1",
+"EFFECTIVEDATE": "This act shall take effect and be in force from and after its publication in the statute book.",
+"HISTORY": [
+{
+"action_code": "dead_cal_202",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2026-04-27T16:07:30",
+"session_date": "2026-04-10",
+"status": "Died on House Calendar"
+},
+{
+"action_code": "cr_rsc_281",
+"chamber": "House",
+"committee_names": [
+"Committee on Federal and State Affairs"
+],
+"journal_page_number": "2170",
+"occurred_datetime": "2026-03-17T19:05:21",
+"session_date": "2026-03-17",
+"status": "Committee Report recommending bill be passed by"
+},
+{
+"action_code": "misc_he_200",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2026-03-11T13:49:30",
+"session_date": "2026-03-11",
+"status": "Hearing: Tuesday, March 17, 2026, 9:00 AM Room 346-S"
+},
+{
+"action_code": "ref_rbc_310",
+"chamber": "House",
+"committee_names": [
+"Committee on Federal and State Affairs"
+],
+"journal_page_number": "632",
+"occurred_datetime": "2025-03-25T09:28:54",
+"session_date": "2025-03-25",
+"status": "Referred to"
+},
+{
+"action_code": "intro_iopbc_158",
+"chamber": "House",
+"journal_page_number": "618",
+"occurred_datetime": "2025-03-24T10:05:17",
+"session_date": "2025-03-24",
+"status": "Received and Introduced"
+},
+{
+"action_code": "efa_fabc_343",
+"chamber": "Senate",
+"journal_page_number": "410",
+"occurred_datetime": "2025-03-20T20:35:13",
+"session_date": "2025-03-20",
+"status": "Emergency Final Action - Passed as amended;  Yea: 33 Nay: 7"
+},
+{
+"action_code": "cow_jcow_191",
+"chamber": "Senate",
+"journal_page_number": "400",
+"occurred_datetime": "2025-03-20T18:58:09",
+"session_date": "2025-03-20",
+"status": "Committee of the Whole - Be passed as amended"
+},
+{
+"action_code": "cow_jcow_195",
+"chamber": "Senate",
+"journal_page_number": "400",
+"occurred_datetime": "2025-03-20T18:56:11",
+"session_date": "2025-03-20",
+"status": "Committee of the Whole - Committee Report be adopted"
+},
+{
+"action_code": "cow_jcow_695",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-03-20T18:55:55",
+"session_date": "2025-03-20",
+"status": "Committee of the Whole - Now working on"
+},
+{
+"action_code": "cr_rsc_282",
+"chamber": "Senate",
+"committee_names": [
+"Committee on Federal and State Affairs"
+],
+"journal_page_number": "394",
+"occurred_datetime": "2025-03-19T10:56:45",
+"session_date": "2025-03-19",
+"status": "Committee Report recommending bill be passed as amended by"
+},
+{
+"action_code": "misc_he_200",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-01-16T13:10:05",
+"session_date": "2025-01-16",
+"status": "Hearing: Thursday, January 23, 2025, 10:30 AM Room 144-S"
+},
+{
+"action_code": "ref_rbc_310",
+"chamber": "Senate",
+"committee_names": [
+"Committee on Federal and State Affairs"
+],
+"journal_page_number": "13",
+"occurred_datetime": "2025-01-14T08:13:50",
+"session_date": "2025-01-14",
+"status": "Referred to"
+},
+{
+"action_code": "intro_ibc_157",
+"chamber": "Senate",
+"journal_page_number": "6",
+"occurred_datetime": "2025-01-13T14:51:03",
+"session_date": "2025-01-13",
+"status": "Introduced"
+},
+{
+"action_code": "intro_ibc_156",
+"chamber": "Senate",
+"journal_page_number": "6",
+"occurred_datetime": "2025-01-03T09:59:56",
+"session_date": "2025-01-13",
+"status": "Prefiled for Introduction on Friday, January 3, 2025"
+}
+],
+"LONGTITLE": "AN ACT exempting the state of Kansas from daylight saving time; providing for moving to permanent daylight saving time upon an act of Congress requiring such move.",
+"NAME": "SB1",
+"ORIGINAL_SPONSOR": [
+"Senator Titus"
+],
+"RELATEDRS": "25rs0176",
+"SHORTTITLE": "Exempting the state of Kansas from daylight saving time but providing for moving to permanent daylight saving time upon an act of Congress requiring such move.",
+"SPONSOR_NAMES": [
+"Senator Titus"
+],
+"STATUS": "dead",
+"details": "https://www.kslegislature.gov/li/api/v13/rev-1/bill_status/SB1"
+},
+{
+"BILLNO": "SB47",
+"EFFECTIVEDATE": "This act shall take effect and be in force from and after its publication in the statute book.",
+"HISTORY": [
+{
+"action_code": "dead_com_302",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2026-04-27T15:41:06",
+"session_date": "2026-04-10",
+"status": "Died in House Committee"
+},
+{
+"action_code": "cref_cref_316",
+"chamber": "House",
+"committee_names": [
+"Committee on Education"
+],
+"journal_page_number": "614",
+"occurred_datetime": "2025-03-21T10:45:06",
+"session_date": "2025-03-21",
+"status": "Withdrawn from Calendar, Rereferred to"
+},
+{
+"action_code": "cr_rsc_282",
+"chamber": "House",
+"committee_names": [
+"Committee on Education"
+],
+"journal_page_number": "499",
+"occurred_datetime": "2025-03-14T12:03:14",
+"session_date": "2025-03-14",
+"status": "Committee Report recommending bill be passed as amended by"
+},
+{
+"action_code": "misc_he_200",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2025-03-05T11:07:22",
+"session_date": "2025-03-05",
+"status": "Hearing: Tuesday, March 11, 2025, 1:30 PM Room 218-N"
+},
+{
+"action_code": "ref_rbc_310",
+"chamber": "House",
+"committee_names": [
+"Committee on Education"
+],
+"journal_page_number": "350",
+"occurred_datetime": "2025-02-26T09:52:20",
+"session_date": "2025-02-26",
+"status": "Referred to"
+},
+{
+"action_code": "intro_iopbc_158",
+"chamber": "House",
+"journal_page_number": "342",
+"occurred_datetime": "2025-02-25T11:36:37",
+"session_date": "2025-02-25",
+"status": "Received and Introduced"
+},
+{
+"action_code": "efa_fabc_343",
+"chamber": "Senate",
+"journal_page_number": "201",
+"occurred_datetime": "2025-02-19T18:07:07",
+"session_date": "2025-02-19",
+"status": "Emergency Final Action - Passed as amended;  Yea: 21 Nay: 19"
+},
+{
+"action_code": "cow_jcow_708",
+"chamber": "Senate",
+"journal_page_number": "184",
+"occurred_datetime": "2025-02-19T16:59:41",
+"session_date": "2025-02-19",
+"status": "Committee of the Whole - Be passed as further amended"
+},
+{
+"action_code": "cow_jcow_727",
+"chamber": "Senate",
+"journal_page_number": "184",
+"occurred_datetime": "2025-02-19T16:58:15",
+"session_date": "2025-02-19",
+"status": "Committee of the Whole - Amendment by  Senator Pettey was rejected"
+},
+{
+"action_code": "cow_jcow_707",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-02-19T16:49:13",
+"session_date": "2025-02-19",
+"status": "Committee of the Whole - Motion to Amend - Offered by  Senator Pettey"
+},
+{
+"action_code": "cow_jcow_728",
+"chamber": "Senate",
+"journal_page_number": "184",
+"occurred_datetime": "2025-02-19T16:48:15",
+"session_date": "2025-02-19",
+"status": "Committee of the Whole - Amendment by  Senator Pettey was withdrawn"
+},
+{
+"action_code": "cow_jcow_707",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-02-19T16:40:48",
+"session_date": "2025-02-19",
+"status": "Committee of the Whole - Motion to Amend - Offered by  Senator Pettey"
+},
+{
+"action_code": "cow_jcow_726",
+"chamber": "Senate",
+"journal_page_number": "184",
+"occurred_datetime": "2025-02-19T16:37:20",
+"session_date": "2025-02-19",
+"status": "Committee of the Whole - Amendment by  Senator Shane was adopted"
+},
+{
+"action_code": "cow_jcow_707",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-02-19T16:28:38",
+"session_date": "2025-02-19",
+"status": "Committee of the Whole - Motion to Amend - Offered by  Senator Shane"
+},
+{
+"action_code": "cow_jcow_195",
+"chamber": "Senate",
+"journal_page_number": "184",
+"occurred_datetime": "2025-02-19T16:26:43",
+"session_date": "2025-02-19",
+"status": "Committee of the Whole - Committee Report be adopted"
+},
+{
+"action_code": "cow_jcow_695",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-02-19T16:26:30",
+"session_date": "2025-02-19",
+"status": "Committee of the Whole - Now working on"
+},
+{
+"action_code": "cr_rsc_282",
+"chamber": "Senate",
+"committee_names": [
+"Committee on Education"
+],
+"journal_page_number": "",
+"occurred_datetime": "2025-02-18T14:33:47",
+"session_date": "2025-02-18",
+"status": "Committee Report recommending bill be passed as amended by"
+},
+{
+"action_code": "misc_he_200",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-02-05T16:56:49",
+"session_date": "2025-02-05",
+"status": "Hearing: Tuesday, February 11, 2025, 1:30 PM Room 144-S"
+},
+{
+"action_code": "ref_rbc_310",
+"chamber": "Senate",
+"committee_names": [
+"Committee on Education"
+],
+"journal_page_number": "55",
+"occurred_datetime": "2025-01-22T08:15:43",
+"session_date": "2025-01-22",
+"status": "Referred to"
+},
+{
+"action_code": "intro_ibc_157",
+"chamber": "Senate",
+"journal_page_number": "30",
+"occurred_datetime": "2025-01-21T14:54:42",
+"session_date": "2025-01-21",
+"status": "Introduced"
+}
+],
+"LONGTITLE": "AN ACT concerning education; relating to boards of education; requiring school districts to publicly list the names and email addresses of current board members; authorizing local school board members to add new items to board meeting discussions, ask questions or engage in discussion with members of the public and access school property; authorizing members of the public to address school boards at board meetings; authorizing payment of annual dues to any not-for-profit organization that provides services to member school districts; amending K.S.A. 72-1145 and 72-1416 and K.S.A. 2024 Supp. 72-1138 and repealing the existing sections.",
+"NAME": "SB47",
+"ORIGINAL_SPONSOR": [
+"Committee on Education"
+],
+"RELATEDRS": "25rs0049",
+"SHORTTITLE": "Requiring school districts to publicly list the names and email addresses of current school board members, authorizing local school board members to add new items to board meeting discussions, ask questions or engage in discussion with members of the public and access school property, authorizing members of the public to address school boards at board meetings and authorizing payment of annual dues to any not-for-profit organization that provides services to member school districts.",
+"SPONSOR_NAMES": [
+"Committee on Education"
+],
+"STATUS": "dead",
+"details": "https://www.kslegislature.gov/li/api/v13/rev-1/bill_status/SB47"
+},
+{
+"BILLNO": "HB2036",
+"EFFECTIVEDATE": "This act shall take effect and be in force from and after its publication in the statute book.",
+"HISTORY": [
+{
+"action_code": "dead_com_303",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2026-04-27T09:17:47",
+"session_date": "2026-04-10",
+"status": "Died in Senate Committee"
+},
+{
+"action_code": "ee_eng_225",
+"chamber": "House",
+"journal_page_number": "2210",
+"occurred_datetime": "2026-03-20T10:06:34",
+"session_date": "2026-03-20",
+"status": "Engrossed on Thursday, March 19, 2026"
+},
+{
+"action_code": "ref_rbc_310",
+"chamber": "Senate",
+"committee_names": [
+"Committee on Assessment and Taxation"
+],
+"journal_page_number": "1761",
+"occurred_datetime": "2026-03-20T07:57:26",
+"session_date": "2026-03-20",
+"status": "Referred to"
+},
+{
+"action_code": "intro_iopbc_158",
+"chamber": "Senate",
+"journal_page_number": "1719",
+"occurred_datetime": "2026-03-19T14:03:38",
+"session_date": "2026-03-19",
+"status": "Received and Introduced"
+},
+{
+"action_code": "efa_fabc_343",
+"chamber": "House",
+"journal_page_number": "2188",
+"occurred_datetime": "2026-03-18T16:02:18",
+"session_date": "2026-03-18",
+"status": "Emergency Final Action - Passed as amended;  Yea: 113 Nay: 11"
+},
+{
+"action_code": "fa_om_912",
+"chamber": "House",
+"journal_page_number": "2181",
+"occurred_datetime": "2026-03-18T15:44:07",
+"session_date": "2026-03-18",
+"status": "Motion to advance to Emergency Final Action adopted;"
+},
+{
+"action_code": "cow_jcow_191",
+"chamber": "House",
+"journal_page_number": "2181",
+"occurred_datetime": "2026-03-18T14:18:01",
+"session_date": "2026-03-18",
+"status": "Committee of the Whole - Be passed as amended"
+},
+{
+"action_code": "cow_jcow_726",
+"chamber": "House",
+"journal_page_number": "2181",
+"occurred_datetime": "2026-03-18T14:12:12",
+"session_date": "2026-03-18",
+"status": "Committee of the Whole - Amendment by  Representative Butler was adopted"
+},
+{
+"action_code": "cow_jcow_707",
+"chamber": "House",
+"journal_page_number": "2181",
+"occurred_datetime": "2026-03-18T14:11:18",
+"session_date": "2026-03-18",
+"status": "Committee of the Whole - Motion to Amend - Offered by  Representative Butler"
+},
+{
+"action_code": "cow_jcow_195",
+"chamber": "House",
+"journal_page_number": "2181",
+"occurred_datetime": "2026-03-18T14:06:30",
+"session_date": "2026-03-18",
+"status": "Committee of the Whole - Committee Report be adopted"
+},
+{
+"action_code": "cow_jcow_695",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2026-03-18T14:06:18",
+"session_date": "2026-03-18",
+"status": "Committee of the Whole - Now working on"
+},
+{
+"action_code": "cr_rsc_282",
+"chamber": "House",
+"committee_names": [
+"Committee on Taxation"
+],
+"journal_page_number": "2175",
+"occurred_datetime": "2026-03-17T13:18:49",
+"session_date": "2026-03-17",
+"status": "Committee Report recommending bill be passed as amended by"
+},
+{
+"action_code": "misc_he_200",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2026-03-09T10:27:16",
+"session_date": "2026-03-09",
+"status": "Hearing: Thursday, March 12, 2026, 3:30 PM Room 346-S"
+},
+{
+"action_code": "ref_rbc_310",
+"chamber": "House",
+"committee_names": [
+"Committee on Taxation"
+],
+"journal_page_number": "104",
+"occurred_datetime": "2025-01-22T10:29:59",
+"session_date": "2025-01-22",
+"status": "Referred to"
+},
+{
+"action_code": "intro_ibc_157",
+"chamber": "House",
+"journal_page_number": "98",
+"occurred_datetime": "2025-01-21T11:03:51",
+"session_date": "2025-01-21",
+"status": "Introduced"
+}
+],
+"LONGTITLE": "AN ACT concerning income taxation; relating to Kansas adjusted gross income; providing a subtraction modification for amounts received as compensation for serving in the armed forces; amending K.S.A. 2025 Supp. 79-32,117 and repealing the existing section.",
+"NAME": "HB2036",
+"ORIGINAL_SPONSOR": [
+"Representative Proctor"
+],
+"RELATEDRS": "25rs0232",
+"SHORTTITLE": "Providing a Kansas income tax subtraction modification for certain amounts received as compensation for members of the armed forces.",
+"SPONSOR_NAMES": [
+"Representative Proctor"
+],
+"STATUS": "dead",
+"details": "https://www.kslegislature.gov/li/api/v13/rev-1/bill_status/HB2036"
+},
+{
+"BILLNO": "HB2214",
+"EFFECTIVEDATE": "This act shall take effect and be in force from and after its publication in the statute book.",
+"HISTORY": [
+{
+"action_code": "dead_go_402",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2026-04-27T09:14:30",
+"session_date": "2026-04-10",
+"status": "Died on Senate General Orders"
+},
+{
+"action_code": "cr_rsc_281",
+"chamber": "Senate",
+"committee_names": [
+"Senate Select Committee on Veterans Affairs"
+],
+"journal_page_number": "1668",
+"occurred_datetime": "2026-03-16T15:35:42",
+"session_date": "2026-03-16",
+"status": "Committee Report recommending bill be passed by"
+},
+{
+"action_code": "misc_he_200",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2026-02-25T10:23:59",
+"session_date": "2026-02-25",
+"status": "Hearing: Thursday, March 5, 2026, 12:00 PM Room 144-S"
+},
+{
+"action_code": "ref_rbc_310",
+"chamber": "Senate",
+"committee_names": [
+"Senate Select Committee on Veterans Affairs"
+],
+"journal_page_number": "1535",
+"occurred_datetime": "2026-02-25T08:23:24",
+"session_date": "2026-02-25",
+"status": "Referred to"
+},
+{
+"action_code": "intro_iopbc_158",
+"chamber": "Senate",
+"journal_page_number": "1531",
+"occurred_datetime": "2026-02-24T12:24:47",
+"session_date": "2026-02-24",
+"status": "Received and Introduced"
+},
+{
+"action_code": "ee_eng_225",
+"chamber": "House",
+"journal_page_number": "2016",
+"occurred_datetime": "2026-02-19T13:32:05",
+"session_date": "2026-02-19",
+"status": "Engrossed on Wednesday, February 18, 2026"
+},
+{
+"action_code": "fa_fabc_341",
+"chamber": "House",
+"journal_page_number": "1930",
+"occurred_datetime": "2026-02-18T09:52:12",
+"session_date": "2026-02-18",
+"status": "Final Action - Passed as amended;  Yea: 81 Nay: 43"
+},
+{
+"action_code": "cow_jcow_191",
+"chamber": "House",
+"journal_page_number": "1883",
+"occurred_datetime": "2026-02-17T12:39:14",
+"session_date": "2026-02-17",
+"status": "Committee of the Whole - Be passed as amended"
+},
+{
+"action_code": "cow_jcow_727",
+"chamber": "House",
+"journal_page_number": "1882",
+"occurred_datetime": "2026-02-17T12:30:41",
+"session_date": "2026-02-17",
+"status": "Committee of the Whole - Amendment by  Representative Poskin was rejected  Yea: 34 Nay: 80"
+},
+{
+"action_code": "cow_jcow_707",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2026-02-17T12:27:02",
+"session_date": "2026-02-17",
+"status": "Committee of the Whole - Motion to Amend - Offered by  Representative Poskin"
+},
+{
+"action_code": "cow_jcow_727",
+"chamber": "House",
+"journal_page_number": "1882",
+"occurred_datetime": "2026-02-17T12:08:05",
+"session_date": "2026-02-17",
+"status": "Committee of the Whole - Amendment by  Representative Mosley was rejected"
+},
+{
+"action_code": "cow_jcow_707",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2026-02-17T11:54:15",
+"session_date": "2026-02-17",
+"status": "Committee of the Whole - Motion to Amend - Offered by  Representative Mosley"
+},
+{
+"action_code": "cow_jcow_727",
+"chamber": "House",
+"journal_page_number": "1882",
+"occurred_datetime": "2026-02-17T11:48:23",
+"session_date": "2026-02-17",
+"status": "Committee of the Whole - Amendment by  Representative Mosley was rejected"
+},
+{
+"action_code": "cow_jcow_707",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2026-02-17T11:40:32",
+"session_date": "2026-02-17",
+"status": "Committee of the Whole - Motion to Amend - Offered by  Representative Mosley"
+},
+{
+"action_code": "cow_jcow_727",
+"chamber": "House",
+"journal_page_number": "1881",
+"occurred_datetime": "2026-02-17T11:36:10",
+"session_date": "2026-02-17",
+"status": "Committee of the Whole - Amendment by  Representative Boatman was rejected"
+},
+{
+"action_code": "cow_jcow_707",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2026-02-17T11:32:55",
+"session_date": "2026-02-17",
+"status": "Committee of the Whole - Motion to Amend - Offered by  Representative Boatman"
+},
+{
+"action_code": "cow_jcow_727",
+"chamber": "House",
+"journal_page_number": "1881",
+"occurred_datetime": "2026-02-17T11:29:55",
+"session_date": "2026-02-17",
+"status": "Committee of the Whole - Amendment by  Representative Carlin was rejected"
+},
+{
+"action_code": "cow_jcow_707",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2026-02-17T11:18:31",
+"session_date": "2026-02-17",
+"status": "Committee of the Whole - Motion to Amend - Offered by  Representative Carlin"
+},
+{
+"action_code": "cow_jcow_195",
+"chamber": "House",
+"journal_page_number": "1881",
+"occurred_datetime": "2026-02-17T11:08:46",
+"session_date": "2026-02-17",
+"status": "Committee of the Whole - Committee Report be adopted"
+},
+{
+"action_code": "cow_jcow_695",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2026-02-17T11:08:20",
+"session_date": "2026-02-17",
+"status": "Committee of the Whole - Now working on"
+},
+{
+"action_code": "cr_rsc_282",
+"chamber": "House",
+"committee_names": [
+"Committee on Veterans and Military"
+],
+"journal_page_number": "1839",
+"occurred_datetime": "2026-02-16T13:07:22",
+"session_date": "2026-02-16",
+"status": "Committee Report recommending bill be passed as amended by"
+},
+{
+"action_code": "misc_he_200",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2026-01-28T10:44:55",
+"session_date": "2026-01-28",
+"status": "Hearing: Tuesday, February 3, 2026, 9:00 AM Room 281-N"
+},
+{
+"action_code": "ref_rbc_310",
+"chamber": "House",
+"committee_names": [
+"Committee on Veterans and Military"
+],
+"journal_page_number": "168",
+"occurred_datetime": "2025-02-04T10:14:16",
+"session_date": "2025-02-04",
+"status": "Referred to"
+},
+{
+"action_code": "misc_he_200",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2025-02-03T15:31:34",
+"session_date": "2025-02-03",
+"status": "Hearing: Thursday, February 6, 2025, 9:00 AM Room 281-N"
+},
+{
+"action_code": "intro_ibc_157",
+"chamber": "House",
+"journal_page_number": "160",
+"occurred_datetime": "2025-02-03T11:28:47",
+"session_date": "2025-02-03",
+"status": "Introduced"
+}
+],
+"LONGTITLE": "AN ACT concerning veterans and military; relating to veterans benefits; enacting the safeguarding American veteran empowerment (SAVE) act to limit compensation for assisting in veterans benefits matters.",
+"NAME": "HB2214",
+"ORIGINAL_SPONSOR": [
+"Committee on Veterans and Military"
+],
+"RELATEDRS": "25rs0525",
+"SHORTTITLE": "Enacting the safeguarding American veteran empowerment (SAVE) act to limit compensation for assisting in veterans benefits matters.",
+"SPONSOR_NAMES": [
+"Committee on Veterans and Military"
+],
+"STATUS": "dead",
+"details": "https://www.kslegislature.gov/li/api/v13/rev-1/bill_status/HB2214"
+},
+{
+"BILLNO": "SCR1603",
+"EFFECTIVEDATE": null,
+"HISTORY": [
+{
+"action_code": "mot_rcon_303",
+"chamber": "House",
+"journal_page_number": "3204",
+"occurred_datetime": "2026-04-09T17:05:59",
+"session_date": "2026-04-09",
+"status": "Motion to Reconsider Failed"
+},
+{
+"action_code": "ccac_ccr_833",
+"chamber": "House",
+"journal_page_number": "3203",
+"occurred_datetime": "2026-04-09T17:04:38",
+"session_date": "2026-04-09",
+"status": "Conference Committee Report not adopted;  Yea: 69 Nay: 54"
+},
+{
+"action_code": "ccr_rel_100",
+"chamber": "House",
+"journal_page_number": "3203",
+"occurred_datetime": "2026-04-09T15:31:55",
+"session_date": "2026-04-09",
+"status": "Conference committee report now available"
+},
+{
+"action_code": "ccac_cc_378",
+"chamber": "House",
+"journal_page_number": "3156",
+"occurred_datetime": "2026-04-09T10:29:53",
+"session_date": "2026-04-09",
+"status": "Representative Hawkins and  Representative Croft are appointed to replace  Representative Smith, A. and  Representative Turner on the Conference Committee"
+},
+{
+"action_code": "ccac_om_370",
+"chamber": "Senate",
+"journal_page_number": "2588",
+"occurred_datetime": "2026-04-09T10:26:32",
+"session_date": "2026-04-09",
+"status": "Motion to accede adopted;  Senator Masterson,  Senator Blasi and  Senator Corson appointed as third conferees"
+},
+{
+"action_code": "ccac_ccr_860",
+"chamber": "House",
+"journal_page_number": "3109",
+"occurred_datetime": "2026-03-27T23:53:25",
+"session_date": "2026-03-27",
+"status": "Conference Committee Report not adopted;  Representative Smith, A.,  Representative Turner and  Representative Sawyer appointed as third conferees"
+},
+{
+"action_code": "mot_rcon_302",
+"chamber": "House",
+"journal_page_number": "3127",
+"occurred_datetime": "2026-03-27T23:49:45",
+"session_date": "2026-03-27",
+"status": "Motion to Reconsider Adopted"
+},
+{
+"action_code": "ccac_ccr_833",
+"chamber": "House",
+"journal_page_number": "3106",
+"occurred_datetime": "2026-03-27T23:48:00",
+"session_date": "2026-03-27",
+"status": "Conference Committee Report not adopted;  Yea: 59 Nay: 63"
+},
+{
+"action_code": "ccr_rel_100",
+"chamber": "House",
+"journal_page_number": "3106",
+"occurred_datetime": "2026-03-27T20:28:22",
+"session_date": "2026-03-27",
+"status": "Conference committee report now available"
+},
+{
+"action_code": "ccac_ccr_375",
+"chamber": "Senate",
+"journal_page_number": "2577",
+"occurred_datetime": "2026-03-27T15:09:05",
+"session_date": "2026-03-27",
+"status": "Conference Committee Report agree to disagree adopted;  Senator Tyson,  Senator Peck and  Senator Corson appointed as second conferees"
+},
+{
+"action_code": "ccac_ccr_375",
+"chamber": "House",
+"journal_page_number": "2940",
+"occurred_datetime": "2026-03-27T14:38:30",
+"session_date": "2026-03-27",
+"status": "Conference Committee Report agree to disagree adopted;  Representative Smith, A.,  Representative Turner and  Representative Sawyer appointed as second conferees"
+},
+{
+"action_code": "ccr_rel_100",
+"chamber": "House",
+"journal_page_number": "2940",
+"occurred_datetime": "2026-03-27T13:32:47",
+"session_date": "2026-03-27",
+"status": "Conference committee report now available"
+},
+{
+"action_code": "ccac_om_370",
+"chamber": "House",
+"journal_page_number": "2212",
+"occurred_datetime": "2026-03-23T10:08:03",
+"session_date": "2026-03-23",
+"status": "Motion to accede adopted;  Representative Smith, A.,  Representative Turner and  Representative Sawyer appointed as  conferees"
+},
+{
+"action_code": "cur_con_374",
+"chamber": "Senate",
+"conferee_names": [
+"Senator Tyson",
+"Senator Peck",
+"Senator Corson"
+],
+"journal_page_number": "1729",
+"occurred_datetime": "2026-03-19T14:10:21",
+"session_date": "2026-03-19",
+"status": "Nonconcurred with amendments; Conference Committee requested; appointed"
+},
+{
+"action_code": "efa_fabc_934",
+"chamber": "House",
+"journal_page_number": "2206",
+"occurred_datetime": "2026-03-19T11:27:44",
+"session_date": "2026-03-19",
+"status": "Emergency Final Action - Adopted as amended by Required 2/3 Majority;   Yea: 84 Nay: 40"
+},
+{
+"action_code": "cow_jcow_727",
+"chamber": "House",
+"journal_page_number": "2206",
+"occurred_datetime": "2026-03-19T11:14:56",
+"session_date": "2026-03-19",
+"status": "Committee of the Whole - Amendment by  Representative Poetter Parshall was rejected"
+},
+{
+"action_code": "cow_jcow_707",
+"chamber": "House",
+"journal_page_number": "2206",
+"occurred_datetime": "2026-03-19T11:04:33",
+"session_date": "2026-03-19",
+"status": "Committee of the Whole - Motion to Amend - Offered by  Representative Poetter Parshall"
+},
+{
+"action_code": "cow_jcow_726",
+"chamber": "House",
+"journal_page_number": "2205",
+"occurred_datetime": "2026-03-19T11:03:05",
+"session_date": "2026-03-19",
+"status": "Committee of the Whole - Amendment by  Representative Carpenter, B. was adopted  Yea: 77 Nay: 41"
+},
+{
+"action_code": "cow_jcow_707",
+"chamber": "House",
+"journal_page_number": "2205",
+"occurred_datetime": "2026-03-19T10:21:57",
+"session_date": "2026-03-19",
+"status": "Committee of the Whole - Motion to Amend - Offered by  Representative Carpenter, B."
+},
+{
+"action_code": "cow_jcow_707",
+"chamber": "House",
+"journal_page_number": "2205",
+"occurred_datetime": "2026-03-19T10:11:10",
+"session_date": "2026-03-19",
+"status": "Committee of the Whole - Motion to Amend - Offered by  Representative Turner"
+},
+{
+"action_code": "cow_jcow_695",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2026-03-19T10:09:26",
+"session_date": "2026-03-19",
+"status": "Committee of the Whole - Now working on"
+},
+{
+"action_code": "cow_jcow_195",
+"chamber": "House",
+"journal_page_number": "2206",
+"occurred_datetime": "2026-03-19T10:01:46",
+"session_date": "2026-03-19",
+"status": "Committee of the Whole - Committee Report be adopted"
+},
+{
+"action_code": "cow_jcow_201",
+"chamber": "House",
+"journal_page_number": "2180",
+"occurred_datetime": "2026-03-18T14:05:39",
+"session_date": "2026-03-18",
+"status": "Committee of the Whole - Passed over and retain a place on the calendar"
+},
+{
+"action_code": "cow_jcow_695",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2026-03-18T14:05:21",
+"session_date": "2026-03-18",
+"status": "Committee of the Whole - Now working on"
+},
+{
+"action_code": "cr_rsc_286",
+"chamber": "House",
+"committee_names": [
+"Committee on Taxation"
+],
+"journal_page_number": "1570",
+"occurred_datetime": "2025-04-11T16:23:53",
+"session_date": "2025-04-11",
+"status": "Committee Report recommending resolution be adopted as amended by"
+},
+{
+"action_code": "ref_rbc_310",
+"chamber": "House",
+"committee_names": [
+"Committee on Taxation"
+],
+"journal_page_number": "233",
+"occurred_datetime": "2025-02-13T09:39:50",
+"session_date": "2025-02-13",
+"status": "Referred to"
+},
+{
+"action_code": "intro_iopbc_158",
+"chamber": "House",
+"journal_page_number": "223",
+"occurred_datetime": "2025-02-11T11:06:26",
+"session_date": "2025-02-11",
+"status": "Received and Introduced"
+},
+{
+"action_code": "fa_fabc_925",
+"chamber": "Senate",
+"journal_page_number": "120",
+"occurred_datetime": "2025-02-06T15:18:42",
+"session_date": "2025-02-06",
+"status": "Final Action - Adopted as amended by required 2/3 Majority;   Yea: 28 Nay: 11"
+},
+{
+"action_code": "cow_jcow_709",
+"chamber": "Senate",
+"journal_page_number": "110",
+"occurred_datetime": "2025-02-05T15:59:14",
+"session_date": "2025-02-05",
+"status": "Committee of the Whole - Be adopted as further amended"
+},
+{
+"action_code": "cow_jcow_727",
+"chamber": "Senate",
+"journal_page_number": "111",
+"occurred_datetime": "2025-02-05T15:44:25",
+"session_date": "2025-02-05",
+"status": "Committee of the Whole - Amendment by  Senator Owens was rejected"
+},
+{
+"action_code": "cow_jcow_707",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-02-05T15:34:47",
+"session_date": "2025-02-05",
+"status": "Committee of the Whole - Motion to Amend - Offered by  Senator Owens"
+},
+{
+"action_code": "cow_jcow_726",
+"chamber": "Senate",
+"journal_page_number": "111",
+"occurred_datetime": "2025-02-05T15:24:37",
+"session_date": "2025-02-05",
+"status": "Committee of the Whole - Amendment by  Senator Alley was adopted"
+},
+{
+"action_code": "cow_jcow_707",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-02-05T15:16:15",
+"session_date": "2025-02-05",
+"status": "Committee of the Whole - Motion to Amend - Offered by  Senator Alley"
+},
+{
+"action_code": "cow_jcow_195",
+"chamber": "Senate",
+"journal_page_number": "110",
+"occurred_datetime": "2025-02-05T15:15:22",
+"session_date": "2025-02-05",
+"status": "Committee of the Whole - Committee Report be adopted"
+},
+{
+"action_code": "cow_jcow_695",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-02-05T15:14:40",
+"session_date": "2025-02-05",
+"status": "Committee of the Whole - Now working on"
+},
+{
+"action_code": "cr_rsc_286",
+"chamber": "Senate",
+"committee_names": [
+"Committee on Assessment and Taxation"
+],
+"journal_page_number": "64",
+"occurred_datetime": "2025-01-23T14:59:32",
+"session_date": "2025-01-23",
+"status": "Committee Report recommending resolution be adopted as amended by"
+},
+{
+"action_code": "misc_he_200",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-01-15T12:05:44",
+"session_date": "2025-01-15",
+"status": "Hearing: Thursday, January 16, 2025, 9:30 AM Room 548-S"
+},
+{
+"action_code": "ref_rbc_311",
+"chamber": "Senate",
+"committee_names": [
+"Committee on Assessment and Taxation"
+],
+"journal_page_number": "19",
+"occurred_datetime": "2025-01-15T08:14:47",
+"session_date": "2025-01-15",
+"status": "Referred to"
+},
+{
+"action_code": "intro_ibc_157",
+"chamber": "Senate",
+"journal_page_number": "16",
+"occurred_datetime": "2025-01-15T08:08:17",
+"session_date": "2025-01-15",
+"status": "Introduced"
+}
+],
+"LONGTITLE": "A PROPOSITION to amend section 1 of article 11 of the constitution of the state of Kansas; relating to property taxation; limiting valuation increases for real property and for personal property classified as mobile homes used for residential purposes.",
+"NAME": "SCR1603",
+"ORIGINAL_SPONSOR": [
+"Senator Tyson",
+"Senator Alley",
+"Senator Blasi",
+"Senator Bowser",
+"Senator Claeys, J.R.",
+"Senator Claeys, Joseph",
+"Senator Erickson",
+"Senator Gossage",
+"Senator Klemp",
+"Senator Kloos",
+"Senator Masterson",
+"Senator Murphy",
+"Senator Peck",
+"Senator Petersen",
+"Senator Shallenburger",
+"Senator Starnes",
+"Senator Thompson",
+"Senator Warren"
+],
+"RELATEDRS": "25rs0175",
+"SHORTTITLE": "Proposing to amend section 1 of article 11 of the constitution of the state of Kansas to value residential real property, commercial and industrial real property and mobile homes personal property based on the fair market value or average fair market value and providing that the legislature may provide by law for the freezing of property tax valuations for owner-occupied residential property of qualifying seniors.",
+"SPONSOR_NAMES": [
+"Senator Tyson",
+"Senator Alley",
+"Senator Blasi",
+"Senator Bowser",
+"Senator Claeys, J.R.",
+"Senator Claeys, Joseph",
+"Senator Erickson",
+"Senator Gossage",
+"Senator Klemp",
+"Senator Kloos",
+"Senator Masterson",
+"Senator Murphy",
+"Senator Peck",
+"Senator Petersen",
+"Senator Shallenburger",
+"Senator Starnes",
+"Senator Thompson",
+"Senator Warren"
+],
+"STATUS": "dead",
+"details": "https://www.kslegislature.gov/li/api/v13/rev-1/bill_status/SCR1603"
+},
+{
+"BILLNO": "HB2164",
+"EFFECTIVEDATE": "This act shall take effect and be in force from and after its publication in the statute book.",
+"HISTORY": [
+{
+"action_code": "ccac_ccr_833",
+"chamber": "House",
+"journal_page_number": "3183",
+"occurred_datetime": "2026-04-09T11:42:53",
+"session_date": "2026-04-09",
+"status": "Conference Committee Report not adopted;  Yea: 40 Nay: 83"
+},
+{
+"action_code": "mot_susp_202",
+"chamber": "House",
+"journal_page_number": "3157",
+"occurred_datetime": "2026-04-09T11:11:34",
+"session_date": "2026-04-09",
+"status": "Motion to suspend Joint Rule 4 (k) to allow consideration adopted;"
+},
+{
+"action_code": "ccac_om_832",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2026-03-27T22:53:16",
+"session_date": "2026-03-27",
+"status": "Conference Committee Report was adopted;  Yea: 24 Nay: 13"
+},
+{
+"action_code": "ccr_rel_100",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2026-03-27T22:06:41",
+"session_date": "2026-03-27",
+"status": "Conference committee report now available"
+},
+{
+"action_code": "ccac_cc_378",
+"chamber": "House",
+"journal_page_number": "2478",
+"occurred_datetime": "2026-03-26T16:55:47",
+"session_date": "2026-03-26",
+"status": "Representative Estes,  Representative McNorton, and  Representative Stogsdill are appointed to replace  Representative Humphries,  Representative Williams, L., and  Representative Osman on the Conference Committee"
+},
+{
+"action_code": "ccac_cc_378",
+"chamber": "Senate",
+"journal_page_number": "2357",
+"occurred_datetime": "2026-03-26T11:13:27",
+"session_date": "2026-03-26",
+"status": "Senator Erickson,  Senator Thomas, and  Senator Sykes are appointed to replace  Senator Warren,  Senator Titus, and  Senator Corson on the Conference Committee"
+},
+{
+"action_code": "ccac_om_370",
+"chamber": "Senate",
+"journal_page_number": "1810",
+"occurred_datetime": "2026-03-25T14:51:46",
+"session_date": "2026-03-25",
+"status": "Motion to accede adopted;  Senator Warren,  Senator Titus and  Senator Corson appointed as second conferees"
+},
+{
+"action_code": "ccac_ccr_860",
+"chamber": "House",
+"journal_page_number": "2294",
+"occurred_datetime": "2026-03-25T10:51:02",
+"session_date": "2026-03-25",
+"status": "Conference Committee Report not adopted;  Representative Humphries,  Representative Williams, L. and  Representative Osman appointed as second conferees"
+},
+{
+"action_code": "ccac_om_832",
+"chamber": "Senate",
+"journal_page_number": "984",
+"occurred_datetime": "2025-03-27T14:58:39",
+"session_date": "2025-03-27",
+"status": "Conference Committee Report was adopted;  Yea: 36 Nay: 4"
+},
+{
+"action_code": "ccr_rel_100",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-03-27T13:16:39",
+"session_date": "2025-03-27",
+"status": "Conference committee report now available"
+},
+{
+"action_code": "ccac_om_370",
+"chamber": "Senate",
+"journal_page_number": "431",
+"occurred_datetime": "2025-03-24T17:34:36",
+"session_date": "2025-03-24",
+"status": "Motion to accede adopted;  Senator Warren,  Senator Titus and  Senator Corson appointed as  conferees"
+},
+{
+"action_code": "cur_con_374",
+"chamber": "House",
+"conferee_names": [
+"Representative Humphries",
+"Representative Williams, L.",
+"Representative Osman"
+],
+"journal_page_number": "621",
+"occurred_datetime": "2025-03-24T14:11:30",
+"session_date": "2025-03-24",
+"status": "Nonconcurred with amendments; Conference Committee requested; appointed"
+},
+{
+"action_code": "efa_fabc_925",
+"chamber": "Senate",
+"journal_page_number": "417",
+"occurred_datetime": "2025-03-20T21:02:59",
+"session_date": "2025-03-20",
+"status": "Emergency Final Action - Substitute passed;   Yea: 38 Nay: 2"
+},
+{
+"action_code": "cow_jcow_196",
+"chamber": "Senate",
+"journal_page_number": "400",
+"occurred_datetime": "2025-03-20T14:50:35",
+"session_date": "2025-03-20",
+"status": "Committee of the Whole - Substitute bill be passed"
+},
+{
+"action_code": "cow_jcow_727",
+"chamber": "Senate",
+"journal_page_number": "417",
+"occurred_datetime": "2025-03-20T14:50:00",
+"session_date": "2025-03-20",
+"status": "Committee of the Whole - Amendment by  Senator Haley was rejected"
+},
+{
+"action_code": "cow_jcow_707",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-03-20T14:28:28",
+"session_date": "2025-03-20",
+"status": "Committee of the Whole - Motion to Amend - Offered by  Senator Haley"
+},
+{
+"action_code": "cow_jcow_704",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-03-20T14:13:23",
+"session_date": "2025-03-20",
+"status": "Committee of the Whole - Committee Report be adopted recommending substitute bill be passed"
+},
+{
+"action_code": "cow_jcow_695",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-03-20T14:12:59",
+"session_date": "2025-03-20",
+"status": "Committee of the Whole - Now working on"
+},
+{
+"action_code": "cr_rsc_292",
+"chamber": "Senate",
+"committee_names": [
+"Committee on Judiciary"
+],
+"journal_page_number": "337",
+"occurred_datetime": "2025-03-18T15:39:50",
+"session_date": "2025-03-18",
+"status": "Committee Report recommending substitute bill be passed by"
+},
+{
+"action_code": "misc_he_200",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-03-05T12:12:00",
+"session_date": "2025-03-05",
+"status": "Hearing: Monday, March 10, 2025, 10:30 AM Room 346-S"
+},
+{
+"action_code": "ref_rbc_310",
+"chamber": "Senate",
+"committee_names": [
+"Committee on Judiciary"
+],
+"journal_page_number": "215",
+"occurred_datetime": "2025-02-26T08:13:44",
+"session_date": "2025-02-26",
+"status": "Referred to"
+},
+{
+"action_code": "intro_iopbc_158",
+"chamber": "Senate",
+"journal_page_number": "212",
+"occurred_datetime": "2025-02-25T13:08:51",
+"session_date": "2025-02-25",
+"status": "Received and Introduced"
+},
+{
+"action_code": "fa_fabc_340",
+"chamber": "House",
+"journal_page_number": "307",
+"occurred_datetime": "2025-02-20T10:03:54",
+"session_date": "2025-02-20",
+"status": "Final Action - Passed;   Yea: 97 Nay: 24"
+},
+{
+"action_code": "cow_jcow_180",
+"chamber": "House",
+"journal_page_number": "296",
+"occurred_datetime": "2025-02-19T15:35:16",
+"session_date": "2025-02-19",
+"status": "Committee of the Whole - Be passed"
+},
+{
+"action_code": "cow_jcow_695",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2025-02-19T15:01:00",
+"session_date": "2025-02-19",
+"status": "Committee of the Whole - Now working on"
+},
+{
+"action_code": "cr_rsc_281",
+"chamber": "House",
+"committee_names": [
+"Committee on Federal and State Affairs"
+],
+"journal_page_number": "255",
+"occurred_datetime": "2025-02-17T11:44:50",
+"session_date": "2025-02-17",
+"status": "Committee Report recommending bill be passed by"
+},
+{
+"action_code": "misc_he_200",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2025-02-11T13:13:35",
+"session_date": "2025-02-11",
+"status": "Hearing: Thursday, February 13, 2025, 9:00 AM Room 346-S"
+},
+{
+"action_code": "misc_he_200",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2025-02-05T12:08:34",
+"session_date": "2025-02-05",
+"status": "Hearing: Wednesday, February 12, 2025, 9:00 AM Room 346-S - CANCELED"
+},
+{
+"action_code": "ref_rbc_310",
+"chamber": "House",
+"committee_names": [
+"Committee on Federal and State Affairs"
+],
+"journal_page_number": "154",
+"occurred_datetime": "2025-01-31T09:53:36",
+"session_date": "2025-01-31",
+"status": "Referred to"
+},
+{
+"action_code": "intro_ibc_158",
+"chamber": "House",
+"journal_page_number": "149",
+"occurred_datetime": "2025-01-30T14:06:29",
+"session_date": "2025-01-30",
+"status": "Introduced"
+}
+],
+"LONGTITLE": "AN ACT concerning the Kansas offender registration act; making it unlawful for adult sex offenders to enter onto certain school property or attend certain school activities and creating criminal penalties for violation thereof; amending K.S.A. 22-4901 and 22-4902 and repealing the existing sections.",
+"NAME": "HB2164",
+"ORIGINAL_SPONSOR": [
+"Committee on Corrections and Juvenile Justice"
+],
+"RELATEDRS": "25rs1971",
+"SHORTTITLE": "Senate Substitute for HB 2164 by Committee on Judiciary - Prohibiting certain sex offenders from entering onto school property or attending school activities and creating criminal penalties for violation thereof.",
+"SPONSOR_NAMES": [
+"Committee on Judiciary"
+],
+"STATUS": "dead",
+"details": "https://www.kslegislature.gov/li/api/v13/rev-1/bill_status/HB2164"
+},
+{
+"BILLNO": "HB2366",
+"EFFECTIVEDATE": "This act shall take effect and be in force from and after its publication in the statute book.",
+"HISTORY": [
+{
+"action_code": "efa_fabc_104",
+"chamber": "House",
+"journal_page_number": "2011",
+"occurred_datetime": "2026-02-19T16:30:28",
+"session_date": "2026-02-19",
+"status": "Emergency Final Action - Not passed;   Yea: 58 Nay: 58"
+},
+{
+"action_code": "fa_om_912",
+"chamber": "House",
+"journal_page_number": "2004",
+"occurred_datetime": "2026-02-19T16:13:04",
+"session_date": "2026-02-19",
+"status": "Motion to advance to Emergency Final Action adopted;"
+},
+{
+"action_code": "cow_jcow_191",
+"chamber": "House",
+"journal_page_number": "2003",
+"occurred_datetime": "2026-02-19T15:31:25",
+"session_date": "2026-02-19",
+"status": "Committee of the Whole - Be passed as amended"
+},
+{
+"action_code": "cow_jcow_726",
+"chamber": "House",
+"journal_page_number": "2003",
+"occurred_datetime": "2026-02-19T14:45:04",
+"session_date": "2026-02-19",
+"status": "Committee of the Whole - Amendment by  Representative Carpenter, W. was adopted"
+},
+{
+"action_code": "cow_jcow_707",
+"chamber": "House",
+"journal_page_number": "2003",
+"occurred_datetime": "2026-02-19T14:43:05",
+"session_date": "2026-02-19",
+"status": "Committee of the Whole - Motion to Amend - Offered by  Representative Carpenter, W."
+},
+{
+"action_code": "cow_jcow_195",
+"chamber": "House",
+"journal_page_number": "2003",
+"occurred_datetime": "2026-02-19T14:27:33",
+"session_date": "2026-02-19",
+"status": "Committee of the Whole - Committee Report be adopted"
+},
+{
+"action_code": "cow_jcow_695",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2026-02-19T14:27:09",
+"session_date": "2026-02-19",
+"status": "Committee of the Whole - Now working on"
+},
+{
+"action_code": "cr_rsc_282",
+"chamber": "House",
+"committee_names": [
+"Committee on Health and Human Services"
+],
+"journal_page_number": "1898",
+"occurred_datetime": "2026-02-17T18:26:36",
+"session_date": "2026-02-17",
+"status": "Committee Report recommending bill be passed as amended by"
+},
+{
+"action_code": "misc_he_200",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2026-01-27T08:18:17",
+"session_date": "2026-01-27",
+"status": "Hearing: (neutral) Tuesday, January 27, 2026, 1:30 PM Room 112-N"
+},
+{
+"action_code": "misc_he_200",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2026-01-27T08:18:17",
+"session_date": "2026-01-27",
+"status": "Hearing: (proponents) Tuesday, January 27, 2026, 1:30 PM Room 112-N"
+},
+{
+"action_code": "misc_he_200",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2026-01-21T10:28:45",
+"session_date": "2026-01-21",
+"status": "Hearing: Tuesday, January 27, 2026, 1:30 PM Room 112-N"
+},
+{
+"action_code": "ref_rbc_310",
+"chamber": "House",
+"committee_names": [
+"Committee on Health and Human Services"
+],
+"journal_page_number": "220",
+"occurred_datetime": "2025-02-10T09:54:40",
+"session_date": "2025-02-10",
+"status": "Referred to"
+},
+{
+"action_code": "intro_ibc_158",
+"chamber": "House",
+"journal_page_number": "215",
+"occurred_datetime": "2025-02-07T12:36:11",
+"session_date": "2025-02-07",
+"status": "Introduced"
+}
+],
+"LONGTITLE": "AN ACT concerning health and healthcare; relating to the practice of naturopathy; licensure and regulation of naturopathic doctors; broadening the scope of practice of naturopathic doctors; adding naturopathic doctor to the definition of healthcare provider for the purposes of the healthcare stabilization fund; providing for liability insurance minimums to be maintained by naturopathic doctors; amending K.S.A. 65-7201, 65-7207, 65-7208, 65-7209, 65-7214 and 65-7217 and K.S.A. 2025 Supp. 40-3401, 65-1626, 65-4101 and 65-7202 and repealing the existing sections.",
+"NAME": "HB2366",
+"ORIGINAL_SPONSOR": [
+"Committee on Health and Human Services"
+],
+"RELATEDRS": "25rs0837",
+"SHORTTITLE": "Expanding the scope of practice of naturopathic doctors, specifying continuing education requirements, increasing the required amount of professional liability insurance and modifying certain provisions relating to the licensure and regulations of naturopathic doctors.",
+"SPONSOR_NAMES": [
+"Committee on Health and Human Services"
+],
+"STATUS": "dead",
+"details": "https://www.kslegislature.gov/li/api/v13/rev-1/bill_status/HB2366"
+},
+{
+"BILLNO": "HCR5001",
+"EFFECTIVEDATE": null,
+"HISTORY": [
+{
+"action_code": "efa_fabc_936",
+"chamber": "House",
+"journal_page_number": "540",
+"occurred_datetime": "2025-03-19T12:01:14",
+"session_date": "2025-03-19",
+"status": "Emergency Final Action - Not adopted by required 2/3 majority;   Yea: 81 Nay: 43"
+},
+{
+"action_code": "fa_om_912",
+"chamber": "House",
+"journal_page_number": "540",
+"occurred_datetime": "2025-03-19T11:45:22",
+"session_date": "2025-03-19",
+"status": "Motion to advance to Emergency Final Action adopted;"
+},
+{
+"action_code": "cow_jcow_239",
+"chamber": "House",
+"journal_page_number": "539",
+"occurred_datetime": "2025-03-19T10:27:14",
+"session_date": "2025-03-19",
+"status": "Committee of the Whole - Be adopted"
+},
+{
+"action_code": "cow_jcow_695",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2025-03-19T10:01:37",
+"session_date": "2025-03-19",
+"status": "Committee of the Whole - Now working on"
+},
+{
+"action_code": "cow_jcow_201",
+"chamber": "House",
+"journal_page_number": "530",
+"occurred_datetime": "2025-03-18T12:29:28",
+"session_date": "2025-03-18",
+"status": "Committee of the Whole - Passed over and retain a place on the calendar"
+},
+{
+"action_code": "cow_jcow_695",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2025-03-18T12:29:08",
+"session_date": "2025-03-18",
+"status": "Committee of the Whole - Now working on"
+},
+{
+"action_code": "cr_rsc_285",
+"chamber": "House",
+"committee_names": [
+"Committee on Federal and State Affairs"
+],
+"journal_page_number": "371",
+"occurred_datetime": "2025-03-03T11:48:42",
+"session_date": "2025-03-03",
+"status": "Committee Report recommending resolution be adopted by"
+},
+{
+"action_code": "misc_he_200",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2025-02-19T11:18:32",
+"session_date": "2025-02-19",
+"status": "Hearing: Wednesday, February 26, 2025, 9:00 AM Room 346-S"
+},
+{
+"action_code": "ref_rbc_310",
+"chamber": "House",
+"committee_names": [
+"Committee on Federal and State Affairs"
+],
+"journal_page_number": "20",
+"occurred_datetime": "2025-01-13T15:48:00",
+"session_date": "2025-01-13",
+"status": "Referred to"
+},
+{
+"action_code": "intro_ibc_157",
+"chamber": "House",
+"journal_page_number": "19",
+"occurred_datetime": "2025-01-13T15:08:51",
+"session_date": "2025-01-13",
+"status": "Introduced"
+},
+{
+"action_code": "intro_ibc_156",
+"chamber": "House",
+"journal_page_number": "19",
+"occurred_datetime": "2025-01-10T11:42:27",
+"session_date": "2025-01-13",
+"status": "Prefiled for Introduction on Friday, January 10, 2025"
+}
+],
+"LONGTITLE": "A CONCURRENT RESOLUTION making application to the Congress of the United States for a limited national convention for the exclusive purpose of proposing an amendment to the Constitution of the United States establishing term limits for members of Congress.",
+"NAME": "HCR5001",
+"ORIGINAL_SPONSOR": [
+"Representative Sutton"
+],
+"RELATEDRS": "25rs0247",
+"SHORTTITLE": "Making application to the congress of the United States to call a convention of the states to establish term limits for members of congress.",
+"SPONSOR_NAMES": [
+"Representative Sutton"
+],
+"STATUS": "dead",
+"details": "https://www.kslegislature.gov/li/api/v13/rev-1/bill_status/HCR5001"
+},
+{
+"BILLNO": "HB2015",
+"EFFECTIVEDATE": "This act shall take effect and be in force from and after its publication in the statute book.",
+"HISTORY": [
+{
+"action_code": "mot_strk_505",
+"chamber": "House",
+"journal_page_number": "340",
+"occurred_datetime": "2025-02-20T17:48:53",
+"session_date": "2025-02-20",
+"status": "Stricken from Calendar by Rule 1507"
+},
+{
+"action_code": "cr_rsc_282",
+"chamber": "House",
+"committee_names": [
+"Committee on Welfare Reform"
+],
+"journal_page_number": "230",
+"occurred_datetime": "2025-02-11T12:31:32",
+"session_date": "2025-02-11",
+"status": "Committee Report recommending bill be passed as amended by"
+},
+{
+"action_code": "misc_he_200",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2025-01-29T10:07:27",
+"session_date": "2025-01-29",
+"status": "Hearing: Tuesday, February 4, 2025, 1:30 PM Room 152-S"
+},
+{
+"action_code": "ref_rbc_310",
+"chamber": "House",
+"committee_names": [
+"Committee on Welfare Reform"
+],
+"journal_page_number": "92",
+"occurred_datetime": "2025-01-17T10:02:05",
+"session_date": "2025-01-17",
+"status": "Referred to"
+},
+{
+"action_code": "intro_ibc_157",
+"chamber": "House",
+"journal_page_number": "52",
+"occurred_datetime": "2025-01-16T11:04:01",
+"session_date": "2025-01-16",
+"status": "Introduced"
+}
+],
+"LONGTITLE": "AN ACT concerning public assistance; relating to food assistance; directing the secretary for children and families to request a waiver from the supplemental nutrition assistance program that would allow the state to prohibit purchase of candy and soft drinks with food assistance; amending K.S.A. 2024 Supp. 39-709 and repealing the existing section.",
+"NAME": "HB2015",
+"ORIGINAL_SPONSOR": [
+"Committee on Welfare Reform"
+],
+"RELATEDRS": "25rs0209",
+"SHORTTITLE": "Directing the secretary for children and families to request a waiver from supplemental nutrition assistance program rules that would allow the state to prohibit the purchase of candy and soft drinks with food assistance.",
+"SPONSOR_NAMES": [
+"Committee on Welfare Reform"
+],
+"STATUS": "dead",
+"details": "https://www.kslegislature.gov/li/api/v13/rev-1/bill_status/HB2015"
+},
+{
+"BILLNO": "SB24",
+"EFFECTIVEDATE": "This act shall take effect and be in force from and after its publication in the statute book.",
+"HISTORY": [
+{
+"action_code": "misc_bs_100",
+"chamber": "Senate",
+"journal_page_number": "1301",
+"occurred_datetime": "2025-04-25T10:22:12",
+"session_date": "2025-04-11",
+"status": "The Legislature having adjourned sine die on April 11, 2025, there was no opportunity to reconsider and the veto is sustained."
+},
+{
+"action_code": "gov_mg_154",
+"chamber": "Senate",
+"journal_page_number": "1300",
+"occurred_datetime": "2025-04-25T10:19:19",
+"session_date": "2025-04-11",
+"status": "Vetoed by Governor; Returned to Senate on Friday, April 25, 2025"
+},
+{
+"action_code": "ee_enrb_149",
+"chamber": "Senate",
+"journal_page_number": "1302",
+"occurred_datetime": "2025-04-18T10:17:26",
+"session_date": "2025-04-11",
+"status": "Enrolled and presented to Governor on Friday, April 18, 2025"
+},
+{
+"action_code": "ccac_om_832",
+"chamber": "Senate",
+"journal_page_number": "1204",
+"occurred_datetime": "2025-04-11T10:29:49",
+"session_date": "2025-04-11",
+"status": "Conference Committee Report was adopted;  Yea: 40 Nay: 0"
+},
+{
+"action_code": "mot_susp_202",
+"chamber": "Senate",
+"journal_page_number": "1098",
+"occurred_datetime": "2025-04-10T14:10:22",
+"session_date": "2025-04-10",
+"status": "Motion to suspend Joint Rule 4 (k) to allow consideration adopted;"
+},
+{
+"action_code": "ccac_om_832",
+"chamber": "House",
+"journal_page_number": "1194",
+"occurred_datetime": "2025-03-27T20:25:45",
+"session_date": "2025-03-27",
+"status": "Conference Committee Report was adopted;  Yea: 76 Nay: 48"
+},
+{
+"action_code": "ccr_rel_100",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2025-03-27T16:28:58",
+"session_date": "2025-03-27",
+"status": "Conference committee report now available"
+},
+{
+"action_code": "ccac_ccr_375",
+"chamber": "Senate",
+"journal_page_number": "620",
+"occurred_datetime": "2025-03-27T14:18:28",
+"session_date": "2025-03-27",
+"status": "Conference Committee Report agree to disagree adopted;  Senator Erickson,  Senator Thomas and  Senator Sykes appointed as second conferees"
+},
+{
+"action_code": "ccac_ccr_375",
+"chamber": "House",
+"journal_page_number": "735",
+"occurred_datetime": "2025-03-27T10:15:33",
+"session_date": "2025-03-27",
+"status": "Conference Committee Report agree to disagree adopted;  Representative Estes,  Representative McNorton and  Representative Stogsdill appointed as second conferees"
+},
+{
+"action_code": "ccr_rel_100",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2025-03-27T08:52:15",
+"session_date": "2025-03-27",
+"status": "Conference committee report now available"
+},
+{
+"action_code": "ccac_cc_378",
+"chamber": "House",
+"journal_page_number": "680",
+"occurred_datetime": "2025-03-26T15:24:10",
+"session_date": "2025-03-26",
+"status": "Representative Estes,  Representative McNorton, and  Representative Stogsdill are appointed to replace  Representative Sutton,  Representative Bergkamp, and  Representative Neighbor on the Conference Committee"
+},
+{
+"action_code": "ccac_cc_378",
+"chamber": "Senate",
+"journal_page_number": "598",
+"occurred_datetime": "2025-03-26T14:56:35",
+"session_date": "2025-03-26",
+"status": "Senator Erickson,  Senator Thomas, and  Senator Sykes are appointed to replace  Senator Dietrich,  Senator Fagg, and  Senator Francisco on the Conference Committee"
+},
+{
+"action_code": "ccac_om_370",
+"chamber": "House",
+"journal_page_number": "526",
+"occurred_datetime": "2025-03-18T11:36:11",
+"session_date": "2025-03-18",
+"status": "Motion to accede adopted;  Representative Sutton,  Representative Bergkamp and  Representative Neighbor appointed as  conferees"
+},
+{
+"action_code": "cur_con_374",
+"chamber": "Senate",
+"conferee_names": [
+"Senator Dietrich",
+"Senator Fagg",
+"Senator Francisco"
+],
+"journal_page_number": "312",
+"occurred_datetime": "2025-03-17T14:58:02",
+"session_date": "2025-03-17",
+"status": "Nonconcurred with amendments; Conference Committee requested; appointed"
+},
+{
+"action_code": "efa_fabc_343",
+"chamber": "House",
+"journal_page_number": "457",
+"occurred_datetime": "2025-03-13T12:49:17",
+"session_date": "2025-03-13",
+"status": "Emergency Final Action - Passed as amended;  Yea: 106 Nay: 17"
+},
+{
+"action_code": "fa_om_912",
+"chamber": "House",
+"journal_page_number": "454",
+"occurred_datetime": "2025-03-13T12:34:13",
+"session_date": "2025-03-13",
+"status": "Motion to advance to Emergency Final Action adopted;"
+},
+{
+"action_code": "cow_jcow_191",
+"chamber": "House",
+"journal_page_number": "453",
+"occurred_datetime": "2025-03-13T12:28:03",
+"session_date": "2025-03-13",
+"status": "Committee of the Whole - Be passed as amended"
+},
+{
+"action_code": "cow_jcow_195",
+"chamber": "House",
+"journal_page_number": "453",
+"occurred_datetime": "2025-03-13T12:27:03",
+"session_date": "2025-03-13",
+"status": "Committee of the Whole - Committee Report be adopted"
+},
+{
+"action_code": "cow_jcow_695",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2025-03-13T12:26:44",
+"session_date": "2025-03-13",
+"status": "Committee of the Whole - Now working on"
+},
+{
+"action_code": "cr_rsc_282",
+"chamber": "House",
+"committee_names": [
+"Committee on Insurance"
+],
+"journal_page_number": "364",
+"occurred_datetime": "2025-02-27T12:52:29",
+"session_date": "2025-02-27",
+"status": "Committee Report recommending bill be passed as amended by"
+},
+{
+"action_code": "misc_he_200",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2025-02-25T09:12:43",
+"session_date": "2025-02-25",
+"status": "Hearing: Wednesday, February 26, 2025, 3:30 PM Room 218-N"
+},
+{
+"action_code": "ref_rbc_310",
+"chamber": "House",
+"committee_names": [
+"Committee on Insurance"
+],
+"journal_page_number": "301",
+"occurred_datetime": "2025-02-20T15:33:37",
+"session_date": "2025-02-20",
+"status": "Referred to"
+},
+{
+"action_code": "intro_iopbc_158",
+"chamber": "House",
+"journal_page_number": "295",
+"occurred_datetime": "2025-02-19T14:10:52",
+"session_date": "2025-02-19",
+"status": "Received and Introduced"
+},
+{
+"action_code": "fa_fabc_340",
+"chamber": "Senate",
+"journal_page_number": "189",
+"occurred_datetime": "2025-02-19T11:40:44",
+"session_date": "2025-02-19",
+"status": "Final Action - Passed;   Yea: 40 Nay: 0"
+},
+{
+"action_code": "cow_jcow_180",
+"chamber": "Senate",
+"journal_page_number": "159",
+"occurred_datetime": "2025-02-18T10:37:06",
+"session_date": "2025-02-18",
+"status": "Committee of the Whole - Be passed"
+},
+{
+"action_code": "cow_jcow_695",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-02-18T10:35:59",
+"session_date": "2025-02-18",
+"status": "Committee of the Whole - Now working on"
+},
+{
+"action_code": "cr_rsc_281",
+"chamber": "Senate",
+"committee_names": [
+"Committee on Financial Institutions and Insurance"
+],
+"journal_page_number": "97",
+"occurred_datetime": "2025-02-03T15:25:48",
+"session_date": "2025-02-03",
+"status": "Committee Report recommending bill be passed by"
+},
+{
+"action_code": "ref_rbc_310",
+"chamber": "Senate",
+"committee_names": [
+"Committee on Financial Institutions and Insurance"
+],
+"journal_page_number": "27",
+"occurred_datetime": "2025-01-17T07:47:58",
+"session_date": "2025-01-17",
+"status": "Referred to"
+},
+{
+"action_code": "intro_ibc_157",
+"chamber": "Senate",
+"journal_page_number": "23",
+"occurred_datetime": "2025-01-16T15:07:13",
+"session_date": "2025-01-16",
+"status": "Introduced"
+}
+],
+"LONGTITLE": "AN ACT concerning education; relating to the Kansas promise scholarship program; expanding the postsecondary educational institutions eligible to participate in such program; increasing the maximum appropriation for such program; amending K.S.A. 2024 Supp. 74-32,271, 74-32,274 and 74-32,274, as amended by section 2 of this act, and repealing the existing sections.",
+"NAME": "SB24",
+"ORIGINAL_SPONSOR": [
+"Committee on Financial Institutions and Insurance"
+],
+"RELATEDRS": "25rs0412",
+"SHORTTITLE": "Expanding the postsecondary educational institutions eligible to participate in the Kansas promise scholarship program and increasing the maximum annual appropriation limit.",
+"SPONSOR_NAMES": [
+"Committee on Financial Institutions and Insurance"
+],
+"STATUS": "introduced",
+"details": "https://www.kslegislature.gov/li/api/v13/rev-1/bill_status/SB24"
+},
+{
+"BILLNO": "HB2007",
+"EFFECTIVEDATE": "This act shall take effect and be in force from and after its publication in the statute book.",
+"HISTORY": [
+{
+"action_code": "gov_mg_150",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2025-04-25T11:37:07",
+"session_date": "2025-04-11",
+"status": "Approved by Governor on Thursday, April 24, 2025"
+},
+{
+"action_code": "ee_enrb_149",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2025-04-18T10:07:17",
+"session_date": "2025-04-11",
+"status": "Enrolled and presented to Governor on Friday, April 18, 2025"
+},
+{
+"action_code": "ee_eng_225",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2025-04-14T15:33:56",
+"session_date": "2025-04-11",
+"status": "Engrossed on Monday, April 14, 2025"
+},
+{
+"action_code": "ccac_om_832",
+"chamber": "House",
+"journal_page_number": "1526",
+"occurred_datetime": "2025-04-11T16:19:28",
+"session_date": "2025-04-11",
+"status": "Conference Committee Report was adopted;  Yea: 121 Nay: 0"
+},
+{
+"action_code": "mot_susp_202",
+"chamber": "House",
+"journal_page_number": "1475",
+"occurred_datetime": "2025-04-11T15:28:40",
+"session_date": "2025-04-11",
+"status": "Motion to suspend Joint Rule 4 (k) to allow consideration adopted;"
+},
+{
+"action_code": "ccac_om_832",
+"chamber": "Senate",
+"journal_page_number": "1290",
+"occurred_datetime": "2025-04-11T13:56:20",
+"session_date": "2025-04-11",
+"status": "Conference Committee Report was adopted;  Yea: 40 Nay: 0"
+},
+{
+"action_code": "mot_susp_202",
+"chamber": "Senate",
+"journal_page_number": "1200",
+"occurred_datetime": "2025-04-11T11:53:17",
+"session_date": "2025-04-11",
+"status": "Motion to suspend Joint Rule 4 (k) to allow consideration adopted;"
+},
+{
+"action_code": "ccr_rel_100",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-04-11T11:08:38",
+"session_date": "2025-04-11",
+"status": "Conference committee report now available"
+},
+{
+"action_code": "ccac_om_370",
+"chamber": "Senate",
+"journal_page_number": "398",
+"occurred_datetime": "2025-03-20T10:54:29",
+"session_date": "2025-03-20",
+"status": "Motion to accede adopted;  Senator Billinger,  Senator Claeys, J.R. and  Senator Pettey appointed as  conferees"
+},
+{
+"action_code": "cur_con_374",
+"chamber": "House",
+"conferee_names": [
+"Representative Waymaster",
+"Representative Williams, K.",
+"Representative Ballard"
+],
+"journal_page_number": "564",
+"occurred_datetime": "2025-03-20T09:50:16",
+"session_date": "2025-03-20",
+"status": "Nonconcurred with amendments; Conference Committee requested; appointed"
+},
+{
+"action_code": "efa_fabc_926",
+"chamber": "Senate",
+"journal_page_number": "329",
+"occurred_datetime": "2025-03-18T19:09:48",
+"session_date": "2025-03-18",
+"status": "Emergency Final Action - Substitute passed as amended;   Yea: 27 Nay: 13"
+},
+{
+"action_code": "cow_jcow_197",
+"chamber": "Senate",
+"journal_page_number": "320",
+"occurred_datetime": "2025-03-18T19:01:11",
+"session_date": "2025-03-18",
+"status": "Committee of the Whole - Substitute bill be passed as amended"
+},
+{
+"action_code": "cow_jcow_726",
+"chamber": "Senate",
+"journal_page_number": "322",
+"occurred_datetime": "2025-03-18T18:59:27",
+"session_date": "2025-03-18",
+"status": "Committee of the Whole - Amendment by  Senator Tyson was adopted"
+},
+{
+"action_code": "cow_jcow_707",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-03-18T18:58:15",
+"session_date": "2025-03-18",
+"status": "Committee of the Whole - Motion to Amend - Offered by  Senator Tyson"
+},
+{
+"action_code": "cow_jcow_726",
+"chamber": "Senate",
+"journal_page_number": "321",
+"occurred_datetime": "2025-03-18T18:57:39",
+"session_date": "2025-03-18",
+"status": "Committee of the Whole - Amendment by  Senator Shane was adopted"
+},
+{
+"action_code": "cow_jcow_707",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-03-18T18:55:09",
+"session_date": "2025-03-18",
+"status": "Committee of the Whole - Motion to Amend - Offered by  Senator Shane"
+},
+{
+"action_code": "cow_jcow_695",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-03-18T18:54:37",
+"session_date": "2025-03-18",
+"status": "Committee of the Whole - Now working on"
+},
+{
+"action_code": "cow_jcow_727",
+"chamber": "Senate",
+"journal_page_number": "324",
+"occurred_datetime": "2025-03-18T18:22:41",
+"session_date": "2025-03-18",
+"status": "Committee of the Whole - Amendment by  Senator Francisco was rejected"
+},
+{
+"action_code": "cow_jcow_707",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-03-18T18:15:31",
+"session_date": "2025-03-18",
+"status": "Committee of the Whole - Motion to Amend - Offered by  Senator Francisco"
+},
+{
+"action_code": "cow_jcow_726",
+"chamber": "Senate",
+"journal_page_number": "321",
+"occurred_datetime": "2025-03-18T18:14:06",
+"session_date": "2025-03-18",
+"status": "Committee of the Whole - Amendment by  Senator Francisco was adopted"
+},
+{
+"action_code": "cow_jcow_707",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-03-18T18:10:47",
+"session_date": "2025-03-18",
+"status": "Committee of the Whole - Motion to Amend - Offered by  Senator Francisco"
+},
+{
+"action_code": "cow_jcow_727",
+"chamber": "Senate",
+"journal_page_number": "324",
+"occurred_datetime": "2025-03-18T18:07:09",
+"session_date": "2025-03-18",
+"status": "Committee of the Whole - Amendment by  Senator Francisco was rejected"
+},
+{
+"action_code": "cow_jcow_707",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-03-18T18:04:23",
+"session_date": "2025-03-18",
+"status": "Committee of the Whole - Motion to Amend - Offered by  Senator Francisco"
+},
+{
+"action_code": "cow_jcow_726",
+"chamber": "Senate",
+"journal_page_number": "321",
+"occurred_datetime": "2025-03-18T18:02:51",
+"session_date": "2025-03-18",
+"status": "Committee of the Whole - Amendment by  Senator Francisco was adopted"
+},
+{
+"action_code": "cow_jcow_707",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-03-18T17:51:21",
+"session_date": "2025-03-18",
+"status": "Committee of the Whole - Motion to Amend - Offered by  Senator Francisco"
+},
+{
+"action_code": "cow_jcow_727",
+"chamber": "Senate",
+"journal_page_number": "324",
+"occurred_datetime": "2025-03-18T17:50:20",
+"session_date": "2025-03-18",
+"status": "Committee of the Whole - Amendment by  Senator Francisco was rejected"
+},
+{
+"action_code": "cow_jcow_707",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-03-18T17:44:43",
+"session_date": "2025-03-18",
+"status": "Committee of the Whole - Motion to Amend - Offered by  Senator Francisco"
+},
+{
+"action_code": "cow_jcow_728",
+"chamber": "Senate",
+"journal_page_number": "324",
+"occurred_datetime": "2025-03-18T17:42:36",
+"session_date": "2025-03-18",
+"status": "Committee of the Whole - Amendment by  Senator Shane was withdrawn"
+},
+{
+"action_code": "cow_jcow_707",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-03-18T17:35:36",
+"session_date": "2025-03-18",
+"status": "Committee of the Whole - Motion to Amend - Offered by  Senator Shane"
+},
+{
+"action_code": "cow_jcow_726",
+"chamber": "Senate",
+"journal_page_number": "321",
+"occurred_datetime": "2025-03-18T17:33:49",
+"session_date": "2025-03-18",
+"status": "Committee of the Whole - Amendment by  Senator Dietrich was adopted"
+},
+{
+"action_code": "cow_jcow_707",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-03-18T17:15:48",
+"session_date": "2025-03-18",
+"status": "Committee of the Whole - Motion to Amend - Offered by  Senator Dietrich"
+},
+{
+"action_code": "cow_jcow_727",
+"chamber": "Senate",
+"journal_page_number": "324",
+"occurred_datetime": "2025-03-18T17:15:08",
+"session_date": "2025-03-18",
+"status": "Committee of the Whole - Amendment by  Senator Sykes was rejected  Yea: 12 Nay: 26"
+},
+{
+"action_code": "cow_jcow_707",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-03-18T17:00:38",
+"session_date": "2025-03-18",
+"status": "Committee of the Whole - Motion to Amend - Offered by  Senator Sykes"
+},
+{
+"action_code": "cow_jcow_727",
+"chamber": "Senate",
+"journal_page_number": "323",
+"occurred_datetime": "2025-03-18T16:58:40",
+"session_date": "2025-03-18",
+"status": "Committee of the Whole - Amendment by  Senator Holscher was rejected  Yea: 9 Nay: 29"
+},
+{
+"action_code": "cow_jcow_707",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-03-18T16:34:55",
+"session_date": "2025-03-18",
+"status": "Committee of the Whole - Motion to Amend - Offered by  Senator Holscher"
+},
+{
+"action_code": "cow_jcow_726",
+"chamber": "Senate",
+"journal_page_number": "321",
+"occurred_datetime": "2025-03-18T16:31:02",
+"session_date": "2025-03-18",
+"status": "Committee of the Whole - Amendment by  Senator Shallenburger was adopted"
+},
+{
+"action_code": "cow_jcow_707",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-03-18T16:25:15",
+"session_date": "2025-03-18",
+"status": "Committee of the Whole - Motion to Amend - Offered by  Senator Shallenburger"
+},
+{
+"action_code": "cow_jcow_726",
+"chamber": "Senate",
+"journal_page_number": "320",
+"occurred_datetime": "2025-03-18T16:24:08",
+"session_date": "2025-03-18",
+"status": "Committee of the Whole - Amendment by  Senator Shallenburger was adopted"
+},
+{
+"action_code": "cow_jcow_707",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-03-18T16:20:42",
+"session_date": "2025-03-18",
+"status": "Committee of the Whole - Motion to Amend - Offered by  Senator Shallenburger"
+},
+{
+"action_code": "cow_jcow_727",
+"chamber": "Senate",
+"journal_page_number": "323",
+"occurred_datetime": "2025-03-18T16:19:34",
+"session_date": "2025-03-18",
+"status": "Committee of the Whole - Amendment by  Senator Corson was rejected  Yea: 10 Nay: 30"
+},
+{
+"action_code": "cow_jcow_707",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-03-18T16:09:22",
+"session_date": "2025-03-18",
+"status": "Committee of the Whole - Motion to Amend - Offered by  Senator Corson"
+},
+{
+"action_code": "cow_jcow_727",
+"chamber": "Senate",
+"journal_page_number": "322",
+"occurred_datetime": "2025-03-18T16:08:21",
+"session_date": "2025-03-18",
+"status": "Committee of the Whole - Amendment by  Senator Pettey was rejected  Yea: 11 Nay: 29"
+},
+{
+"action_code": "cow_jcow_707",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-03-18T15:50:56",
+"session_date": "2025-03-18",
+"status": "Committee of the Whole - Motion to Amend - Offered by  Senator Pettey"
+},
+{
+"action_code": "cow_jcow_727",
+"chamber": "Senate",
+"journal_page_number": "322",
+"occurred_datetime": "2025-03-18T15:50:16",
+"session_date": "2025-03-18",
+"status": "Committee of the Whole - Amendment by  Senator Blew was rejected"
+},
+{
+"action_code": "cow_jcow_707",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-03-18T15:41:29",
+"session_date": "2025-03-18",
+"status": "Committee of the Whole - Motion to Amend - Offered by  Senator Blew"
+},
+{
+"action_code": "cow_jcow_726",
+"chamber": "Senate",
+"journal_page_number": "320",
+"occurred_datetime": "2025-03-18T15:40:37",
+"session_date": "2025-03-18",
+"status": "Committee of the Whole - Amendment by  Senator Blew was adopted"
+},
+{
+"action_code": "cow_jcow_707",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-03-18T15:36:07",
+"session_date": "2025-03-18",
+"status": "Committee of the Whole - Motion to Amend - Offered by  Senator Blew"
+},
+{
+"action_code": "cow_jcow_704",
+"chamber": "Senate",
+"journal_page_number": "320",
+"occurred_datetime": "2025-03-18T15:29:11",
+"session_date": "2025-03-18",
+"status": "Committee of the Whole - Committee Report be adopted recommending substitute bill be passed"
+},
+{
+"action_code": "cow_jcow_695",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-03-18T15:28:51",
+"session_date": "2025-03-18",
+"status": "Committee of the Whole - Now working on"
+},
+{
+"action_code": "cr_rsc_292",
+"chamber": "Senate",
+"committee_names": [
+"Committee on Ways and Means"
+],
+"journal_page_number": "316",
+"occurred_datetime": "2025-03-17T15:23:20",
+"session_date": "2025-03-17",
+"status": "Committee Report recommending substitute bill be passed by"
+},
+{
+"action_code": "misc_he_200",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-03-05T13:44:42",
+"session_date": "2025-03-05",
+"status": "Hearing: Monday, March 10, 2025, 10:30 AM Room 548-S"
+},
+{
+"action_code": "misc_he_200",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-03-05T13:44:42",
+"session_date": "2025-03-05",
+"status": "Hearing continuation: Thursday, March 13, 2025, 10:30 AM Room 548-S"
+},
+{
+"action_code": "misc_he_200",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-03-05T13:44:42",
+"session_date": "2025-03-05",
+"status": "Hearing continuation: Tuesday, March 11, 2025, 10:30 AM Room 548-S"
+},
+{
+"action_code": "misc_he_200",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-03-05T13:44:42",
+"session_date": "2025-03-05",
+"status": "Hearing continuation: Wednesday, March 12, 2025, 10:30 AM Room 548-S"
+},
+{
+"action_code": "ref_rbc_311",
+"chamber": "Senate",
+"committee_names": [
+"Committee on Ways and Means"
+],
+"journal_page_number": "209",
+"occurred_datetime": "2025-02-20T09:15:49",
+"session_date": "2025-02-20",
+"status": "Referred to"
+},
+{
+"action_code": "ee_eng_225",
+"chamber": "House",
+"journal_page_number": "299",
+"occurred_datetime": "2025-02-19T19:07:32",
+"session_date": "2025-02-19",
+"status": "Engrossed on Wednesday, February 19, 2025"
+},
+{
+"action_code": "intro_iopbc_158",
+"chamber": "Senate",
+"journal_page_number": "183",
+"occurred_datetime": "2025-02-19T17:52:51",
+"session_date": "2025-02-19",
+"status": "Received and Introduced"
+},
+{
+"action_code": "fa_fabc_921",
+"chamber": "House",
+"journal_page_number": "284",
+"occurred_datetime": "2025-02-19T09:50:54",
+"session_date": "2025-02-19",
+"status": "Final Action - Substitute passed as amended;   Yea: 83 Nay: 36"
+},
+{
+"action_code": "cow_jcow_197",
+"chamber": "House",
+"journal_page_number": "280",
+"occurred_datetime": "2025-02-18T17:43:52",
+"session_date": "2025-02-18",
+"status": "Committee of the Whole - Substitute bill be passed as amended"
+},
+{
+"action_code": "cow_jcow_727",
+"chamber": "House",
+"journal_page_number": "279",
+"occurred_datetime": "2025-02-18T17:34:23",
+"session_date": "2025-02-18",
+"status": "Committee of the Whole - Amendment by  Representative Ousley was rejected  Yea: 40 Nay: 76"
+},
+{
+"action_code": "cow_jcow_707",
+"chamber": "House",
+"journal_page_number": "279",
+"occurred_datetime": "2025-02-18T17:13:47",
+"session_date": "2025-02-18",
+"status": "Committee of the Whole - Motion to Amend - Offered by  Representative Ousley"
+},
+{
+"action_code": "cow_jcow_726",
+"chamber": "House",
+"journal_page_number": "279",
+"occurred_datetime": "2025-02-18T17:11:28",
+"session_date": "2025-02-18",
+"status": "Committee of the Whole - Amendment by  Representative Williams, K. was adopted"
+},
+{
+"action_code": "cow_jcow_707",
+"chamber": "House",
+"journal_page_number": "279",
+"occurred_datetime": "2025-02-18T17:08:33",
+"session_date": "2025-02-18",
+"status": "Committee of the Whole - Motion to Amend - Offered by  Representative Williams, K."
+},
+{
+"action_code": "cow_jcow_727",
+"chamber": "House",
+"journal_page_number": "278",
+"occurred_datetime": "2025-02-18T16:56:14",
+"session_date": "2025-02-18",
+"status": "Committee of the Whole - Amendment by  Representative Wikle was rejected  Yea: 34 Nay: 82"
+},
+{
+"action_code": "cow_jcow_906",
+"chamber": "House",
+"journal_page_number": "282",
+"occurred_datetime": "2025-02-18T16:40:56",
+"session_date": "2025-02-18",
+"status": "Representative Hoheisel challenged the amendment under the Pay-Go provision of House Rule 2110. The amendment was ruled to be in order."
+},
+{
+"action_code": "cow_jcow_707",
+"chamber": "House",
+"journal_page_number": "278",
+"occurred_datetime": "2025-02-18T16:29:15",
+"session_date": "2025-02-18",
+"status": "Committee of the Whole - Motion to Amend - Offered by  Representative Wikle"
+},
+{
+"action_code": "cow_jcow_727",
+"chamber": "House",
+"journal_page_number": "278",
+"occurred_datetime": "2025-02-18T16:27:18",
+"session_date": "2025-02-18",
+"status": "Committee of the Whole - Amendment by  Representative Carr was rejected"
+},
+{
+"action_code": "cow_jcow_707",
+"chamber": "House",
+"journal_page_number": "278",
+"occurred_datetime": "2025-02-18T16:19:45",
+"session_date": "2025-02-18",
+"status": "Committee of the Whole - Motion to Amend - Offered by  Representative Carr"
+},
+{
+"action_code": "cow_jcow_727",
+"chamber": "House",
+"journal_page_number": "278",
+"occurred_datetime": "2025-02-18T16:13:56",
+"session_date": "2025-02-18",
+"status": "Committee of the Whole - Amendment by  Representative Hoye was rejected"
+},
+{
+"action_code": "cow_jcow_707",
+"chamber": "House",
+"journal_page_number": "278",
+"occurred_datetime": "2025-02-18T15:50:01",
+"session_date": "2025-02-18",
+"status": "Committee of the Whole - Motion to Amend - Offered by  Representative Hoye"
+},
+{
+"action_code": "cow_jcow_726",
+"chamber": "House",
+"journal_page_number": "277",
+"occurred_datetime": "2025-02-18T15:40:28",
+"session_date": "2025-02-18",
+"status": "Committee of the Whole - Amendment by  Representative Fairchild was adopted"
+},
+{
+"action_code": "cow_jcow_707",
+"chamber": "House",
+"journal_page_number": "277",
+"occurred_datetime": "2025-02-18T15:36:01",
+"session_date": "2025-02-18",
+"status": "Committee of the Whole - Motion to Amend - Offered by  Representative Fairchild"
+},
+{
+"action_code": "cow_jcow_704",
+"chamber": "House",
+"journal_page_number": "277",
+"occurred_datetime": "2025-02-18T15:27:03",
+"session_date": "2025-02-18",
+"status": "Committee of the Whole - Committee Report be adopted recommending substitute bill be passed"
+},
+{
+"action_code": "cow_jcow_695",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2025-02-18T15:26:38",
+"session_date": "2025-02-18",
+"status": "Committee of the Whole - Now working on"
+},
+{
+"action_code": "cow_jcow_201",
+"chamber": "House",
+"journal_page_number": "266",
+"occurred_datetime": "2025-02-18T11:36:35",
+"session_date": "2025-02-18",
+"status": "Committee of the Whole - Passed over and retain a place on the calendar"
+},
+{
+"action_code": "cow_jcow_695",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2025-02-18T11:36:18",
+"session_date": "2025-02-18",
+"status": "Committee of the Whole - Now working on"
+},
+{
+"action_code": "cr_rsc_292",
+"chamber": "House",
+"committee_names": [
+"Committee on Appropriations"
+],
+"journal_page_number": "255",
+"occurred_datetime": "2025-02-17T13:51:25",
+"session_date": "2025-02-17",
+"status": "Committee Report recommending substitute bill be passed by"
+},
+{
+"action_code": "misc_he_200",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2025-01-28T17:15:14",
+"session_date": "2025-01-29",
+"status": "Hearing: Tuesday, February 4, 2025, 9:00 AM Room 112-N"
+},
+{
+"action_code": "ref_rbc_310",
+"chamber": "House",
+"committee_names": [
+"Committee on Appropriations"
+],
+"journal_page_number": "23",
+"occurred_datetime": "2025-01-14T09:45:15",
+"session_date": "2025-01-14",
+"status": "Referred to"
+},
+{
+"action_code": "intro_ibc_157",
+"chamber": "House",
+"journal_page_number": "18",
+"occurred_datetime": "2025-01-13T15:08:35",
+"session_date": "2025-01-13",
+"status": "Introduced"
+}
+],
+"LONGTITLE": "AN ACT reconciling multiple amendments to certain statutes; amending K.S.A. 17-7929, as amended by section 4 of 2025 House Bill No. 2117, 25-4180, as amended by section 1 of 2025 House Bill No. 2106, 40-252, as amended by section 9 of 2025 House Bill No. 2050, and 40-3401, as amended by section 1 of 2025 House Bill No. 2039, and K.S.A. 2024 Supp. 8-1,141, 39-923, 39-2009, 40-4302, as amended by section 24 of 2025 House Bill No. 2334, 45-229, as amended by section 1 of 2025 House Bill No. 2166, 59-2946, as amended by section 10 of 2025 House Bill No. 2249, 59-29b46, as amended by section 11 of 2025 House Bill No. 2249, 72-5170 and 77-440, as amended by section 2 of 2025 Senate Bill No. 77, and repealing the existing sections; also repealing K.S.A. 17-7929, as amended by section 33 of 2025 House Bill No. 2371, 25-4180, as amended by section 15 of 2025 House Bill No. 2206, 40-252, as amended by section 15 of 2025 House Bill No. 2334, and 40-3401, as amended by section 7 of 2025 House Bill No. 2249, and K.S.A. 2024 Supp. 8-1,141a, 21-5705a, 39-923b, 39-2009a, 40-4302, as amended by section 30 of 2025 House Bill No. 2050, 45-229, as amended by section 11 of chapter 95 of the 2024 Session Laws of Kansas, 59-2946, as amended by section 157 of 2025 House Bill No. 2359, 59-29b46, as amended by section 151 of 2025 House Bill No. 2359, 59-3077, as amended by section 14 of 2025 House Bill No. 2249, 72-5170a and 77-440, as amended by section 28 of 2025 House Bill No. 2206.",
+"NAME": "HB2007",
+"ORIGINAL_SPONSOR": [
+"Representative Waymaster"
+],
+"RELATEDRS": "25rs1800",
+"SHORTTITLE": "Senate Substitute for Substitute for HB 2007 by Committee on Ways and Means - Reconciling multiple amendments to certain statutes.",
+"SPONSOR_NAMES": [
+"Committee on Ways and Means"
+],
+"STATUS": "enacted",
+"details": "https://www.kslegislature.gov/li/api/v13/rev-1/bill_status/HB2007"
+},
+{
+"BILLNO": "HB2028",
+"EFFECTIVEDATE": "This act shall take effect and be in force from and after its publication in the Kansas register.",
+"HISTORY": [
+{
+"action_code": "gov_avm_129",
+"chamber": "House",
+"journal_page_number": "1571",
+"occurred_datetime": "2025-04-11T16:35:40",
+"session_date": "2025-04-11",
+"status": "No motion to reconsider vetoed bill; Veto sustained"
+},
+{
+"action_code": "gov_mg_154",
+"chamber": "House",
+"journal_page_number": "1344",
+"occurred_datetime": "2025-04-09T17:20:01",
+"session_date": "2025-04-10",
+"status": "Vetoed by Governor; Returned to House on Wednesday, April 9, 2025"
+},
+{
+"action_code": "ee_enrb_149",
+"chamber": "House",
+"journal_page_number": "1376",
+"occurred_datetime": "2025-04-04T13:45:54",
+"session_date": "2025-04-10",
+"status": "Enrolled and presented to Governor on Friday, April 4, 2025"
+},
+{
+"action_code": "ee_eng_225",
+"chamber": "House",
+"journal_page_number": "1375",
+"occurred_datetime": "2025-04-01T09:56:09",
+"session_date": "2025-04-10",
+"status": "Engrossed on Monday, March 31, 2025"
+},
+{
+"action_code": "ccac_om_832",
+"chamber": "House",
+"journal_page_number": "1311",
+"occurred_datetime": "2025-03-27T23:26:12",
+"session_date": "2025-03-27",
+"status": "Conference Committee Report was adopted;  Yea: 65 Nay: 59"
+},
+{
+"action_code": "ccac_om_832",
+"chamber": "Senate",
+"journal_page_number": "483",
+"occurred_datetime": "2025-03-26T21:11:51",
+"session_date": "2025-03-26",
+"status": "Conference Committee Report was adopted;  Yea: 40 Nay: 0"
+},
+{
+"action_code": "ccr_rel_100",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-03-26T18:16:17",
+"session_date": "2025-03-26",
+"status": "Conference committee report now available"
+},
+{
+"action_code": "ccac_om_370",
+"chamber": "Senate",
+"journal_page_number": "429",
+"occurred_datetime": "2025-03-24T17:21:53",
+"session_date": "2025-03-24",
+"status": "Motion to accede adopted;  Senator Peck,  Senator Alley and  Senator Ware appointed as  conferees"
+},
+{
+"action_code": "cur_con_374",
+"chamber": "House",
+"conferee_names": [
+"Representative Kessler",
+"Representative Schmoe",
+"Representative Miller"
+],
+"journal_page_number": "621",
+"occurred_datetime": "2025-03-24T14:10:04",
+"session_date": "2025-03-24",
+"status": "Nonconcurred with amendments; Conference Committee requested; appointed"
+},
+{
+"action_code": "efa_fabc_343",
+"chamber": "Senate",
+"journal_page_number": "412",
+"occurred_datetime": "2025-03-20T20:49:52",
+"session_date": "2025-03-20",
+"status": "Emergency Final Action - Passed as amended;  Yea: 37 Nay: 3"
+},
+{
+"action_code": "cow_jcow_708",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-03-20T15:34:39",
+"session_date": "2025-03-20",
+"status": "Committee of the Whole - Be passed as further amended"
+},
+{
+"action_code": "cow_jcow_726",
+"chamber": "Senate",
+"journal_page_number": "401",
+"occurred_datetime": "2025-03-20T15:34:11",
+"session_date": "2025-03-20",
+"status": "Committee of the Whole - Amendment by  Senator Owens was adopted"
+},
+{
+"action_code": "cow_jcow_707",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-03-20T15:33:21",
+"session_date": "2025-03-20",
+"status": "Committee of the Whole - Motion to Amend - Offered by  Senator Owens"
+},
+{
+"action_code": "cow_jcow_726",
+"chamber": "Senate",
+"journal_page_number": "401",
+"occurred_datetime": "2025-03-20T15:27:32",
+"session_date": "2025-03-20",
+"status": "Committee of the Whole - Amendment by  Senator Peck was adopted"
+},
+{
+"action_code": "cow_jcow_707",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-03-20T15:22:16",
+"session_date": "2025-03-20",
+"status": "Committee of the Whole - Motion to Amend - Offered by  Senator Peck"
+},
+{
+"action_code": "cow_jcow_195",
+"chamber": "Senate",
+"journal_page_number": "400",
+"occurred_datetime": "2025-03-20T15:20:03",
+"session_date": "2025-03-20",
+"status": "Committee of the Whole - Committee Report be adopted"
+},
+{
+"action_code": "cow_jcow_695",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-03-20T15:19:36",
+"session_date": "2025-03-20",
+"status": "Committee of the Whole - Now working on"
+},
+{
+"action_code": "cr_rsc_282",
+"chamber": "Senate",
+"committee_names": [
+"Committee on Agriculture and Natural Resources"
+],
+"journal_page_number": "330",
+"occurred_datetime": "2025-03-18T18:55:08",
+"session_date": "2025-03-18",
+"status": "Committee Report recommending bill be passed as amended by"
+},
+{
+"action_code": "misc_he_200",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-03-12T14:58:15",
+"session_date": "2025-03-12",
+"status": "Hearing: Monday, March 17, 2025, 8:30 AM Room 144-S"
+},
+{
+"action_code": "ref_rbc_310",
+"chamber": "Senate",
+"committee_names": [
+"Committee on Agriculture and Natural Resources"
+],
+"journal_page_number": "243",
+"occurred_datetime": "2025-03-07T07:48:56",
+"session_date": "2025-03-07",
+"status": "Referred to"
+},
+{
+"action_code": "intro_iopbc_158",
+"chamber": "Senate",
+"journal_page_number": "234",
+"occurred_datetime": "2025-03-06T14:03:35",
+"session_date": "2025-03-06",
+"status": "Received and Introduced"
+},
+{
+"action_code": "fa_fabc_340",
+"chamber": "House",
+"journal_page_number": "397",
+"occurred_datetime": "2025-03-06T11:08:53",
+"session_date": "2025-03-06",
+"status": "Final Action - Passed;   Yea: 111 Nay: 11"
+},
+{
+"action_code": "cow_jcow_180",
+"chamber": "House",
+"journal_page_number": "384",
+"occurred_datetime": "2025-03-05T11:30:23",
+"session_date": "2025-03-05",
+"status": "Committee of the Whole - Be passed"
+},
+{
+"action_code": "cow_jcow_695",
+"chamber": "House",
+"journal_page_number": "384",
+"occurred_datetime": "2025-03-05T11:22:17",
+"session_date": "2025-03-05",
+"status": "Committee of the Whole - Now working on"
+},
+{
+"action_code": "cr_rsc_281",
+"chamber": "House",
+"committee_names": [
+"Committee on Federal and State Affairs"
+],
+"journal_page_number": "363",
+"occurred_datetime": "2025-02-27T12:51:41",
+"session_date": "2025-02-27",
+"status": "Committee Report recommending bill be passed by"
+},
+{
+"action_code": "misc_he_200",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2025-02-13T14:16:01",
+"session_date": "2025-02-13",
+"status": "Hearing: Monday, February 17, 2025, 9:00 AM Room 346-S"
+},
+{
+"action_code": "ref_rbc_310",
+"chamber": "House",
+"committee_names": [
+"Committee on Federal and State Affairs"
+],
+"journal_page_number": "92",
+"occurred_datetime": "2025-01-17T10:02:24",
+"session_date": "2025-01-17",
+"status": "Referred to"
+},
+{
+"action_code": "intro_ibc_157",
+"chamber": "House",
+"journal_page_number": "53",
+"occurred_datetime": "2025-01-16T11:09:14",
+"session_date": "2025-01-16",
+"status": "Introduced"
+}
+],
+"LONGTITLE": "AN ACT concerning wildlife; relating to hunting and fishing and hunting and fishing licenses; requiring the Kansas department of wildlife and parks to offer discounted resident senior combination hunting and fishing passes to residents of this state who are 65 years of age or older; increasing the maximum age to qualify for Kansas kids lifetime combination hunting and fishing licenses and removing the expiration date for such licenses; prohibiting nonresidents from hunting migratory waterfowl during certain times and places; increasing fees for migratory waterfowl stamps; amending K.S.A. 32-939 and K.S.A. 2024 Supp. 32-988 and 32-9,101 and repealing the existing sections; reviving and amending K.S.A. 32-9,100 and repealing the revived section; also repealing K.S.A. 32-9,100, as amended by section 64 of chapter 7 of the 2023 Session Laws of Kansas.",
+"NAME": "HB2028",
+"ORIGINAL_SPONSOR": [
+"Committee on Federal and State Affairs"
+],
+"RELATEDRS": "25rs0137",
+"SHORTTITLE": "Reviving a law providing for discounted hunting and fishing licenses for persons who are 65 years of age or older; changing the amount charged for lifetime hunting and fishing licenses for children five and younger to $300 and for those children ages six to 15 to $400,  prohibiting non-residents from hunting migratory waterfowl on public lands during the hunting season except on Sundays, Mondays, and Tuesdays; raising certain hunting fees;  and requiring the department of wildlife and parks to report to the house and senate committees on agriculture and natural resources on the impact of limiting out of state waterfowl hunters. ",
+"SPONSOR_NAMES": [
+"Committee on Federal and State Affairs"
+],
+"STATUS": "introduced",
+"details": "https://www.kslegislature.gov/li/api/v13/rev-1/bill_status/HB2028"
+},
+{
+"BILLNO": "SB4",
+"EFFECTIVEDATE": "This act shall take effect and be in force from and after its publication in the statute book.",
+"HISTORY": [
+{
+"action_code": "gov_avm_885",
+"chamber": "House",
+"journal_page_number": "639",
+"occurred_datetime": "2025-03-25T14:41:11",
+"session_date": "2025-03-25",
+"status": "Motion to override veto prevailed;  Yea: 84 Nay: 41"
+},
+{
+"action_code": "gov_avm_885",
+"chamber": "Senate",
+"journal_page_number": "439",
+"occurred_datetime": "2025-03-25T11:00:31",
+"session_date": "2025-03-25",
+"status": "Motion to override veto prevailed;  Yea: 30 Nay: 10"
+},
+{
+"action_code": "gov_mg_154",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-03-24T13:28:39",
+"session_date": "2025-03-24",
+"status": "Vetoed by Governor; Returned to Senate on Monday, March 24, 2025"
+},
+{
+"action_code": "ee_enrb_149",
+"chamber": "Senate",
+"journal_page_number": "308",
+"occurred_datetime": "2025-03-14T09:57:18",
+"session_date": "2025-03-14",
+"status": "Enrolled and presented to Governor on Friday, March 14, 2025"
+},
+{
+"action_code": "cur_con_335",
+"chamber": "Senate",
+"journal_page_number": "235",
+"occurred_datetime": "2025-03-06T15:57:28",
+"session_date": "2025-03-06",
+"status": "Concurred with amendments in conference;  Yea: 30 Nay: 10"
+},
+{
+"action_code": "ccac_om_370",
+"chamber": "House",
+"journal_page_number": "369",
+"occurred_datetime": "2025-03-03T11:05:44",
+"session_date": "2025-03-03",
+"status": "Motion to accede adopted;  Representative Proctor,  Representative Waggoner and  Representative Haskins appointed as  conferees"
+},
+{
+"action_code": "cur_con_374",
+"chamber": "Senate",
+"conferee_names": [
+"Senator Thompson",
+"Senator Blew",
+"Senator Faust Goudeau"
+],
+"journal_page_number": "220",
+"occurred_datetime": "2025-02-27T14:46:24",
+"session_date": "2025-02-27",
+"status": "Nonconcurred with amendments; Conference Committee requested; appointed"
+},
+{
+"action_code": "efa_fabc_343",
+"chamber": "House",
+"journal_page_number": "362",
+"occurred_datetime": "2025-02-27T12:50:28",
+"session_date": "2025-02-27",
+"status": "Emergency Final Action - Passed as amended;  Yea: 80 Nay: 39"
+},
+{
+"action_code": "fa_om_912",
+"chamber": "House",
+"journal_page_number": "361",
+"occurred_datetime": "2025-02-27T12:48:18",
+"session_date": "2025-02-27",
+"status": "Motion to advance to Emergency Final Action adopted;"
+},
+{
+"action_code": "cow_jcow_191",
+"chamber": "House",
+"journal_page_number": "361",
+"occurred_datetime": "2025-02-27T12:47:09",
+"session_date": "2025-02-27",
+"status": "Committee of the Whole - Be passed as amended"
+},
+{
+"action_code": "cow_jcow_690",
+"chamber": "House",
+"journal_page_number": "361",
+"occurred_datetime": "2025-02-27T12:37:16",
+"session_date": "2025-02-27",
+"status": "Representative Penn raised a question of germaneness. The amendment was ruled not germane."
+},
+{
+"action_code": "cow_jcow_707",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2025-02-27T12:30:56",
+"session_date": "2025-02-27",
+"status": "Committee of the Whole - Motion to Amend - Offered by  Representative Haskins"
+},
+{
+"action_code": "cow_jcow_727",
+"chamber": "House",
+"journal_page_number": "359",
+"occurred_datetime": "2025-02-27T12:16:40",
+"session_date": "2025-02-27",
+"status": "Committee of the Whole - Amendment by  Representative Meyer was rejected  Yea: 36 Nay: 83"
+},
+{
+"action_code": "cow_jcow_707",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2025-02-27T12:03:42",
+"session_date": "2025-02-27",
+"status": "Committee of the Whole - Motion to Amend - Offered by  Representative Meyer"
+},
+{
+"action_code": "cow_jcow_727",
+"chamber": "House",
+"journal_page_number": "358",
+"occurred_datetime": "2025-02-27T11:51:13",
+"session_date": "2025-02-27",
+"status": "Committee of the Whole - Amendment by  Representative Miller was rejected  Yea: 35 Nay: 84"
+},
+{
+"action_code": "cow_jcow_707",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2025-02-27T11:44:42",
+"session_date": "2025-02-27",
+"status": "Committee of the Whole - Motion to Amend - Offered by  Representative Miller"
+},
+{
+"action_code": "cow_jcow_690",
+"chamber": "House",
+"journal_page_number": "358",
+"occurred_datetime": "2025-02-27T11:36:46",
+"session_date": "2025-02-27",
+"status": "Representative Proctor raised a question of germaneness. The amendment was ruled not germane."
+},
+{
+"action_code": "cow_jcow_707",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2025-02-27T11:21:24",
+"session_date": "2025-02-27",
+"status": "Committee of the Whole - Motion to Amend - Offered by  Representative Simmons"
+},
+{
+"action_code": "cow_jcow_195",
+"chamber": "House",
+"journal_page_number": "358",
+"occurred_datetime": "2025-02-27T11:13:32",
+"session_date": "2025-02-27",
+"status": "Committee of the Whole - Committee Report be adopted"
+},
+{
+"action_code": "cow_jcow_695",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2025-02-27T11:12:39",
+"session_date": "2025-02-27",
+"status": "Committee of the Whole - Now working on"
+},
+{
+"action_code": "cr_rsc_282",
+"chamber": "House",
+"committee_names": [
+"Committee on Elections"
+],
+"journal_page_number": "248",
+"occurred_datetime": "2025-02-14T12:23:18",
+"session_date": "2025-02-14",
+"status": "Committee Report recommending bill be passed as amended by"
+},
+{
+"action_code": "misc_he_200",
+"chamber": "House",
+"journal_page_number": "",
+"occurred_datetime": "2025-02-10T10:57:01",
+"session_date": "2025-02-10",
+"status": "Hearing: Tuesday, February 11, 2025, 3:30 PM Room 218-N"
+},
+{
+"action_code": "ref_rbc_310",
+"chamber": "House",
+"committee_names": [
+"Committee on Elections"
+],
+"journal_page_number": "202",
+"occurred_datetime": "2025-02-07T10:05:47",
+"session_date": "2025-02-07",
+"status": "Referred to"
+},
+{
+"action_code": "intro_iopbc_158",
+"chamber": "House",
+"journal_page_number": "195",
+"occurred_datetime": "2025-02-06T11:06:04",
+"session_date": "2025-02-06",
+"status": "Received and Introduced"
+},
+{
+"action_code": "fa_fabc_340",
+"chamber": "Senate",
+"journal_page_number": "111",
+"occurred_datetime": "2025-02-05T16:08:24",
+"session_date": "2025-02-05",
+"status": "Final Action - Passed;   Yea: 29 Nay: 10"
+},
+{
+"action_code": "cow_jcow_180",
+"chamber": "Senate",
+"journal_page_number": "102",
+"occurred_datetime": "2025-02-04T15:25:26",
+"session_date": "2025-02-04",
+"status": "Committee of the Whole - Be passed"
+},
+{
+"action_code": "cow_jcow_727",
+"chamber": "Senate",
+"journal_page_number": "102",
+"occurred_datetime": "2025-02-04T15:16:02",
+"session_date": "2025-02-04",
+"status": "Committee of the Whole - Amendment by  Senator Faust Goudeau was rejected"
+},
+{
+"action_code": "cow_jcow_707",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-02-04T14:59:31",
+"session_date": "2025-02-04",
+"status": "Committee of the Whole - Motion to Amend - Offered by  Senator Faust Goudeau"
+},
+{
+"action_code": "cow_jcow_695",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-02-04T14:42:36",
+"session_date": "2025-02-04",
+"status": "Committee of the Whole - Now working on"
+},
+{
+"action_code": "cr_rsc_281",
+"chamber": "Senate",
+"committee_names": [
+"Committee on Federal and State Affairs"
+],
+"journal_page_number": "64",
+"occurred_datetime": "2025-01-23T14:59:53",
+"session_date": "2025-01-23",
+"status": "Committee Report recommending bill be passed by"
+},
+{
+"action_code": "misc_he_200",
+"chamber": "Senate",
+"journal_page_number": "",
+"occurred_datetime": "2025-01-16T13:10:05",
+"session_date": "2025-01-16",
+"status": "Hearing: Wednesday, January 22, 2025, 10:30 AM Room 144-S"
+},
+{
+"action_code": "ref_rbc_310",
+"chamber": "Senate",
+"committee_names": [
+"Committee on Federal and State Affairs"
+],
+"journal_page_number": "19",
+"occurred_datetime": "2025-01-15T07:32:38",
+"session_date": "2025-01-15",
+"status": "Referred to"
+},
+{
+"action_code": "intro_ibc_157",
+"chamber": "Senate",
+"journal_page_number": "12",
+"occurred_datetime": "2025-01-14T14:44:06",
+"session_date": "2025-01-14",
+"status": "Introduced"
+}
+],
+"LONGTITLE": "AN ACT concerning elections; relating to advance voting ballots; requiring the return of such ballots by 7:00 p.m. on the day of the election; amending K.S.A. 25-1132 and repealing the existing section.",
+"NAME": "SB4",
+"ORIGINAL_SPONSOR": [
+"Committee on Federal and State Affairs"
+],
+"RELATEDRS": "25rs0370",
+"SHORTTITLE": "Requiring the return of advance voting ballots by 7:00 p.m. on the day of the election.",
+"SPONSOR_NAMES": [
+"Committee on Federal and State Affairs"
+],
+"STATUS": "introduced",
+"details": "https://www.kslegislature.gov/li/api/v13/rev-1/bill_status/SB4"
+},
+{
+"BILLNO": "HCR5002",
+"EFFECTIVEDATE": null,
+"HISTORY": [
+{
+"action_code": "ee_enrb_888",
+"chamber": "House",
+"journal_page_number": "104",
+"occurred_datetime": "2025-01-22T09:59:30",
+"session_date": "2025-01-22",
+"status": "Enrolled and presented to Secretary of State on Wednesday, January 22, 2025"
+},
+{
+"action_code": "intro_iopbc_251",
+"chamber": "Senate",
+"journal_page_number": "15",
+"occurred_datetime": "2025-01-14T14:48:48",
+"session_date": "2025-01-14",
+"status": "Adopted without roll call"
+},
+{
+"action_code": "intro_iopbc_681",
+"chamber": "Senate",
+"journal_page_number": "14",
+"occurred_datetime": "2025-01-14T14:45:17",
+"session_date": "2025-01-14",
+"status": "Received and Introduced"
+},
+{
+"action_code": "intro_ibc_251",
+"chamber": "House",
+"journal_page_number": "16",
+"occurred_datetime": "2025-01-13T15:05:29",
+"session_date": "2025-01-13",
+"status": "Adopted without roll call"
+},
+{
+"action_code": "intro_ibc_681",
+"chamber": "House",
+"journal_page_number": "16",
+"occurred_datetime": "2025-01-13T15:05:09",
+"session_date": "2025-01-13",
+"status": "Introduced"
+}
+],
+"LONGTITLE": "A CONCURRENT RESOLUTION providing for joint sessions of the Senate and the House of Representatives for the purpose of hearing messages from the Governor, the Chief Justice of the Supreme Court and the Adjutant General.",
+"NAME": "HCR5002",
+"ORIGINAL_SPONSOR": [
+"Representative Hawkins",
+"Representative Croft",
+"Representative Woodard"
+],
+"RELATEDRS": "25rs0388",
+"SHORTTITLE": "Providing for joint sessions of the Senate and the House of Representatives for the purpose of hearing messages from the Governor, the Chief Justice of the Supreme Court and the Adjutant General.",
+"SPONSOR_NAMES": [
+"Representative Hawkins",
+"Representative Croft",
+"Representative Woodard"
+],
+"STATUS": "introduced",
+"details": "https://www.kslegislature.gov/li/api/v13/rev-1/bill_status/HCR5002"
+},
+{
+"BILLNO": "SCR1601",
+"EFFECTIVEDATE": null,
+"HISTORY": [
+{
+"action_code": "ee_enrb_888",
+"chamber": "Senate",
+"journal_page_number": "20",
+"occurred_datetime": "2025-01-15T08:16:14",
+"session_date": "2025-01-15",
+"status": "Enrolled and presented to Secretary of State on Wednesday, January 15, 2025"
+},
+{
+"action_code": "intro_iopbc_251",
+"chamber": "House",
+"journal_page_number": "20",
+"occurred_datetime": "2025-01-13T15:24:39",
+"session_date": "2025-01-13",
+"status": "Adopted without roll call"
+},
+{
+"action_code": "intro_iopbc_681",
+"chamber": "House",
+"journal_page_number": "20",
+"occurred_datetime": "2025-01-13T15:24:16",
+"session_date": "2025-01-13",
+"status": "Received and Introduced"
+},
+{
+"action_code": "intro_ibc_251",
+"chamber": "Senate",
+"journal_page_number": "7",
+"occurred_datetime": "2025-01-13T10:57:54",
+"session_date": "2025-01-13",
+"status": "Adopted without roll call"
+},
+{
+"action_code": "intro_ibc_681",
+"chamber": "Senate",
+"journal_page_number": "7",
+"occurred_datetime": "2025-01-13T10:57:38",
+"session_date": "2025-01-13",
+"status": "Introduced"
+}
+],
+"LONGTITLE": "A CONCURRENT RESOLUTION informing the Governor that the two houses of the Legislature are duly organized and ready to receive communications.",
+"NAME": "SCR1601",
+"ORIGINAL_SPONSOR": [
+"Senator Masterson",
+"Senator Blasi",
+"Senator Sykes"
+],
+"RELATEDRS": "25rs0387",
+"SHORTTITLE": "Informing the Governor that the two houses of the Legislature are organized and ready to receive communications.",
+"SPONSOR_NAMES": [
+"Senator Masterson",
+"Senator Blasi",
+"Senator Sykes"
+],
+"STATUS": "introduced",
+"details": "https://www.kslegislature.gov/li/api/v13/rev-1/bill_status/SCR1601"
+}
+]
+}
