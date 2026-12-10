@@ -313,7 +313,7 @@ def main():
         check(pageE.evaluate("() => !localStorage.getItem('mo-leg-gist-token') && !localStorage.getItem('mo-leg-gist-id')"), "disconnect clears token and gist id")
         pageE.click("button[data-tab=key]")
         check("SB 2" in pageE.inner_text("#grid"), "stars remain after disconnect")
-        check(pageE.inner_text("#syncbtn").find("Sync my key bills") >= 0, "button returns to connect label")
+        check(pageE.inner_text("#syncbtn").find("Sync my Key and watched bills") >= 0, "button returns to connect label (Key and watched bills)")
         console_ok(logsE)
         ctxE.close()
 
