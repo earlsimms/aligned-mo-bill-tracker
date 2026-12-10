@@ -1,0 +1,1699 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SB 1</title>
+  <link rel="canonical" href="https://www.kslegislature.gov/b2025_26/bills/sb1/">
+  <link rel="icon" type="image/x-icon" href="/static/favicon.e75d0dcaffd7.ico">
+
+  <!-- Fonts - preload Material Symbols to avoid render-blocking -->
+  
+  <script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="a9f944a1dadd5c5cb11f48e9-|49"></script><link rel="preload" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"></noscript>
+
+  <!-- App CSS -->
+  <link rel="stylesheet" href="/static/css/tokens.3eb88fb7113a.css">
+  <link rel="stylesheet" href="/static/css/nav.4545960a385b.css">
+  <link rel="stylesheet" href="/static/css/base.526edda0de99.css">
+  <link rel="stylesheet" href="/static/css/common.4907c0185007.css">
+  <link rel="stylesheet" href="/static/css/tables.ae787c179e88.css">
+  <link rel="stylesheet" href="/static/css/utilities.58409f1e6588.css">
+  <link rel="stylesheet" href="/static/css/print.0ecceca0324d.css" media="print">
+  
+<link rel="stylesheet" href="/static/css/bill_detail.f66b592d93ae.css">
+<link rel="stylesheet" href="/static/css/profile.9fa7620effbe.css">
+
+</head>
+<body class="">
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Navigation -->
+  <nav class="site-nav" aria-label="Site navigation">
+    <!-- Top brand bar -->
+    <div class="nav-brand-bar">
+      <div class="nav-brand-inner">
+        <a href="/b2025_26/" class="nav-logo">
+          <span class="nav-logo-name">Kansas Legislature</span>
+          <span class="nav-logo-sub">kslegislature.gov</span>
+        </a>
+
+        
+
+        
+        <!-- Chamber status (loaded via HTMX) -->
+        <div id="chamber-status-bar"
+             class="nav-chamber-status"
+             hx-get="/b2025_26/chamber-status/bar/"
+             hx-trigger="load, every 60s"
+             hx-swap="innerHTML"
+             aria-live="polite"
+             aria-label="Chamber floor status"></div>
+        
+
+        <!-- Mobile hamburger -->
+        <button id="hamburger" type="button" aria-label="Menu" aria-expanded="false">
+          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom links bar -->
+    <div class="nav-links-bar">
+      <div class="nav-links-inner" id="nav-desktop">
+        <a href="/b2025_26/" class="nav-link">Home</a>
+
+        <div class="nav-dropdown">
+          <button type="button" class="nav-link">House</button>
+          <div class="nav-dropdown-panel">
+            <div class="nav-dropdown-menu">
+              <a href="/b2025_26/house/" class="nav-dropdown-item"><span class="material-symbols-outlined" aria-hidden="true">account_balance</span>About the House</a>
+              <a href="/b2025_26/house/representatives/" class="nav-dropdown-item"><span class="material-symbols-outlined" aria-hidden="true">groups</span>Representatives</a>
+              <a href="/b2025_26/house/events/" class="nav-dropdown-item"><span class="material-symbols-outlined" aria-hidden="true">campaign</span>Events</a>
+              <a href="/b2025_26/house/seating/" class="nav-dropdown-item"><span class="material-symbols-outlined" aria-hidden="true">chair</span>Seating Chart</a>
+              <a href="/b2025_26/house/journals-calendars/" class="nav-dropdown-item"><span class="material-symbols-outlined" aria-hidden="true">auto_stories</span>Journals &amp; Calendars</a>
+              <a href="/b2025_26/house/chief-clerk/" class="nav-dropdown-item"><span class="material-symbols-outlined" aria-hidden="true">manage_accounts</span>Chief Clerk of the House</a>
+              <a href="/b2025_26/house/rules/" class="nav-dropdown-item"><span class="material-symbols-outlined" aria-hidden="true">gavel</span>Rules</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-dropdown">
+          <button type="button" class="nav-link">Senate</button>
+          <div class="nav-dropdown-panel">
+            <div class="nav-dropdown-menu">
+              <a href="/b2025_26/senate/" class="nav-dropdown-item"><span class="material-symbols-outlined" aria-hidden="true">account_balance</span>About the Senate</a>
+              <a href="/b2025_26/senate/senators/" class="nav-dropdown-item"><span class="material-symbols-outlined" aria-hidden="true">groups</span>Senators</a>
+              <a href="/b2025_26/senate/events/" class="nav-dropdown-item"><span class="material-symbols-outlined" aria-hidden="true">campaign</span>Events</a>
+              <a href="/b2025_26/senate/appointments/" class="nav-dropdown-item"><span class="material-symbols-outlined" aria-hidden="true">assignment_ind</span>Appointments</a>
+              <a href="/b2025_26/senate/seating/" class="nav-dropdown-item"><span class="material-symbols-outlined" aria-hidden="true">chair</span>Seating Chart</a>
+              <a href="/b2025_26/senate/journals-calendars/" class="nav-dropdown-item"><span class="material-symbols-outlined" aria-hidden="true">auto_stories</span>Journals &amp; Calendars</a>
+              <a href="/b2025_26/senate/secretary/" class="nav-dropdown-item"><span class="material-symbols-outlined" aria-hidden="true">manage_accounts</span>Secretary of the Senate</a>
+              <a href="/b2025_26/senate/rules/" class="nav-dropdown-item"><span class="material-symbols-outlined" aria-hidden="true">gavel</span>Rules</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-dropdown">
+          <button type="button" class="nav-link">Committees</button>
+          <div class="nav-dropdown-panel">
+            <div class="nav-dropdown-menu">
+              <a href="/b2025_26/committees/" class="nav-dropdown-item"><span class="material-symbols-outlined" aria-hidden="true">groups</span>Committees</a>
+              <a href="/b2025_26/hearings/" class="nav-dropdown-item"><span class="material-symbols-outlined" aria-hidden="true">event</span>Hearing Schedule</a>
+              <a href="/b2025_26/committees/conference-schedule/" class="nav-dropdown-item"><span class="material-symbols-outlined" aria-hidden="true">handshake</span>Conference Committee Schedule</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-dropdown">
+          <button type="button" class="nav-link active" aria-current="page">Measures &amp; Laws</button>
+          <div class="nav-dropdown-panel">
+            <div class="nav-dropdown-menu">
+              <a href="/b2025_26/measures/" class="nav-dropdown-item"><span class="material-symbols-outlined" aria-hidden="true">gavel</span>All Measures</a>
+              <a href="/b2025_26/measures/?chamber=House" class="nav-dropdown-item"><span class="material-symbols-outlined" aria-hidden="true">account_balance</span>House Measures</a>
+              <a href="/b2025_26/measures/?chamber=Senate" class="nav-dropdown-item"><span class="material-symbols-outlined" aria-hidden="true">account_balance</span>Senate Measures</a>
+              <a href="/b2025_26/votes/" class="nav-dropdown-item"><span class="material-symbols-outlined" aria-hidden="true">account_balance</span>Votes</a>
+              <a href="/b2025_26/subject-index/" class="nav-dropdown-item"><span class="material-symbols-outlined" aria-hidden="true">topic</span>Subject Index</a>
+              <a href="/b2025_26/reports/" class="nav-dropdown-item"><span class="material-symbols-outlined" aria-hidden="true">summarize</span>Reports</a>
+              
+              <a href="/b2025_26/laws/" class="nav-dropdown-item"><span class="material-symbols-outlined" aria-hidden="true">menu_book</span>Statutes</a>
+              <a href="/b2025_26/legislative-process/" class="nav-dropdown-item"><span class="material-symbols-outlined" aria-hidden="true">school</span>How a Bill Becomes Law</a>
+              <a href="/b2025_26/legislative-procedure/" class="nav-dropdown-item"><span class="material-symbols-outlined" aria-hidden="true">menu_book</span>Legislative Procedure Manual</a>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="nav-dropdown">
+          <button type="button" class="nav-link">Today</button>
+          <div class="nav-dropdown-panel">
+            <div class="nav-dropdown-menu">
+              <a href="/b2025_26/today/" class="nav-dropdown-item"><span class="material-symbols-outlined" aria-hidden="true">campaign</span>Live Floor Activity</a>
+              <a href="http://sg001-harmony.sliq.net/00287/Harmony/en/PowerBrowser/RoomRouter?location=house&viewMode=1#handoutFile_" class="nav-dropdown-item" target="_blank" rel="noopener"><span class="material-symbols-outlined" aria-hidden="true">videocam</span>House Video</a>
+              <a href="http://sg001-harmony.sliq.net/00287/Harmony/en/PowerBrowser/RoomRouter?location=senate&viewMode=1#handoutFile_" class="nav-dropdown-item" target="_blank" rel="noopener"><span class="material-symbols-outlined" aria-hidden="true">videocam</span>Senate Video</a>
+              <a href="https://sg001-harmony.sliq.net/00287/Harmony/en/View/Calendar/20261210/-1" class="nav-dropdown-item" target="_blank" rel="noopener"><span class="material-symbols-outlined" aria-hidden="true">live_tv</span>Statehouse Live &amp; Archive</a>
+              <a href="https://www.youtube.com/channel/UC_0NO-Pb96CFABvxDwXAq8A" class="nav-dropdown-item" target="_blank" rel="noopener"><span class="material-symbols-outlined" aria-hidden="true">smart_display</span>YouTube Channel</a>
+            </div>
+          </div>
+        </div>
+        <a href="/b2025_26/resources/" class="nav-link">Resources</a>
+        <a href="/b2025_26/archive/" class="nav-link">Archive</a>
+        
+        <a href="/b2025_26/search/" class="nav-link">Search</a>
+
+        <!-- Right-aligned: bill lookup + search + font size -->
+        <div class="nav-links-right">
+          <form id="nav-bill-lookup" class="nav-bill-lookup" action="" method="get" role="search" aria-label="Go to bill">
+            <span class="material-symbols-outlined nav-bill-lookup-icon" aria-hidden="true">description</span>
+            <label for="nav-bill-input" class="sr-only">Go to bill or resolution</label>
+            <input id="nav-bill-input" type="text" class="nav-bill-input" placeholder="Go to bill…" autocomplete="off" aria-label="Bill number (e.g. HB 2590)">
+            <button type="submit" class="nav-bill-go" aria-label="Go"><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></button>
+          </form>
+          <div class="nav-font-size" role="group" aria-label="Text size">
+            <button type="button" id="font-decrease" class="nav-font-btn" aria-label="Decrease text size" title="Decrease text size">A<sup aria-hidden="true">&minus;</sup></button>
+            <button type="button" id="font-increase" class="nav-font-btn" aria-label="Increase text size" title="Increase text size">A<sup aria-hidden="true">+</sup></button>
+          </div>
+          <div id="nav-search-wrap" role="search">
+            <span class="material-symbols-outlined nav-search-icon" aria-hidden="true">search</span>
+            <label for="nav-search-input" class="sr-only">Search bills, resolutions, and statutes</label>
+            <input id="nav-search-input" type="search" class="nav-search-input" placeholder="Search…" autocomplete="off">
+            <button type="button" id="nav-search-help-btn" class="nav-search-help-btn" aria-label="Search tips" title="Search tips"><span class="material-symbols-outlined">help</span></button>
+            <div id="nav-search-help" class="nav-search-help" style="display:none">
+              <p><strong>Keywords</strong><br>Enter any words to search bills, statutes, and documents.<br><kbd>water quality funding</kbd></p>
+              <p><strong>Bill or Resolution Number</strong><br>Type a number and press Enter to go directly to the detail page.<br><kbd>HB 2590</kbd> <kbd>SCR 1611</kbd></p>
+              <p><strong>Statute Number</strong><br><kbd>68-102</kbd> <kbd>72-3715</kbd></p>
+              <p><strong>Exact Phrase</strong><br>Wrap your query in quotes.<br><kbd>&ldquo;rules of evidence&rdquo;</kbd></p>
+              <p><strong>Document Type</strong><br>Prefix with a type to narrow results.<br><kbd>testimony: HB 2513</kbd> <kbd>minutes: budget</kbd></p>
+            </div>
+            <ul id="nav-search-results" class="nav-search-dropdown" aria-live="polite" aria-label="Search results" style="display:none"></ul>
+            <p id="nav-search-loading" class="nav-search-empty nav-search-loading" style="display:none" aria-live="polite"><span class="nav-search-spinner" aria-hidden="true"></span>Searching&hellip;</p>
+            <p id="nav-search-empty" class="nav-search-empty" style="display:none" aria-live="assertive">No results found.</p>
+          </div>
+
+          
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu">
+      <div class="mobile-menu-inner">
+        <form class="mobile-search-form" action="/b2025_26/search/" method="get" role="search">
+          <span class="material-symbols-outlined" aria-hidden="true">search</span>
+          <label for="mobile-search-input" class="sr-only">Search bills, resolutions, and statutes</label>
+          <input id="mobile-search-input" type="search" name="q" placeholder="Search…" autocomplete="off">
+        </form>
+        <a href="/b2025_26/" class="mobile-nav-link">Home</a>
+
+        <span class="mobile-nav-link mobile-nav-heading">House</span>
+        <a href="/b2025_26/house/" class="mobile-nav-sublink">About the House</a>
+        <a href="/b2025_26/house/representatives/" class="mobile-nav-sublink">Representatives</a>
+        <a href="/b2025_26/house/events/" class="mobile-nav-sublink">Events</a>
+        <a href="/b2025_26/house/seating/" class="mobile-nav-sublink">Seating Chart</a>
+        <a href="/b2025_26/house/journals-calendars/" class="mobile-nav-sublink">Journals &amp; Calendars</a>
+        <a href="/b2025_26/house/chief-clerk/" class="mobile-nav-sublink">Chief Clerk of the House</a>
+        <a href="/b2025_26/house/rules/" class="mobile-nav-sublink">Rules</a>
+
+        <span class="mobile-nav-link mobile-nav-heading">Senate</span>
+        <a href="/b2025_26/senate/" class="mobile-nav-sublink">About the Senate</a>
+        <a href="/b2025_26/senate/senators/" class="mobile-nav-sublink">Senators</a>
+        <a href="/b2025_26/senate/events/" class="mobile-nav-sublink">Events</a>
+        <a href="/b2025_26/senate/appointments/" class="mobile-nav-sublink">Appointments</a>
+        <a href="/b2025_26/senate/seating/" class="mobile-nav-sublink">Seating Chart</a>
+        <a href="/b2025_26/senate/journals-calendars/" class="mobile-nav-sublink">Journals &amp; Calendars</a>
+        <a href="/b2025_26/senate/secretary/" class="mobile-nav-sublink">Secretary of the Senate</a>
+        <a href="/b2025_26/senate/rules/" class="mobile-nav-sublink">Rules</a>
+
+        <span class="mobile-nav-link mobile-nav-heading">Committees</span>
+        <a href="/b2025_26/committees/" class="mobile-nav-sublink">All Committees</a>
+        <a href="/b2025_26/hearings/" class="mobile-nav-sublink">Hearing Schedule</a>
+        <a href="/b2025_26/committees/conference-schedule/" class="mobile-nav-sublink">Conference Committee Schedule</a>
+
+        <span class="mobile-nav-link mobile-nav-heading active">Measures &amp; Laws</span>
+        <a href="/b2025_26/measures/" class="mobile-nav-sublink">All Measures</a>
+        <a href="/b2025_26/measures/?chamber=House" class="mobile-nav-sublink">House Measures</a>
+        <a href="/b2025_26/measures/?chamber=Senate" class="mobile-nav-sublink">Senate Measures</a>
+        <a href="/b2025_26/votes/" class="mobile-nav-sublink">Votes</a>
+        <a href="/b2025_26/subject-index/" class="mobile-nav-sublink">Subject Index</a>
+        <a href="/b2025_26/reports/" class="mobile-nav-sublink">Reports</a>
+        
+        <a href="/b2025_26/laws/" class="mobile-nav-sublink">Statutes</a>
+        <a href="/b2025_26/legislative-process/" class="mobile-nav-sublink">How a Bill Becomes Law</a>
+        <a href="/b2025_26/legislative-procedure/" class="mobile-nav-sublink">Legislative Procedure Manual</a>
+
+        <a href="/b2025_26/resources/" class="mobile-nav-link">Resources</a>
+
+        <span class="mobile-nav-link mobile-nav-heading">Today</span>
+        <a href="/b2025_26/today/" class="mobile-nav-sublink">Live Floor Activity</a>
+        <a href="http://sg001-harmony.sliq.net/00287/Harmony/en/PowerBrowser/RoomRouter?location=house&viewMode=1#handoutFile_" class="mobile-nav-sublink" target="_blank" rel="noopener">House Video</a>
+        <a href="http://sg001-harmony.sliq.net/00287/Harmony/en/PowerBrowser/RoomRouter?location=senate&viewMode=1#handoutFile_" class="mobile-nav-sublink" target="_blank" rel="noopener">Senate Video</a>
+        <a href="https://sg001-harmony.sliq.net/00287/Harmony/en/View/Calendar/20261210/-1" class="mobile-nav-sublink" target="_blank" rel="noopener">Statehouse Live &amp; Archive</a>
+        <a href="https://www.youtube.com/channel/UC_0NO-Pb96CFABvxDwXAq8A" class="mobile-nav-sublink" target="_blank" rel="noopener">YouTube Channel</a>
+
+        <a href="/b2025_26/archive/" class="mobile-nav-link">Archive</a>
+
+        <a href="/b2025_26/search/" class="mobile-nav-link">Search</a>
+        <div class="mobile-nav-divider"></div>
+        
+      </div>
+    </div>
+  </nav>
+
+  
+
+  <!-- Main Content -->
+  <main id="main-content" class="site-main">
+    <!-- Sitewide announcements (full-width banner) -->
+    
+    <div class="site-content">
+      <!-- Page-scoped announcements (inline alert) -->
+      
+      
+      
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol class="breadcrumbs-list">
+    <li class="breadcrumbs-item"><a href="/b2025_26/measures/">Bills</a><span class="breadcrumbs-sep" aria-hidden="true">›</span></li>
+    <li class="breadcrumbs-item"><span aria-current="page">SB 1</span></li>
+  </ol>
+</nav>
+
+      
+
+<div class="bill-hero">
+  <div class="bill-hero-body">
+    <div class="bill-hero-top">
+      <span class="bill-chamber-badge">SENATE - BILL</span>
+      <a href="/b2025_26/feeds/rss/measure/SB1/" class="hero-rss-btn" title="Subscribe to RSS feed for this bill" target="_blank" rel="noopener" aria-label="RSS feed">
+        <span class="material-symbols-outlined" aria-hidden="true">rss_feed</span>
+      </a>
+      <button type="button" class="bill-hero-copy-btn" data-copy-url
+              title="Copy link to this bill" aria-label="Copy link">
+        <span class="material-symbols-outlined" aria-hidden="true" data-copy-icon="default">link</span>
+        <span class="material-symbols-outlined" aria-hidden="true" data-copy-icon="success" hidden>check</span>
+        <span class="bill-hero-copy-label" data-copy-label="default">Copy link</span>
+        <span class="bill-hero-copy-label" data-copy-label="success" hidden>Copied!</span>
+      </button>
+      
+    </div>
+    <h2 class="bill-hero-title">SB 1</h2>
+    
+    <p class="bill-hero-sub">Exempting the state of Kansas from daylight saving time but providing for moving to permanent daylight saving time upon an act of Congress requiring such move.</p>
+    
+    
+  </div>
+</div>
+
+
+<div class="bill-status-summary bill-status-summary--died">
+  <span class="material-symbols-outlined bill-status-icon" aria-hidden="true">cancel</span>
+  <span class="bill-status-text">Died</span>
+</div>
+
+
+<div class="bill-body">
+
+  <!-- Left column: history + versions -->
+  <div class="bill-main">
+  <div class="bill-history">
+
+    
+    <div class="bill-card" id="section-progress">
+      <h3 class="bill-card-heading">Bill Progress</h3>
+      <details class="bill-progress-disclosure">
+        <summary class="bill-progress-summary" aria-label="Toggle detailed flowchart">
+          <div class="bill-timeline">
+  
+  <div class="bill-timeline-stage bill-timeline-stage--complete">
+    <div class="bill-timeline-dot">
+      <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+    </div>
+    <div class="bill-timeline-connector"></div>
+    <div class="bill-timeline-label">Introduced</div>
+  </div>
+  
+  <div class="bill-timeline-stage bill-timeline-stage--complete">
+    <div class="bill-timeline-dot">
+      <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+    </div>
+    <div class="bill-timeline-connector"></div>
+    <div class="bill-timeline-label">Committee</div>
+  </div>
+  
+  <div class="bill-timeline-stage bill-timeline-stage--complete">
+    <div class="bill-timeline-dot">
+      <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+    </div>
+    <div class="bill-timeline-connector"></div>
+    <div class="bill-timeline-label">Committee Report</div>
+  </div>
+  
+  <div class="bill-timeline-stage bill-timeline-stage--complete">
+    <div class="bill-timeline-dot">
+      <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+    </div>
+    <div class="bill-timeline-connector"></div>
+    <div class="bill-timeline-label">Floor Action</div>
+  </div>
+  
+  <div class="bill-timeline-stage bill-timeline-stage--died">
+    <div class="bill-timeline-dot">
+      <span class="material-symbols-outlined" aria-hidden="true">cancel</span>
+    </div>
+    <div class="bill-timeline-connector"></div>
+    <div class="bill-timeline-label">Opposite Chamber</div>
+  </div>
+  
+  <div class="bill-timeline-stage bill-timeline-stage--pending">
+    <div class="bill-timeline-dot">
+      <span class="material-symbols-outlined" aria-hidden="true">circle</span>
+    </div>
+    <div class="bill-timeline-connector"></div>
+    <div class="bill-timeline-label">Enrolled</div>
+  </div>
+  
+  <div class="bill-timeline-stage bill-timeline-stage--pending">
+    <div class="bill-timeline-dot">
+      <span class="material-symbols-outlined" aria-hidden="true">circle</span>
+    </div>
+    
+    <div class="bill-timeline-label">Governor</div>
+  </div>
+  
+</div>
+
+          <span class="bill-progress-toggle" aria-hidden="true">
+            <span class="bill-progress-toggle-text bill-progress-toggle-text--closed">View detailed flowchart</span>
+            <span class="bill-progress-toggle-text bill-progress-toggle-text--open">Hide detailed flowchart</span>
+            <span class="material-symbols-outlined bill-progress-chevron">expand_more</span>
+          </span>
+        </summary>
+        
+
+<div class="bill-flowchart" role="img" aria-label="Bill progress flowchart">
+  
+  
+  <section class="bf-phase bf-phase--origin bf-phase--complete"
+           aria-labelledby="bf-phase-1-label">
+    <header class="bf-phase-head">
+      <span class="bf-phase-num">Phase 1</span>
+      <h3 id="bf-phase-1-label" class="bf-phase-label">
+        <a href="/b2025_26/legislative-process/#phase-1" class="bf-phase-link">
+          House of Origin (Senate)
+          <span class="material-symbols-outlined bf-phase-help" aria-hidden="true" title="Learn more">help_outline</span>
+        </a>
+      </h3>
+    </header>
+
+    
+    <div class="bf-track">
+      
+      <div class="bf-node bf-node--complete">
+        <span class="bf-node-dot">
+          <span class="material-symbols-outlined" aria-hidden="true">description</span>
+        </span>
+        <span class="bf-node-label">Introduced</span>
+      </div>
+      
+      <div class="bf-node bf-node--complete">
+        <span class="bf-node-dot">
+          <span class="material-symbols-outlined" aria-hidden="true">groups</span>
+        </span>
+        <span class="bf-node-label">Committee</span>
+      </div>
+      
+      <div class="bf-node bf-node--complete">
+        <span class="bf-node-dot">
+          <span class="material-symbols-outlined" aria-hidden="true">summarize</span>
+        </span>
+        <span class="bf-node-label">Committee Report</span>
+      </div>
+      
+      <div class="bf-node bf-node--complete">
+        <span class="bf-node-dot">
+          <span class="material-symbols-outlined" aria-hidden="true">forum</span>
+        </span>
+        <span class="bf-node-label">Floor Debate</span>
+      </div>
+      
+      <div class="bf-node bf-node--complete">
+        <span class="bf-node-dot">
+          <span class="material-symbols-outlined" aria-hidden="true">how_to_vote</span>
+        </span>
+        <span class="bf-node-label">Final Passage</span>
+      </div>
+      
+    </div>
+    
+    
+  </section>
+  
+  
+  
+  <section class="bf-phase bf-phase--second bf-phase--active"
+           aria-labelledby="bf-phase-2-label">
+    <header class="bf-phase-head">
+      <span class="bf-phase-num">Phase 2</span>
+      <h3 id="bf-phase-2-label" class="bf-phase-label">
+        <a href="/b2025_26/legislative-process/#phase-2" class="bf-phase-link">
+          Second House (House)
+          <span class="material-symbols-outlined bf-phase-help" aria-hidden="true" title="Learn more">help_outline</span>
+        </a>
+      </h3>
+    </header>
+
+    
+    <div class="bf-track">
+      
+      <div class="bf-node bf-node--complete">
+        <span class="bf-node-dot">
+          <span class="material-symbols-outlined" aria-hidden="true">description</span>
+        </span>
+        <span class="bf-node-label">Introduced</span>
+      </div>
+      
+      <div class="bf-node bf-node--active">
+        <span class="bf-node-dot">
+          <span class="material-symbols-outlined" aria-hidden="true">groups</span>
+        </span>
+        <span class="bf-node-label">Committee</span>
+      </div>
+      
+      <div class="bf-node bf-node--died">
+        <span class="bf-node-dot">
+          <span class="material-symbols-outlined" aria-hidden="true">summarize</span>
+        </span>
+        <span class="bf-node-label">Committee Report</span>
+      </div>
+      
+      <div class="bf-node bf-node--pending">
+        <span class="bf-node-dot">
+          <span class="material-symbols-outlined" aria-hidden="true">forum</span>
+        </span>
+        <span class="bf-node-label">Floor Debate</span>
+      </div>
+      
+      <div class="bf-node bf-node--pending">
+        <span class="bf-node-dot">
+          <span class="material-symbols-outlined" aria-hidden="true">how_to_vote</span>
+        </span>
+        <span class="bf-node-label">Final Passage</span>
+      </div>
+      
+    </div>
+    
+    
+  </section>
+  
+  
+  
+  
+  
+  <section class="bf-phase bf-phase--governor bf-phase--pending"
+           aria-labelledby="bf-phase-4-label">
+    <header class="bf-phase-head">
+      <span class="bf-phase-num">Phase 4</span>
+      <h3 id="bf-phase-4-label" class="bf-phase-label">
+        <a href="/b2025_26/legislative-process/#phase-4" class="bf-phase-link">
+          To the Governor
+          <span class="material-symbols-outlined bf-phase-help" aria-hidden="true" title="Learn more">help_outline</span>
+        </a>
+      </h3>
+    </header>
+
+    
+    
+    <div class="bf-track bf-track--governor">
+      <div class="bf-node bf-node--pending">
+        <span class="bf-node-dot">
+          <span class="material-symbols-outlined" aria-hidden="true">verified</span>
+        </span>
+        <span class="bf-node-label">Enrolled</span>
+      </div>
+      <div class="bf-branch" aria-label="Governor outcome">
+        
+        <div class="bf-branch-node bf-node--pending">
+          <span class="bf-node-dot">
+            <span class="material-symbols-outlined" aria-hidden="true">signature</span>
+          </span>
+          <span class="bf-node-label">Signed</span>
+        </div>
+        
+        <div class="bf-branch-node bf-node--pending">
+          <span class="bf-node-dot">
+            <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
+          </span>
+          <span class="bf-node-label">No Signature</span>
+        </div>
+        
+        <div class="bf-branch-node bf-node--pending">
+          <span class="bf-node-dot">
+            <span class="material-symbols-outlined" aria-hidden="true">block</span>
+          </span>
+          <span class="bf-node-label">Vetoed</span>
+        </div>
+        
+      </div>
+    </div>
+    
+  </section>
+  
+  
+  
+  
+</div>
+
+      </details>
+    </div>
+    
+
+    
+
+    
+    <div class="bill-card" id="section-versions">
+      <h3 class="bill-card-heading">Versions</h3>
+      <div class="detail-row version-table-header">
+        <span class="label"></span>
+        <span class="version-doc-headers">
+          <span>Bill</span>
+          
+          <span>Supp. Note</span>
+          <span>Fiscal Note</span>
+        </span>
+        <span class="material-symbols-outlined version-chevron is-invisible" aria-hidden="true">expand_more</span>
+      </div>
+      
+      <details class="version-row">
+        <summary class="detail-row">
+          <span class="label">As Amended by Senate Committee on Federal and State Affairs</span>
+          <span class="version-docs">
+            <span class="version-doc-cell" data-doc-label="Bill"><a class="version-pdf-link" href="/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/sb_1/sb1_01_0000.pdf" onclick="if (!window.__cfRLUnblockHandlers) return false; event.stopPropagation();" aria-label="Download PDF" data-cf-modified-a9f944a1dadd5c5cb11f48e9-=""><span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span></a><a class="version-html-link" href="/b2025_26/documents/view-leg/?apn=b2025_26/year2/ready_for_publication/sb_1/sb1_01_0000.pdf" onclick="if (!window.__cfRLUnblockHandlers) return false; event.stopPropagation();" aria-label="View HTML" data-cf-modified-a9f944a1dadd5c5cb11f48e9-=""></a></span>
+            
+            <span class="version-doc-cell" data-doc-label="Supp. Note"><a class="version-pdf-link" href="/b2025_26/bills/download/?apn=b2025_26/ds_docs_li/supp_note_sb105_01_0000.pdf" onclick="if (!window.__cfRLUnblockHandlers) return false; event.stopPropagation();" aria-label="Supplemental Note (PDF)" data-cf-modified-a9f944a1dadd5c5cb11f48e9-=""><span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span></a><a class="version-html-link" href="/b2025_26/documents/view-leg/?apn=b2025_26/ds_docs_li/supp_note_sb105_01_0000.pdf" onclick="if (!window.__cfRLUnblockHandlers) return false; event.stopPropagation();" aria-label="Supplemental Note (HTML)" data-cf-modified-a9f944a1dadd5c5cb11f48e9-=""></a></span>
+            <span class="version-doc-cell" data-doc-label="Fiscal Note"></span>
+          </span>
+          <span class="material-symbols-outlined version-chevron" aria-hidden="true">expand_more</span>
+        </summary>
+        
+        <p class="version-shorttitle">Exempting the state of Kansas from daylight saving time but providing for moving to permanent daylight saving time upon an act of Congress requiring such move.</p>
+        
+      </details>
+      
+      <details class="version-row">
+        <summary class="detail-row">
+          <span class="label">As Introduced</span>
+          <span class="version-docs">
+            <span class="version-doc-cell" data-doc-label="Bill"><a class="version-pdf-link" href="/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/sb_1/sb1_00_0000.pdf" onclick="if (!window.__cfRLUnblockHandlers) return false; event.stopPropagation();" aria-label="Download PDF" data-cf-modified-a9f944a1dadd5c5cb11f48e9-=""><span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span></a><a class="version-html-link" href="/b2025_26/documents/view-leg/?apn=b2025_26/year2/ready_for_publication/sb_1/sb1_00_0000.pdf" onclick="if (!window.__cfRLUnblockHandlers) return false; event.stopPropagation();" aria-label="View HTML" data-cf-modified-a9f944a1dadd5c5cb11f48e9-=""></a></span>
+            
+            <span class="version-doc-cell" data-doc-label="Supp. Note"></span>
+            <span class="version-doc-cell" data-doc-label="Fiscal Note"><a class="version-pdf-link" href="/b2025_26/bills/download/?apn=b2025_26/ds_docs_li/fisc_note_sb1_00_0000/fisc_note_sb1_00_0000.pdf" onclick="if (!window.__cfRLUnblockHandlers) return false; event.stopPropagation();" aria-label="Fiscal Note (PDF)" data-cf-modified-a9f944a1dadd5c5cb11f48e9-=""><span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span></a><a class="version-html-link" href="/b2025_26/documents/view-leg/?apn=b2025_26/ds_docs_li/fisc_note_sb1_00_0000/fisc_note_sb1_00_0000.pdf" onclick="if (!window.__cfRLUnblockHandlers) return false; event.stopPropagation();" aria-label="Fiscal Note (HTML)" data-cf-modified-a9f944a1dadd5c5cb11f48e9-=""></a></span>
+          </span>
+          <span class="material-symbols-outlined version-chevron" aria-hidden="true">expand_more</span>
+        </summary>
+        
+        <p class="version-shorttitle">Exempting the state of Kansas from daylight saving time but providing for moving to permanent daylight saving time upon an act of Congress requiring such move.</p>
+        
+      </details>
+      
+      
+      <div class="version-compare-bar">
+        <span class="material-symbols-outlined version-compare-icon" aria-hidden="true">compare_arrows</span>
+        <label class="version-compare-label">Compare</label>
+        <select id="compare-a" class="version-compare-select" aria-label="First version">
+          
+          
+          <option value="b2025_26/year2/ready_for_publication/sb_1/sb1_01_0000.pdf" data-label="As Amended by Senate Committee on Federal and State Affairs">As Amended by Senate Committee on Federal and State Affairs</option>
+          
+          
+          
+          <option value="b2025_26/year2/ready_for_publication/sb_1/sb1_00_0000.pdf" data-label="As Introduced" selected>As Introduced</option>
+          
+          
+        </select>
+        <span class="version-compare-vs">vs.</span>
+        <select id="compare-b" class="version-compare-select" aria-label="Second version">
+          
+          
+          <option value="b2025_26/year2/ready_for_publication/sb_1/sb1_01_0000.pdf" data-label="As Amended by Senate Committee on Federal and State Affairs" selected>As Amended by Senate Committee on Federal and State Affairs</option>
+          
+          
+          
+          <option value="b2025_26/year2/ready_for_publication/sb_1/sb1_00_0000.pdf" data-label="As Introduced">As Introduced</option>
+          
+          
+        </select>
+        <a id="compare-link" class="version-compare-btn" href="#">
+          <span class="material-symbols-outlined" aria-hidden="true">difference</span>
+          Compare
+        </a>
+      </div>
+      
+      
+      <div class="version-tools-bar">
+        <a class="version-tool-link" href="/b2025_26/documents/reports/?bill=SB1">
+          <span class="material-symbols-outlined" aria-hidden="true">analytics</span>
+          Document Reports
+        </a>
+      </div>
+      
+
+
+      <script type="a9f944a1dadd5c5cb11f48e9-text/javascript">
+      (function() {
+        var selA = document.getElementById('compare-a');
+        var selB = document.getElementById('compare-b');
+        var link = document.getElementById('compare-link');
+        if (selA && selB && link) {
+          function updateLink() {
+            var a = selA.value, b = selB.value;
+            var la = selA.options[selA.selectedIndex].dataset.label;
+            var lb = selB.options[selB.selectedIndex].dataset.label;
+            link.href = '/b2025_26/documents/compare/?a=' + encodeURIComponent(a) + '&b=' + encodeURIComponent(b) + '&label_a=' + encodeURIComponent(la) + '&label_b=' + encodeURIComponent(lb);
+          }
+          selA.addEventListener('change', updateLink);
+          selB.addEventListener('change', updateLink);
+          updateLink();
+        }
+      })();
+      </script>
+      
+    </div>
+    
+
+    
+<div class="bill-card" id="section-amendments">
+  <h3 class="bill-card-heading">Amendments, Committee Reports, &amp; Conference Committee Reports</h3>
+
+  
+
+  
+  <details class="amendment-section">
+    <summary class="amendment-section-heading">
+      <span class="material-symbols-outlined amendment-chevron" aria-hidden="true">expand_more</span>
+      Committee Reports
+      <span class="amendment-count">2</span>
+    </summary>
+    <div class="detail-row amendment-table-header">
+      <span class="label">Committee</span>
+      <span class="amendment-doc-headers">
+        <span>Report</span>
+      </span>
+    </div>
+    
+    <div class="detail-row amendment-row">
+      <span class="label">
+        <a class="amendment-link" href="/b2025_26/committees/ctte_s_fed_st_1/">Senate Committee on Federal and State Affairs</a>
+        <span class="amendment-date">Wed, Mar 19, 2025</span>
+        
+        <span class="amendment-recommendation">And the bill be passed as amended.</span>
+      </span>
+      <span class="amendment-docs">
+        <span class="version-doc-cell">
+          
+            <a class="version-pdf-link" href="/b2025_26/bills/download/?apn=b2025_26/year1/ready_for_publication/sb_1/cr_2025_sb1_s_2074.pdf" aria-label="Committee Report (PDF)"><span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span></a>
+            <a class="version-html-link" href="/b2025_26/documents/view-leg/?apn=b2025_26/year1/ready_for_publication/sb_1/cr_2025_sb1_s_2074.pdf" aria-label="Committee Report (HTML)"></a>
+          
+        </span>
+      </span>
+    </div>
+    
+    <div class="detail-row amendment-row">
+      <span class="label">
+        <a class="amendment-link" href="/b2025_26/committees/ctte_h_fed_st_1/">House Committee on Federal and State Affairs</a>
+        <span class="amendment-date">Tue, Mar 17, 2026</span>
+        
+        <span class="amendment-recommendation">Be passed.</span>
+      </span>
+      <span class="amendment-docs">
+        <span class="version-doc-cell">
+          
+            <a class="version-pdf-link" href="/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/sb_1/cr_2026_sb1_h_4368.pdf" aria-label="Committee Report (PDF)"><span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span></a>
+            <a class="version-html-link" href="/b2025_26/documents/view-leg/?apn=b2025_26/year2/ready_for_publication/sb_1/cr_2026_sb1_h_4368.pdf" aria-label="Committee Report (HTML)"></a>
+          
+        </span>
+      </span>
+    </div>
+    
+  </details>
+  
+
+  
+</div>
+
+
+
+    
+      
+      
+    
+
+    <div class="bill-card" id="section-history">
+      <div class="history-heading-row">
+        <h3 class="bill-card-heading mb-0">Legislative History</h3>
+        <button class="history-refresh-btn"
+                hx-get="/b2025_26/bills/SB1/history/"
+                hx-target="#history-container"
+                hx-swap="innerHTML"
+                hx-indicator="#history-refresh-indicator"
+                aria-label="Refresh history">
+          <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
+        </button>
+      </div>
+      <div id="history-container"
+           hx-get="/b2025_26/bills/SB1/history/"
+           hx-trigger="load"
+           hx-swap="innerHTML"
+           hx-indicator="#history-refresh-indicator">
+        
+<div class="skeleton-card" aria-hidden="true">
+  <div class="skeleton">
+    <div class="skeleton-row skeleton-row--full"></div>
+    <div class="skeleton-row skeleton-row--85"></div>
+    <div class="skeleton-row skeleton-row--70"></div>
+    <div class="skeleton-row skeleton-row--85"></div>
+    <div class="skeleton-row skeleton-row--50"></div>
+  </div>
+</div>
+<span class="sr-only" role="status">Loading&hellip;</span>
+
+      </div>
+    </div>
+
+    
+
+<div class="bill-card" id="section-testimony">
+  <h3 class="bill-card-heading">Testimony & Minutes</h3>
+  
+  <details class="testimony-committee">
+    <summary class="testimony-committee-name">
+      <span class="material-symbols-outlined testimony-chevron" aria-hidden="true">expand_more</span>
+      <a href="/b2025_26/committees/ctte_h_fed_st_1/" class="testimony-committee-link">House &middot; Committee on Federal and State Affairs</a>
+      <span class="testimony-count">7</span>
+    </summary>
+    <div class="site-table-wrap">
+      <table class="site-table testimony-table">
+        <thead>
+          <tr>
+            <th scope="col">Hearing Date</th>
+            <th scope="col">Minutes</th>
+            <th scope="col" class="col-primary">Presenter</th>
+            <th scope="col">Organization</th>
+            <th scope="col">Topic</th>
+            <th scope="col"><span class="sr-only">PDF</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td data-label="Hearing Date" class="testimony-date">Mar 17, 2026</td>
+            <td data-label="Minutes"><a href="/b2025_26/minutes/agenda_item_202603112945567861" class="testimony-minutes-link">View</a></td>
+            <td class="col-primary" data-label="Presenter">Senator Titus</td>
+            <td data-label="Organization">Senate Legislature</td>
+            <td data-label="Topic">Oral Proponent, SB1</td>
+            <td data-label="PDF" class="cmte-docs-pdf-cell">
+              <a href="/b2025_26/committees/testimony/pdf/?apn=b2025_26/year2/house/committees/ctte_h_fed_st_1/testimony/published/ctte_h_fed_st_1_20260317_01_testimony.html"
+                 class="cmte-docs-pdf-link" target="_blank" rel="noopener"
+                 aria-label="Download testimony PDF from Senator Titus">
+                <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+              </a>
+            </td>
+          </tr>
+          
+          <tr>
+            <td data-label="Hearing Date" class="testimony-date">Mar 17, 2026</td>
+            <td data-label="Minutes"><a href="/b2025_26/minutes/agenda_item_202603112945567861" class="testimony-minutes-link">View</a></td>
+            <td class="col-primary" data-label="Presenter">Jay Pea, President</td>
+            <td data-label="Organization">Save Standard Time</td>
+            <td data-label="Topic">Oral Proponent, SB1</td>
+            <td data-label="PDF" class="cmte-docs-pdf-cell">
+              <a href="/b2025_26/committees/testimony/pdf/?apn=b2025_26/year2/house/committees/ctte_h_fed_st_1/testimony/published/ctte_h_fed_st_1_20260317_02_testimony.html"
+                 class="cmte-docs-pdf-link" target="_blank" rel="noopener"
+                 aria-label="Download testimony PDF from Jay Pea, President">
+                <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+              </a>
+            </td>
+          </tr>
+          
+          <tr>
+            <td data-label="Hearing Date" class="testimony-date">Mar 17, 2026</td>
+            <td data-label="Minutes"><a href="/b2025_26/minutes/agenda_item_202603112945567861" class="testimony-minutes-link">View</a></td>
+            <td class="col-primary" data-label="Presenter">Travis Oller</td>
+            <td data-label="Organization">Chiropractic Doctor</td>
+            <td data-label="Topic">Proponent, SB1</td>
+            <td data-label="PDF" class="cmte-docs-pdf-cell">
+              <a href="/b2025_26/committees/testimony/pdf/?apn=b2025_26/year2/house/committees/ctte_h_fed_st_1/testimony/published/ctte_h_fed_st_1_20260317_03_testimony.html"
+                 class="cmte-docs-pdf-link" target="_blank" rel="noopener"
+                 aria-label="Download testimony PDF from Travis Oller">
+                <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+              </a>
+            </td>
+          </tr>
+          
+          <tr>
+            <td data-label="Hearing Date" class="testimony-date">Mar 17, 2026</td>
+            <td data-label="Minutes"><a href="/b2025_26/minutes/agenda_item_202603112945567861" class="testimony-minutes-link">View</a></td>
+            <td class="col-primary" data-label="Presenter">Alexander Smith</td>
+            <td data-label="Organization">Private Citizen</td>
+            <td data-label="Topic">Written Proponent, SB1</td>
+            <td data-label="PDF" class="cmte-docs-pdf-cell">
+              <a href="/b2025_26/committees/testimony/pdf/?apn=b2025_26/year2/house/committees/ctte_h_fed_st_1/testimony/published/ctte_h_fed_st_1_20260317_04_testimony.html"
+                 class="cmte-docs-pdf-link" target="_blank" rel="noopener"
+                 aria-label="Download testimony PDF from Alexander Smith">
+                <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+              </a>
+            </td>
+          </tr>
+          
+          <tr>
+            <td data-label="Hearing Date" class="testimony-date">Mar 17, 2026</td>
+            <td data-label="Minutes"><a href="/b2025_26/minutes/agenda_item_202603112945567861" class="testimony-minutes-link">View</a></td>
+            <td class="col-primary" data-label="Presenter">Leslee Freund</td>
+            <td data-label="Organization">Private Citizen</td>
+            <td data-label="Topic">Written Proponent, SB1</td>
+            <td data-label="PDF" class="cmte-docs-pdf-cell">
+              <a href="/b2025_26/committees/testimony/pdf/?apn=b2025_26/year2/house/committees/ctte_h_fed_st_1/testimony/published/ctte_h_fed_st_1_20260317_06_testimony.html"
+                 class="cmte-docs-pdf-link" target="_blank" rel="noopener"
+                 aria-label="Download testimony PDF from Leslee Freund">
+                <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+              </a>
+            </td>
+          </tr>
+          
+          <tr>
+            <td data-label="Hearing Date" class="testimony-date">Mar 17, 2026</td>
+            <td data-label="Minutes"><a href="/b2025_26/minutes/agenda_item_202603112945567861" class="testimony-minutes-link">View</a></td>
+            <td class="col-primary" data-label="Presenter">Revisor Heim</td>
+            <td data-label="Organization">Office of the Revisor of Statutes</td>
+            <td data-label="Topic">Proponent, SB1</td>
+            <td data-label="PDF" class="cmte-docs-pdf-cell">
+              <a href="/b2025_26/committees/testimony/pdf/?apn=b2025_26/year2/house/committees/ctte_h_fed_st_1/testimony/published/ctte_h_fed_st_1_20260317_07_testimony.html"
+                 class="cmte-docs-pdf-link" target="_blank" rel="noopener"
+                 aria-label="Download testimony PDF from Revisor Heim">
+                <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+              </a>
+            </td>
+          </tr>
+          
+          <tr>
+            <td data-label="Hearing Date" class="testimony-date">Mar 17, 2026</td>
+            <td data-label="Minutes"><a href="/b2025_26/minutes/agenda_item_202603112945567861" class="testimony-minutes-link">View</a></td>
+            <td class="col-primary" data-label="Presenter">Dr. Jennifer Lienbenthal</td>
+            <td data-label="Organization">American Academy of Sleep Medicine</td>
+            <td data-label="Topic">Pro WO</td>
+            <td data-label="PDF" class="cmte-docs-pdf-cell">
+              <a href="/b2025_26/committees/testimony/pdf/?apn=b2025_26/year2/house/committees/ctte_h_fed_st_1/testimony/published/ctte_h_fed_st_1_20260317_09_testimony.html"
+                 class="cmte-docs-pdf-link" target="_blank" rel="noopener"
+                 aria-label="Download testimony PDF from Dr. Jennifer Lienbenthal">
+                <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+              </a>
+            </td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+  </details>
+  
+  <details class="testimony-committee">
+    <summary class="testimony-committee-name">
+      <span class="material-symbols-outlined testimony-chevron" aria-hidden="true">expand_more</span>
+      <a href="/b2025_26/committees/ctte_s_fed_st_1/" class="testimony-committee-link">Senate &middot; Committee on Federal and State Affairs</a>
+      <span class="testimony-count">9</span>
+    </summary>
+    <div class="site-table-wrap">
+      <table class="site-table testimony-table">
+        <thead>
+          <tr>
+            <th scope="col">Hearing Date</th>
+            <th scope="col">Minutes</th>
+            <th scope="col" class="col-primary">Presenter</th>
+            <th scope="col">Organization</th>
+            <th scope="col">Topic</th>
+            <th scope="col"><span class="sr-only">PDF</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td data-label="Hearing Date" class="testimony-date">Jan 23, 2025</td>
+            <td data-label="Minutes"><a href="/b2025_26/minutes/agenda_item_2025011531009700381" class="testimony-minutes-link">View</a></td>
+            <td class="col-primary" data-label="Presenter">Jason Long</td>
+            <td data-label="Organization">Office of the Revisor</td>
+            <td data-label="Topic">Memorandum</td>
+            <td data-label="PDF" class="cmte-docs-pdf-cell">
+              <a href="/b2025_26/committees/testimony/pdf/?apn=b2025_26/year2/senate/committees/ctte_s_fed_st_1/testimony/published/ctte_s_fed_st_1_20250123_09_testimony.html"
+                 class="cmte-docs-pdf-link" target="_blank" rel="noopener"
+                 aria-label="Download testimony PDF from Jason Long">
+                <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+              </a>
+            </td>
+          </tr>
+          
+          <tr>
+            <td data-label="Hearing Date" class="testimony-date">Jan 23, 2025</td>
+            <td data-label="Minutes"><a href="/b2025_26/minutes/agenda_item_2025011531009700381" class="testimony-minutes-link">View</a></td>
+            <td class="col-primary" data-label="Presenter">Allison Mazzei</td>
+            <td data-label="Organization">KS Association of Broadcasters</td>
+            <td data-label="Topic">SB1</td>
+            <td data-label="PDF" class="cmte-docs-pdf-cell">
+              <a href="/b2025_26/committees/testimony/pdf/?apn=b2025_26/year2/senate/committees/ctte_s_fed_st_1/testimony/published/ctte_s_fed_st_1_20250123_08_testimony.html"
+                 class="cmte-docs-pdf-link" target="_blank" rel="noopener"
+                 aria-label="Download testimony PDF from Allison Mazzei">
+                <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+              </a>
+            </td>
+          </tr>
+          
+          <tr>
+            <td data-label="Hearing Date" class="testimony-date">Jan 23, 2025</td>
+            <td data-label="Minutes"><a href="/b2025_26/minutes/agenda_item_2025011531009700381" class="testimony-minutes-link">View</a></td>
+            <td class="col-primary" data-label="Presenter">Clay Barker</td>
+            <td data-label="Organization">Deputy Secretary of State</td>
+            <td data-label="Topic">SB1</td>
+            <td data-label="PDF" class="cmte-docs-pdf-cell">
+              <a href="/b2025_26/committees/testimony/pdf/?apn=b2025_26/year2/senate/committees/ctte_s_fed_st_1/testimony/published/ctte_s_fed_st_1_20250123_07_testimony.html"
+                 class="cmte-docs-pdf-link" target="_blank" rel="noopener"
+                 aria-label="Download testimony PDF from Clay Barker">
+                <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+              </a>
+            </td>
+          </tr>
+          
+          <tr>
+            <td data-label="Hearing Date" class="testimony-date">Jan 23, 2025</td>
+            <td data-label="Minutes"><a href="/b2025_26/minutes/agenda_item_2025011531009700381" class="testimony-minutes-link">View</a></td>
+            <td class="col-primary" data-label="Presenter">Cameron McMillan</td>
+            <td data-label="Organization">Private Citizen</td>
+            <td data-label="Topic">SB1</td>
+            <td data-label="PDF" class="cmte-docs-pdf-cell">
+              <a href="/b2025_26/committees/testimony/pdf/?apn=b2025_26/year2/senate/committees/ctte_s_fed_st_1/testimony/published/ctte_s_fed_st_1_20250123_06_testimony.html"
+                 class="cmte-docs-pdf-link" target="_blank" rel="noopener"
+                 aria-label="Download testimony PDF from Cameron McMillan">
+                <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+              </a>
+            </td>
+          </tr>
+          
+          <tr>
+            <td data-label="Hearing Date" class="testimony-date">Jan 23, 2025</td>
+            <td data-label="Minutes"><a href="/b2025_26/minutes/agenda_item_2025011531009700381" class="testimony-minutes-link">View</a></td>
+            <td class="col-primary" data-label="Presenter">Eric Albrecht</td>
+            <td data-label="Organization">Coalition for Permanent Standard Time</td>
+            <td data-label="Topic">SB1</td>
+            <td data-label="PDF" class="cmte-docs-pdf-cell">
+              <a href="/b2025_26/committees/testimony/pdf/?apn=b2025_26/year2/senate/committees/ctte_s_fed_st_1/testimony/published/ctte_s_fed_st_1_20250123_05_testimony.html"
+                 class="cmte-docs-pdf-link" target="_blank" rel="noopener"
+                 aria-label="Download testimony PDF from Eric Albrecht">
+                <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+              </a>
+            </td>
+          </tr>
+          
+          <tr>
+            <td data-label="Hearing Date" class="testimony-date">Jan 23, 2025</td>
+            <td data-label="Minutes"><a href="/b2025_26/minutes/agenda_item_2025011531009700381" class="testimony-minutes-link">View</a></td>
+            <td class="col-primary" data-label="Presenter">Travis Oller</td>
+            <td data-label="Organization">KS Chiropractic Association</td>
+            <td data-label="Topic">SB1</td>
+            <td data-label="PDF" class="cmte-docs-pdf-cell">
+              <a href="/b2025_26/committees/testimony/pdf/?apn=b2025_26/year2/senate/committees/ctte_s_fed_st_1/testimony/published/ctte_s_fed_st_1_20250123_04_testimony.html"
+                 class="cmte-docs-pdf-link" target="_blank" rel="noopener"
+                 aria-label="Download testimony PDF from Travis Oller">
+                <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+              </a>
+            </td>
+          </tr>
+          
+          <tr>
+            <td data-label="Hearing Date" class="testimony-date">Jan 23, 2025</td>
+            <td data-label="Minutes"><a href="/b2025_26/minutes/agenda_item_2025011531009700381" class="testimony-minutes-link">View</a></td>
+            <td class="col-primary" data-label="Presenter">Jim Benage</td>
+            <td data-label="Organization">Mayor of Bel Aire</td>
+            <td data-label="Topic">SB1</td>
+            <td data-label="PDF" class="cmte-docs-pdf-cell">
+              <a href="/b2025_26/committees/testimony/pdf/?apn=b2025_26/year2/senate/committees/ctte_s_fed_st_1/testimony/published/ctte_s_fed_st_1_20250123_03_testimony.html"
+                 class="cmte-docs-pdf-link" target="_blank" rel="noopener"
+                 aria-label="Download testimony PDF from Jim Benage">
+                <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+              </a>
+            </td>
+          </tr>
+          
+          <tr>
+            <td data-label="Hearing Date" class="testimony-date">Jan 23, 2025</td>
+            <td data-label="Minutes"><a href="/b2025_26/minutes/agenda_item_2025011531009700381" class="testimony-minutes-link">View</a></td>
+            <td class="col-primary" data-label="Presenter">Jay Pea</td>
+            <td data-label="Organization">Save Standard Time</td>
+            <td data-label="Topic">SB1</td>
+            <td data-label="PDF" class="cmte-docs-pdf-cell">
+              <a href="/b2025_26/committees/testimony/pdf/?apn=b2025_26/year2/senate/committees/ctte_s_fed_st_1/testimony/published/ctte_s_fed_st_1_20250123_02_testimony.html"
+                 class="cmte-docs-pdf-link" target="_blank" rel="noopener"
+                 aria-label="Download testimony PDF from Jay Pea">
+                <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+              </a>
+            </td>
+          </tr>
+          
+          <tr>
+            <td data-label="Hearing Date" class="testimony-date">Jan 23, 2025</td>
+            <td data-label="Minutes"><a href="/b2025_26/minutes/agenda_item_2025011531009700381" class="testimony-minutes-link">View</a></td>
+            <td class="col-primary" data-label="Presenter">Senator Kenny Titus</td>
+            <td data-label="Organization">District 18</td>
+            <td data-label="Topic">SB1</td>
+            <td data-label="PDF" class="cmte-docs-pdf-cell">
+              <a href="/b2025_26/committees/testimony/pdf/?apn=b2025_26/year2/senate/committees/ctte_s_fed_st_1/testimony/published/ctte_s_fed_st_1_20250123_01_testimony.html"
+                 class="cmte-docs-pdf-link" target="_blank" rel="noopener"
+                 aria-label="Download testimony PDF from Senator Kenny Titus">
+                <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+              </a>
+            </td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+  </details>
+  
+</div>
+
+
+
+  </div>
+  </div><!-- end bill-main -->
+
+  <!-- Right column: metadata -->
+  <div class="bill-sidebar">
+
+    <div class="bill-card" id="section-identification">
+      <h3 class="bill-card-heading">Identification</h3>
+      <div class="detail-row">
+        <span class="label">Bill No.</span>
+        <span class="value"><span class="bill-number-chip">SB 1</span></span>
+      </div>
+      <div class="detail-row">
+        <span class="label">Chamber</span>
+        <span class="value">Senate</span>
+      </div>
+      
+      
+      <div class="detail-row">
+        <span class="label">Requested By</span>
+        <span class="value">
+          —
+        </span>
+      </div>
+    </div>
+
+    
+    <div class="bill-card" id="section-subjects">
+      <h3 class="bill-card-heading">Subjects</h3>
+      <div class="bill-subject-tags">
+        
+        <a href="/b2025_26/subject-index/?topic=Secretary%20of%20State" class="bill-subject-tag">Secretary of State</a>
+        
+        <a href="/b2025_26/subject-index/?topic=State" class="bill-subject-tag">State</a>
+        
+      </div>
+    </div>
+    
+
+    
+
+    
+    <div class="bill-section">
+      
+      <h3>Original Sponsor</h3>
+      
+      <div class="detail-row">
+        <span class="value">
+          <a href="/b2025_26/legislators/sen_titus_kenny_1/">Sen. Kenny Titus</a>
+        </span>
+      </div>
+      
+      
+      
+      
+      <h3>Current Sponsor</h3>
+      
+      <div class="detail-row">
+        <span class="value">
+          <a href="/b2025_26/legislators/sen_titus_kenny_1/">Sen. Kenny Titus</a>
+        </span>
+      </div>
+      
+      
+      
+    </div>
+    
+
+    
+
+    
+
+    
+    <div class="bill-card">
+      <h3 class="bill-card-heading">Effective Date</h3>
+      <div class="action-text">Section 3 shall take effect and be in force from and after its publication in the statute book and the date of publication in the Kansas register of the notice prescribed in section 2.</div>
+    </div>
+    
+
+  </div>
+
+</div>
+
+<div id="history-refresh-indicator" class="live-refresh-indicator htmx-indicator" aria-live="polite">
+  <span class="live-spinner" aria-hidden="true"></span>
+  Refreshing&hellip;
+</div>
+
+    </div>
+  </main>
+
+  <!-- Modal root: HTMX-loaded dialogs are injected here -->
+  <div id="modal-root"></div>
+
+  <!-- Back to top -->
+  <button id="back-to-top" class="back-to-top" aria-label="Back to top" hidden>
+    <span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span>
+    Top
+  </button>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="footer-brand-name">Kansas State Legislature</span>
+        <p class="footer-tagline">300 SW 10th Ave, Topeka, KS 66612</p>
+        <p class="footer-motto">Ad Astra Per Aspera</p>
+        <a href="https://library.ks.gov/agencies/help" class="footer-hotline">Kansas Legislative Hotline<br>In-State: 1-800-432-3924<br>Out-of-State: 785-296-2149</a>
+      </div>
+      <div class="footer-links-grid">
+        <div>
+          <h1 class="footer-section-heading">Government</h1>
+          <ul class="footer-links">
+            <li><a href="/b2025_26/legislators/">Legislators</a></li>
+            <li><a href="/b2025_26/house/">House</a></li>
+            <li><a href="/b2025_26/house/representatives/">Representatives</a></li>
+            <li><a href="/b2025_26/senate/">Senate</a></li>
+            <li><a href="/b2025_26/senate/senators/">Senators</a></li>
+            <li><a href="/b2025_26/committees/">Committees</a></li>
+          </ul>
+        </div>
+        <div>
+          <h1 class="footer-section-heading">Resources</h1>
+          <ul class="footer-links">
+            <li><a href="/b2025_26/measures/">Bills &amp; Measures</a></li>
+            <li><a href="/b2025_26/today/">Today</a></li>
+            <li><a href="/b2025_26/live/">Live</a></li>
+            <li><a href="/b2025_26/journals/">Journals</a></li>
+            <li><a href="/b2025_26/calendars/">Calendars</a></li>
+            <li><a href="/b2025_26/archive/">Archived Records</a></li>
+            <li><a href="/b2025_26/laws/">Laws</a></li>
+            <li><a href="/b2025_26/search/">Search</a></li>
+            <li><a href="/b2025_26/feeds/rsshelp/">RSS Feeds</a></li>
+          </ul>
+        </div>
+        <div>
+          <h1 class="footer-section-heading">Support</h1>
+          <ul class="footer-links">
+            <li><a href="https://www.kslegislature.gov/las/">Contact Us</a></li>
+            <li><a href="https://www.ebit.ks.gov/resources/governance/it-executive-council/itec-policies-standards/1210-information-and-communication-technology-accessibility-standards">Accessibility</a></li>
+            <li><a href="https://portal.kansas.gov/portal-policies/">Privacy Policy</a></li>
+            <li><a href="https://www.kansashistory.gov/capitol">Visit Us</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">&copy; 2026 Kansas State Legislature. All rights reserved.</span>
+      
+      
+      <span class="footer-copy footer-sync">Data updated 0 minutes ago &middot; 2:03 PM 12/10/2026</span>
+      
+    </div>
+  </footer>
+
+<script src="https://unpkg.com/htmx.org@2.0.4/dist/htmx.min.js" type="a9f944a1dadd5c5cb11f48e9-text/javascript"></script>
+  <script src="/static/js/nav.09310fa6afd5.js" type="a9f944a1dadd5c5cb11f48e9-text/javascript"></script>
+  <script src="/static/js/reveals.355eeeab4029.js" type="a9f944a1dadd5c5cb11f48e9-text/javascript"></script>
+  <script src="/static/js/tables.eae54316c0ad.js" type="a9f944a1dadd5c5cb11f48e9-text/javascript"></script>
+  <script type="a9f944a1dadd5c5cb11f48e9-text/javascript">
+  /* ── Accessible nav dropdowns: click toggle + keyboard nav ── */
+  (function() {
+    function closeAll(except) {
+      document.querySelectorAll('.nav-dropdown').forEach(function(dd) {
+        if (dd === except) return;
+        var btn = dd.querySelector('.nav-link');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+        dd.classList.remove('nav-dropdown--open');
+      });
+    }
+
+    document.querySelectorAll('.nav-dropdown').forEach(function(dd) {
+      var btn = dd.querySelector('.nav-link');
+      var panel = dd.querySelector('.nav-dropdown-panel');
+      if (!btn || !panel) return;
+
+      btn.setAttribute('aria-haspopup', 'true');
+      btn.setAttribute('aria-expanded', 'false');
+
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        var open = btn.getAttribute('aria-expanded') === 'true';
+        closeAll(dd);
+        btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+        dd.classList.toggle('nav-dropdown--open', !open);
+        if (!open) {
+          var first = panel.querySelector('a');
+          if (first) first.focus();
+        }
+      });
+
+      btn.addEventListener('keydown', function(e) {
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          btn.setAttribute('aria-expanded', 'true');
+          dd.classList.add('nav-dropdown--open');
+          var first = panel.querySelector('a');
+          if (first) first.focus();
+        }
+        if (e.key === 'Escape') {
+          btn.setAttribute('aria-expanded', 'false');
+          dd.classList.remove('nav-dropdown--open');
+        }
+      });
+
+      panel.addEventListener('keydown', function(e) {
+        var items = Array.from(panel.querySelectorAll('a'));
+        var idx = items.indexOf(document.activeElement);
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          if (idx < items.length - 1) items[idx + 1].focus();
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (idx > 0) items[idx - 1].focus();
+          else btn.focus();
+        } else if (e.key === 'Escape') {
+          btn.setAttribute('aria-expanded', 'false');
+          dd.classList.remove('nav-dropdown--open');
+          btn.focus();
+        }
+      });
+
+      dd.addEventListener('focusout', function(e) {
+        setTimeout(function() {
+          if (!dd.contains(document.activeElement)) {
+            btn.setAttribute('aria-expanded', 'false');
+            dd.classList.remove('nav-dropdown--open');
+          }
+        }, 0);
+      });
+    });
+
+    document.addEventListener('click', function(e) {
+      if (!e.target.closest('.nav-dropdown')) closeAll();
+    });
+  })();
+  </script>
+  
+  <script type="a9f944a1dadd5c5cb11f48e9-text/javascript">
+  /* ── Quill rich-text note editors (lazy-loaded) ── */
+  (function () {
+    var TOOLBAR = [
+      ['bold', 'italic', 'underline'],
+      [{ list: 'ordered' }, { list: 'bullet' }]
+    ];
+    var quillLoaded = false;
+    var quillLoading = false;
+
+    function loadQuill(callback) {
+      if (quillLoaded) { callback(); return; }
+      if (quillLoading) { return; } // will be caught by next afterSwap
+      quillLoading = true;
+      // Load CSS
+      var css = document.createElement('link');
+      css.rel = 'stylesheet';
+      css.href = 'https://cdn.jsdelivr.net/npm/quill@2/dist/quill.snow.css';
+      document.head.appendChild(css);
+      // Load JS
+      var script = document.createElement('script');
+      script.src = 'https://cdn.jsdelivr.net/npm/quill@2/dist/quill.min.js';
+      script.onload = function () { quillLoaded = true; quillLoading = false; callback(); };
+      document.head.appendChild(script);
+    }
+
+    function initNoteEditors(root) {
+      var wrappers = (root || document).querySelectorAll('.notes-quill-wrapper:not(.ql-initialized)');
+      if (!wrappers.length) return;
+      loadQuill(function () {
+        wrappers.forEach(function (wrapper) { initSingleEditor(wrapper); });
+      });
+    }
+
+    function initSingleEditor(wrapper) {
+      wrapper.classList.add('ql-initialized');
+      var form = wrapper.closest('form');
+      var hidden = form && form.querySelector('input[name="body"]');
+      var placeholder = wrapper.dataset.placeholder || '';
+
+      var quill = new Quill(wrapper, { theme: 'snow', modules: { toolbar: TOOLBAR }, placeholder: placeholder });
+
+      var initial = wrapper.dataset.initial;
+      if (initial) quill.clipboard.dangerouslyPasteHTML(initial);
+
+      if (form) {
+        form.addEventListener('htmx:configRequest', function (e) {
+          var html = quill.root.innerHTML;
+          e.detail.parameters['body'] = (html === '<p><br></p>' || html === '') ? '' : html;
+        });
+        // Clear editor after successful note-add
+        if (form.classList.contains('notes-add-form')) {
+          form.addEventListener('htmx:afterRequest', function (e) {
+            if (e.detail.successful) quill.root.innerHTML = '';
+          });
+        }
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initNoteEditors);
+    // Use no-arg (searches full document) because outerHTML swaps detach the target element
+    document.body.addEventListener('htmx:afterSwap', function () { initNoteEditors(); });
+  })();
+
+  /* ── HTMX global error handler ── */
+  document.body.addEventListener('htmx:responseError', function (e) {
+    var target = e.detail.target;
+    if (target && target.querySelector) {
+      var existing = target.querySelector('.htmx-error-msg');
+      if (!existing) {
+        var msg = document.createElement('p');
+        msg.className = 'htmx-error-msg';
+        msg.textContent = 'Failed to load content. Please try again.';
+        msg.style.cssText = 'color:#991b1b;font-size:0.85rem;padding:0.75rem;text-align:center;';
+        target.appendChild(msg);
+      }
+    }
+  });
+
+  /* ── HTMX afterSwap: modal root + chamber status bar ── */
+  document.body.addEventListener('htmx:afterSwap', function (e) {
+    var id = e.detail.target.id;
+    if (id === 'modal-root') {
+      var dialog = e.detail.target.querySelector('dialog');
+      if (dialog) {
+        var trigger = document.activeElement;
+        dialog.showModal();
+        dialog.addEventListener('click', function (ev) {
+          if (ev.target === dialog) dialog.close();
+        });
+        dialog.addEventListener('close', function () {
+          if (trigger && trigger.focus) trigger.focus();
+        });
+      }
+    }
+  });
+
+  (function () {
+    var btn = document.getElementById('back-to-top');
+    function onScroll() { btn.hidden = window.scrollY < 300; }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    btn.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  })();
+
+  /* ── Font size control ── */
+  (function () {
+    const SIZES   = [100, 112, 125];  // percent values applied to <html>
+    const KEY     = 'font_size_pref';
+    const btnDec  = document.getElementById('font-decrease');
+    const btnInc  = document.getElementById('font-increase');
+
+    function applySize(idx) {
+      document.documentElement.style.fontSize = SIZES[idx] + '%';
+      btnDec.disabled = idx === 0;
+      btnInc.disabled = idx === SIZES.length - 1;
+      localStorage.setItem(KEY, idx);
+    }
+
+    var saved = parseInt(localStorage.getItem(KEY), 10);
+    var current = (isNaN(saved) || saved < 0 || saved >= SIZES.length) ? 0 : saved;
+    applySize(current);
+
+    btnDec.addEventListener('click', function () { if (current > 0) applySize(--current); });
+    btnInc.addEventListener('click', function () { if (current < SIZES.length - 1) applySize(++current); });
+  })();
+
+  (function () {
+    const wrap    = document.getElementById('nav-search-wrap');
+    const input   = document.getElementById('nav-search-input');
+    const results = document.getElementById('nav-search-results');
+    const loading = document.getElementById('nav-search-loading');
+    const empty   = document.getElementById('nav-search-empty');
+    const helpBtn = document.getElementById('nav-search-help-btn');
+    const helpBox = document.getElementById('nav-search-help');
+
+    function show(el) { el.style.display = ''; }
+    function hide(el) { el.style.display = 'none'; }
+    function closeResults() {
+      hide(results);
+      hide(loading);
+      hide(empty);
+      hide(helpBox);
+    }
+
+    helpBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (helpBox.style.display === 'none') {
+        hide(results); hide(loading); hide(empty);
+        show(helpBox);
+      } else {
+        hide(helpBox);
+      }
+    });
+
+    // Biennium prefix of the page currently being viewed (e.g. '/b2023_24'),
+    // or '' on the active biennium. Client-side navigations below must carry
+    // it so a user browsing a historical biennium isn't bounced to the active
+    // one by the bare-path redirect in BienniumPrefixMiddleware.
+    var navPrefix = (function () {
+      var m = location.pathname.match(/^\/(b\d{4}(?:_\d{2}|s))(?=\/|$)/);
+      return m ? '/' + m[1] : '';
+    })();
+
+    function inferBillUrl(q) {
+      if (/^["']/.test(q)) return null;
+      var s = q.replace(/\s/g, '').toLowerCase();
+      var m = s.match(/^([hs](?:cr|r|b))(\d+)$/);
+      if (m) {
+        var prefix = m[1].toUpperCase();
+        var num = m[2];
+        var normed = prefix + num;
+        if (prefix === 'HB' || prefix === 'SB') return '/bills/' + normed + '/';
+        return '/resolutions/' + normed + '/';
+      }
+      var dm = s.match(/^(\d+)$/);
+      if (dm) {
+        var n = parseInt(dm[1], 10);
+        var p;
+        if (n >= 1 && n <= 1599)      p = 'SB';
+        else if (n >= 1601 && n <= 1699) p = 'SCR';
+        else if (n >= 1701 && n <= 1999) p = 'SR';
+        else if (n >= 2000 && n <= 4999) p = 'HB';
+        else if (n >= 5000 && n <= 5999) p = 'HCR';
+        else if (n >= 6000 && n <= 9999) p = 'HR';
+        else return null;
+        var normed = p + n;
+        if (p === 'HB' || p === 'SB') return '/bills/' + normed + '/';
+        return '/resolutions/' + normed + '/';
+      }
+      return null;
+    }
+
+    /* ── Quick bill lookup (nav bar) ── */
+    (function () {
+      var form = document.getElementById('nav-bill-lookup');
+      var inp = document.getElementById('nav-bill-input');
+      if (!form || !inp) return;
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var q = inp.value.trim();
+        if (!q) return;
+        var url = inferBillUrl(q);
+        if (url) {
+          window.location.href = navPrefix + url;
+        } else {
+          window.location.href = navPrefix + '/search/?q=' + encodeURIComponent(q);
+        }
+      });
+    })();
+
+    /* ── Homepage hero search: intercept bare numbers ── */
+    (function () {
+      var form = document.querySelector('.hp-search-form');
+      if (!form) return;
+      form.addEventListener('submit', function (e) {
+        var q = form.querySelector('input[name="q"]');
+        if (!q) return;
+        var url = inferBillUrl(q.value.trim());
+        if (url) {
+          e.preventDefault();
+          window.location.href = navPrefix + url;
+        }
+      });
+    })();
+
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        const q = input.value.trim();
+        if (q) {
+          var direct = inferBillUrl(q);
+          window.location.href = navPrefix + (direct || ('/search/?q=' + encodeURIComponent(q)));
+        }
+        e.preventDefault();
+      }
+      if (e.key === 'Escape') { closeResults(); input.blur(); }
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!wrap.contains(e.target)) closeResults();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'k' && (e.metaKey || e.ctrlKey)) {
+        e.preventDefault();
+        input.focus();
+        input.select();
+      }
+    });
+
+    let debounceTimer;
+    input.addEventListener('input', function () {
+      clearTimeout(debounceTimer);
+      const q = input.value.trim();
+      if (!q) { closeResults(); return; }
+      debounceTimer = setTimeout(function () { runSearch(q); }, 400);
+    });
+
+    function runSearch(q) {
+      hide(results);
+      hide(empty);
+      show(loading);
+      fetch(navPrefix + '/search/api/?q=' + encodeURIComponent(q))
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          hide(loading);
+          results.innerHTML = '';
+          const hasLeg  = data.legislation && data.legislation.length;
+          const hasStat = data.statutes && data.statutes.length;
+          const hasDoc  = data.documents && data.documents.length;
+          if (!hasLeg && !hasStat && !hasDoc) {
+            hide(results);
+            show(empty);
+            return;
+          }
+          hide(empty);
+          if (hasLeg) {
+            results.appendChild(makeSection('Legislation'));
+            data.legislation.forEach(function (hit) {
+              const chamber = hit.chamber ? hit.chamber.charAt(0).toUpperCase() + hit.chamber.slice(1) : '';
+              const meta = [hit.type.charAt(0).toUpperCase() + hit.type.slice(1), chamber].filter(Boolean).join(' · ');
+              results.appendChild(makeResultItem(hit.url, hit.number, hit.shorttitle || '—', meta));
+            });
+          }
+          if (hasStat) {
+            results.appendChild(makeSection('Statutes'));
+            data.statutes.forEach(function (hit) {
+              results.appendChild(makeResultItem(hit.url, hit.number, hit.caption || '—', 'Kansas Statutes Annotated'));
+            });
+          }
+          if (hasDoc) {
+            results.appendChild(makeSection('Documents'));
+            data.documents.forEach(function (hit) {
+              const typeLabel = hit.doc_type === 'minutes' ? 'Minutes'
+                : hit.doc_type === 'agenda_daily' ? 'Daily Agenda'
+                : hit.doc_type === 'agenda_weekly' ? 'Weekly Agenda' : 'Testimony';
+              const meta = hit.committee_name || '';
+              results.appendChild(makeResultItem(hit.url, typeLabel, hit.title || hit.committee_name || '—', meta));
+            });
+          }
+          const allLink = document.createElement('li');
+          allLink.className = 'search-all-results-link';
+          allLink.innerHTML = '<a href="' + navPrefix + '/search/?q=' + encodeURIComponent(q) + '">View all results for <strong>' + q.replace(/</g, '&lt;') + '</strong> &rsaquo;</a>';
+          results.appendChild(allLink);
+          show(results);
+        })
+        .catch(function () { hide(loading); });
+    }
+
+    function makeSection(label) {
+      const li = document.createElement('li');
+      li.className = 'search-section-heading';
+      li.textContent = label;
+      return li;
+    }
+
+    function makeResultItem(url, number, title, meta) {
+      const li = document.createElement('li');
+      li.className = 'search-result-item';
+      // Build with textContent, not innerHTML — number/title/meta come from
+      // TPOZ-derived search JSON and must not be parsed as HTML (DOM XSS).
+      const a = document.createElement('a');
+      // Index urls are stored bare (e.g. '/bills/HB2001/'); carry the viewed
+      // biennium prefix so result clicks stay in that biennium.
+      a.href = navPrefix + url;
+      a.className = 'search-result-link';
+      const numSpan = document.createElement('span');
+      numSpan.className = 'search-result-number';
+      numSpan.textContent = number;
+      const body = document.createElement('span');
+      body.className = 'search-result-body';
+      const titleSpan = document.createElement('span');
+      titleSpan.className = 'search-result-title';
+      titleSpan.textContent = title;
+      const metaSpan = document.createElement('span');
+      metaSpan.className = 'search-result-meta';
+      metaSpan.textContent = meta;
+      body.appendChild(titleSpan);
+      body.appendChild(metaSpan);
+      a.appendChild(numSpan);
+      a.appendChild(body);
+      li.appendChild(a);
+      return li;
+    }
+  })();
+  </script>
+  <script type="a9f944a1dadd5c5cb11f48e9-text/javascript">
+  /* ── PDF link accessibility — badge + aria-label on all PDF links ── */
+  (function () {
+    function tagPdfLinks(root) {
+      var links = (root || document).querySelectorAll(
+        'a[href*="download"], a[href$=".pdf"], a[href*=".pdf?"], a[href*=".pdf#"]'
+      );
+      for (var i = 0; i < links.length; i++) {
+        var a = links[i];
+        if (a.dataset.pdfTagged) continue;
+        var href = a.getAttribute('href') || '';
+        var path = href.split('?')[0];
+        if (path.indexOf('view-leg') !== -1 || path.indexOf('view-doc') !== -1) continue;
+        if (!path.match(/\/download\/?$|\.pdf$/i)) continue;
+        a.dataset.pdfTagged = '1';
+
+        var pdfIcons = a.querySelectorAll('.material-symbols-outlined');
+        for (var j = pdfIcons.length - 1; j >= 0; j--) {
+          if ((pdfIcons[j].textContent || '').trim() === 'picture_as_pdf') {
+            pdfIcons[j].remove();
+          }
+        }
+
+        if (!a.querySelector('.pdf-badge')) {
+          var badge = document.createElement('span');
+          badge.className = 'pdf-badge';
+          badge.setAttribute('aria-hidden', 'true');
+          badge.textContent = 'PDF';
+          var firstChild = a.firstChild;
+          if (firstChild) {
+            a.insertBefore(badge, firstChild);
+          } else {
+            a.appendChild(badge);
+          }
+        }
+
+        if (!a.getAttribute('aria-label')) {
+          var text = (a.textContent || '').replace(/\s+/g, ' ').trim();
+          var label = text.replace(/\bPDF\b/i, '').trim();
+          if (a.getAttribute('target') === '_blank') {
+            a.setAttribute('aria-label', label + ' (PDF, opens in new tab)');
+          } else {
+            a.setAttribute('aria-label', label + ' (PDF)');
+          }
+        }
+      }
+    }
+    document.addEventListener('DOMContentLoaded', function () { tagPdfLinks(); });
+    document.body.addEventListener('htmx:afterSettle', function (e) { tagPdfLinks(e.detail.elt); });
+  })();
+  </script>
+<script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="a9f944a1dadd5c5cb11f48e9-|49" defer></script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a67eda76bf5db4c2',t:'MTc5NjkzMzAxMA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a67eda76bf5db4c2',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
