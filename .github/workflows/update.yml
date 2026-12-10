@@ -1,4 +1,4 @@
-# Refreshes site/data/bills.json from house.mo.gov + senate.mo.gov and deploys site/ to the gh-pages branch
+# Refreshes site/data/bills.json from house.mo.gov + senate.mo.gov, site/data/ks/ (Kansas tab) from kslegislature.gov only, and deploys site/ to the gh-pages branch
 # (GitHub Pages source: gh-pages / root), same deploy method as earlsimms/mo-legislature-2027.
 #
 # Schedule is in America/Chicago (Central Time), not UTC. GitHub can delay a slot by several
@@ -41,11 +41,17 @@ jobs:
           git show origin/gh-pages:data/summaries.json > site/data/summaries.json || rm -f site/data/summaries.json
           git show origin/gh-pages:data/official_summaries_cache.json > site/data/official_summaries_cache.json || rm -f site/data/official_summaries_cache.json
           git show origin/gh-pages:data/votes.json > site/data/votes.json || rm -f site/data/votes.json
+          mkdir -p site/data/ks
+          git show origin/gh-pages:data/ks/full.json > site/data/ks/full.json || rm -f site/data/ks/full.json
+          git show origin/gh-pages:data/ks/supp_notes_cache.json > site/data/ks/supp_notes_cache.json || rm -f site/data/ks/supp_notes_cache.json
       - name: Fetch bills
         continue-on-error: true
         env:
           XAI_API_KEY: ${{ secrets.XAI_API_KEY }}   # optional; only used if summaries.enabled is true in config.json
         run: python3 -m fetcher.fetch || true
+      - name: Fetch Kansas bills (kslegislature.gov public API and bill pages only; no key or secret needed)
+        continue-on-error: true
+        run: python3 -m fetcher.kansas || true
       - name: Build page
         run: python3 build_page.py
       - name: Deploy to gh-pages

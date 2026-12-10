@@ -1,3 +1,26 @@
+## Missouri | Kansas tabs (Dec 10, 2026)
+Two large tabs at the very top switch between **Missouri** (the default, unchanged) and **Kansas**
+(`?state=ks`, e.g. https://earlsimms.github.io/aligned-mo-bill-tracker/?state=ks). Old `?tab=` and `?stat=` links still open Missouri.
+Kansas has the same features: hourly updates, bill cards and statuses, the six clickable stat boxes, search and filters,
+★ Key / 👁 Watch (they turn each other off) and the combined Key + Watch view, positions and weights, private sync and
+the copy-link backup, dark mode and the phone layout. Kansas starts with no Key bills (`config_ks.json`).
+
+- **Data:** only the official Kansas Legislature website, kslegislature.gov: the public bill-status and legislator API
+  (`/li/api/v13/rev-1/bill_status/`, `/members/`), the subject index (topics), and each bill's official page (bill-text
+  PDF and the Kansas Legislative Research Department's supplemental note, used as the official summary). Hearings come from the
+  "Hearing: …" entries in each bill's official history. No LegiScan, no third-party aggregators, no API key or secret.
+  Builder: `fetcher/kansas.py` → `site/data/ks/`. Bill pages are read for changed bills only (up to 400 a run), so the first
+  runs fill in text links and notes over a few hours.
+- **Biennium:** Kansas runs two-year sessions. The API always serves the current biennium; until 2027–2028 bills are posted
+  the Kansas tab shows the real 2025–2026 bills with a clear PREVIEW banner and switches by itself on the first run that finds 2027–2028 bills.
+- **Not yet (on purpose):** Kansas roll-call vote history, Kansas vote predictions and their accuracy test. The Predictions tab says
+  "Kansas vote predictions are coming later" and the Scorecard says Kansas votes aren't loaded yet (positions and weights already save and sync).
+  To add later: write `site/data/ks/votes.json` / `predictions.json` in the Missouri format and set `votes`/`predictions` to true for `ks` in `STATES` (template.html).
+- **Sync:** same secret Gist and file. Missouri marks stay in the plain-year sections (`"2027"`); Kansas marks go in their own
+  `"ks-<first year of the biennium>"` section (`"ks-2027"`, or `"ks-2025"` during the preview). Browser storage names are `ks-leg-keys-<year>` etc.
+  Each state only reads and writes its own sections; the original Missouri tracker keeps working and leaves the Kansas section alone.
+- Tests: `tests/test_kansas.py` (builder, offline on saved official data) and `tests/test_kansas_ui.py` (tabs, features, sync both ways).
+
 ## Stat boxes at the top link to their bills (Dec 10, 2026)
 
 The six totals at the top (**Bills filed**, **In committee**, **Passed first chamber**, **Truly agreed & finally passed**, **Signed by Governor**, **Changed today**) are buttons. Click one (or focus it and press Enter or Space) to see exactly the bills that number counts, in the normal bill list. The list uses the same rules as the numbers, so the count above the list matches the box. The box you picked gets an outline and a "✓ Showing these bills" line, and a bar above the list says which filter is on, with a **✕ Clear filter** button. Clicking the same box again also clears it, and so does clicking a top tab.
