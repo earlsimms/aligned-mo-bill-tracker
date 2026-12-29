@@ -2,8 +2,10 @@
 House: house.mo.gov/HearingsTimeOrder.aspx   Senate: senate.mo.gov/HearingsSchedule/hrings.htm
 Both pages only list current/future hearings (empty between sessions)."""
 import re
+import xml.etree.ElementTree as ET
 from datetime import date, datetime
 from bs4 import BeautifulSoup
+from . import house
 from .http import get
 
 HOUSE_URL = "https://house.mo.gov/HearingsTimeOrder.aspx"
@@ -94,21 +96,98 @@ def parse_senate(html, year_hint):
     return out
 
 
-def fetch(year_hint, log):
+def parse_house_xml(xml, year_hint):
+    """Official UpcomingHearingList XML (documents.house.mo.gov), published by the House for automated downloads."""
+    x = (xml or "").lstrip("\ufeff \r\n\t")
+    x = re.sub(r"&(?!amp;|lt;|gt;|quot;|apos;|#)", "&amp;", x)
+    try:
+        root = ET.fromstring(x)
+    except ET.ParseError as e:
+        raise RuntimeError("House upcoming-hearings XML returned an unexpected page") from e
+    if root.tag != "ROOT":
+        raise RuntimeError("House upcoming-hearings XML returned an unexpected page")
+
+    def val(el, key):
+        e = el.find(key)
+        return _clean(e.text) if e is not None and e.text else ""
+
     out = []
-    # house.mo.gov sometimes answers 403 to cloud (GitHub Actions) addresses; try the www host too.
-    # If both fail, House hearings still appear from each bill's "next hearing" field in the House bill XML.
+    for el in root.iter("HearingInfo"):
+        raw_date = val(el, "HearingDate")
+        d = _date(raw_date, year_hint)
+        if not d:
+            m = re.match(r"(\d{4}-\d{2}-\d{2})", raw_date)
+            if m:
+                d = m.group(1)
+        status = val(el, "HearingProgress")
+        cancel_text = " ".join(val(el, k) for k in ("HearingStatus", "Comments", "CommitteeName"))
+        if "cancel" in cancel_text.lower():
+            status = "Cancelled"
+        time = val(el, "HearingTime")
+        tm = re.fullmatch(r"(\d{1,2}:\d{2})\s*([AP]M)", time, re.I)
+        if tm:
+            time = tm.group(1) + " " + tm.group(2).upper()
+        bills = []
+        for b in el.iter("HearingBill"):
+            bt, bn = val(b, "BillType").upper(), val(b, "BillNumber")
+            if bt in ("HJR", "HCR", "HB", "SJR", "SCR", "SB") and bn.isdigit():
+                bid = f"{bt}{int(bn)}"
+            else:
+                m = BILL_RE.search(val(b, "CurrentBillString"))
+                if not m:
+                    continue
+                bid = f"{m.group(1)}{m.group(2)}"
+            ex = val(b, "ExecutiveSession").lower() == "true" and val(b, "PublicHearing").lower() != "true"
+            if all(y["id"] != bid for y in bills):
+                bills.append({"id": bid, "exec": ex})
+        out.append({"chamber": "House", "committee": val(el, "CommitteeName"), "date": d,
+                    "date_raw": raw_date, "time": time, "room": val(el, "HearingLocation"),
+                    "note": val(el, "Comments")[:400], "status": status, "bills": bills, "source": HOUSE_URL})
+    return out
+
+
+def checked_house(html, year_hint):
+    hs = parse_house(html, year_hint)
+    if not hs:
+        # No hearings is normal before and between sessions. The House also serves some
+        # error pages with HTTP 200; those must fall through to another source.
+        soup = BeautifulSoup(html or "", "lxml")
+        title = _clean(soup.title.get_text(" ")) if soup.title else ""
+        if "hearings time order" not in title.lower():
+            raise RuntimeError("House hearings page returned an unexpected page")
+    return hs
+
+
+def fetch(year_hint, log, year=None, session="R"):
+    out = []
+    # house.mo.gov sometimes answers 403 to cloud (GitHub Actions) addresses; try the www host too,
+    # then the official XML export provided by the House for automated downloads.
     house_urls = [HOUSE_URL, HOUSE_URL.replace("https://house.mo.gov", "https://www.house.mo.gov")]
-    for name, urls, fn in (("house_hearings", house_urls, parse_house), ("senate_hearings", [SENATE_URL], parse_senate)):
+    xml_url = f"https://documents.house.mo.gov/xml/{house.code(year or year_hint, session)}-UpcomingHearingList.xml"
+    house_urls.append(xml_url)
+    for name, urls in (("house_hearings", house_urls), ("senate_hearings", [SENATE_URL])):
         errs = []
         for url in urls:
             try:
-                hs = fn(get(url), year_hint)
+                html = get(url)
+                if url == xml_url:
+                    hs = parse_house_xml(html, year_hint)
+                elif name == "house_hearings":
+                    hs = checked_house(html, year_hint)
+                else:
+                    hs = parse_senate(html, year_hint)
                 out += hs
-                log(name, True, f"{len(hs)} hearings listed")
+                if name == "house_hearings":
+                    detail = f"{len(hs)} hearings listed" if hs else "No House hearings scheduled yet"
+                    if url == xml_url:
+                        detail += " (from the official House hearings XML; the House schedule pages were unavailable)"
+                    log(name, True, detail)
+                else:
+                    log(name, True, f"{len(hs)} hearings listed")
                 break
             except Exception as e:
-                errs.append(str(e))
+                msg = str(e)
+                errs.append(msg if url in msg else f"{url}: {msg}")
         else:
             note = " (House hearings are still shown from each bill's next-hearing field)" if name == "house_hearings" else ""
             log(name, False, "; ".join(errs) + note)

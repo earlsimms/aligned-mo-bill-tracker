@@ -64,7 +64,7 @@ Run locally: `pip install beautifulsoup4 lxml curl_cffi pymupdf numpy`, then
 - **Senate:** `senate.mo.gov/BillTracking/Bills/BillList`, each bill's BillInformation page, its Actions and Bill Text panels,
   the senator pages (party/district), and the Senate topical index (topics). Actions/text are re-downloaded only when a bill's
   status/LR number/journal page changes or every 12 hours.
-- **Hearings:** `house.mo.gov/HearingsTimeOrder.aspx` and `senate.mo.gov/HearingsSchedule/hrings.htm` (empty between sessions).
+- **Hearings:** `house.mo.gov/HearingsTimeOrder.aspx` and `senate.mo.gov/HearingsSchedule/hrings.htm` (empty between sessions). If the House schedule is unavailable, the tracker uses the House's official upcoming-hearings XML export on documents.house.mo.gov (271-UpcomingHearingList.xml for the 2027 regular session).
 - **Watch / listen (verified November 11, 2026):** House live video via Sliq for the chamber (plus audio-only), Hearing Rooms 1, 3, 5, 6, 7 and the
   Joint Committee Room (listed on `house.mo.gov/HearingRoomFeeds.aspx`; Hearing Room 4 has no feed). House archive video index.
   Senate live **audio only** at `chamber.senate.mo.gov/` (chamber, lounge, Committee Rooms 1 and 2) and the Senate floor audio archive

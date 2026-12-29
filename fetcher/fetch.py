@@ -187,7 +187,28 @@ def main():
     if not sb:
         sb = [b for b in prev_bills.values() if b["chamber"] == "Senate"]
     topics = senate.keywords(year, sess, log)
-    hs = hearings.fetch(year if today_ct.year <= year else today_ct.year, log)
+    hs = hearings.fetch(year if today_ct.year <= year else today_ct.year, log, year=year, session=sess)
+    house_source = next((x for x in reversed(SOURCES) if x["name"] == "house_hearings"), None)
+    if house_source and not house_source["ok"]:
+        same_session = bool(prev) and prev.get("config", {}).get("session_year") == year and prev.get("config", {}).get("session_code", "R") == sess
+        fallback = []
+        if same_session:
+            fallback = [dict(h, bills=[dict(b) for b in h.get("bills", [])]) for h in prev.get("hearings", []) if h.get("chamber") == "House"]
+        # Put hearings listed on individual bills into the calendar too.
+        covered = {b["id"] for h in fallback for b in h.get("bills", [])}
+        groups = {}
+        for b in hb + sb:
+            nh = parse_next_house_hearing(b.get("next_hearing_raw", ""))
+            if not nh or b["id"] in covered or (nh["date"] and nh["date"] < today_ct.isoformat()):
+                continue
+            k = (nh["date"], nh["time"], nh["room"], b.get("committee", ""))
+            if k not in groups:
+                groups[k] = {"chamber": "House", "committee": b.get("committee", ""), "date": nh["date"],
+                             "date_raw": "", "time": nh["time"], "room": nh["room"], "note": "",
+                             "status": "", "bills": [], "source": hearings.HOUSE_URL}
+                fallback.append(groups[k])
+            groups[k]["bills"].append({"id": b["id"], "exec": False})
+        hs += fallback
     hs = [h for h in hs if not h.get("date") or h["date"] >= today_ct.isoformat()]
     audio = media.senate_audio_archive(log)
 
